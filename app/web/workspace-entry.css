@@ -1,0 +1,27 @@
+/* Workspace entrance; scoped to the team page so sign-in keeps its own layout. */
+html:not(#entry-theme) body.entry-team{padding:32px;background:var(--entry-bg)}
+html:not(#entry-theme) .entry-team .workspace-shell{display:grid;grid-template-columns:1fr 1.08fr;width:min(1120px,100%);min-height:650px;padding:0;overflow:visible;border:1px solid var(--entry-line);border-radius:26px;background:var(--entry-surface);box-shadow:0 24px 80px #14253d0c}
+.workspace-intro{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;min-width:0;padding:36px 30px 42px;border-radius:0 25px 25px 0;background:radial-gradient(ellipse at 50% 48%,#fafbff 0,#edf1fc 65%,#e8eefb 100%);color:#53658c;isolation:isolate}
+.workspace-intro::before{content:'';position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#9aadd23b .8px,transparent .8px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#000,transparent 75%);pointer-events:none}
+.workspace-wordmark{display:flex;align-items:center;align-self:flex-start;gap:10px;font-size:11px;letter-spacing:.17em;font-weight:650}
+.workspace-wordmark>span{font-size:28px;line-height:1;color:#576ddd}
+.workspace-constellation{width:100%;max-width:460px;height:auto;margin:28px 0}
+.workspace-illustration-caption{display:flex;align-items:center;gap:14px;color:#697b9c;font-size:9px;letter-spacing:.2em;font-weight:600}
+.workspace-illustration-caption i{width:3px;height:3px;border-radius:50%;background:#a3b4d7}
+html[data-theme=dark] .workspace-intro{background:radial-gradient(ellipse at 50% 48%,#293953,#202d43 75%);color:#c3d0ea}
+html[data-theme=dark] .workspace-illustration-caption{color:#c3d0ea}
+html:not(#entry-theme) .entry-team .entry-team-card{display:flex;flex-direction:column;width:100%;min-width:0;padding:38px 48px 26px;border:0;border-radius:25px 0 0 25px;box-shadow:none;background:var(--entry-surface)}
+html:not(#entry-theme) .entry-team .entry-brand{font-size:15px}
+html:not(#entry-theme) .entry-team .entry-brand-mark{width:32px;height:32px;border-radius:9px}
+html:not(#entry-theme) .entry-team .entry-steps{margin:34px 0 32px;font-size:10px}
+.entry-team .entry-steps>span{white-space:nowrap}
+html:not(#entry-theme) .entry-team .entry-heading{margin-bottom:29px}
+html:not(#entry-theme) .entry-team h1{font-size:34px;letter-spacing:-1.3px}
+.workspace-field-number{display:inline-block;margin-right:7px;color:var(--entry-muted);font-size:10px;font-weight:400}
+html:not(#entry-theme) .entry-team :is(#team-combo,#planning-basket){min-height:53px;background:var(--entry-soft);border-radius:9px}
+html:not(#entry-theme) .entry-team .entry-primary{min-height:52px;margin-top:4px}
+html:not(#entry-theme) .entry-team .sv-sandbox-chip{font-size:10px;margin-top:10px}
+@media(min-width:901px){html:not(#entry-theme) .entry-team .entry-team-card>.entry-brand{display:none}}
+@media(max-width:1100px){.workspace-intro{padding-inline:30px}html:not(#entry-theme) .entry-team .entry-team-card{padding-inline:32px}}
+@media(max-width:900px){html:not(#entry-theme) body.entry-team{padding:24px 16px}.workspace-intro{display:none}html:not(#entry-theme) .entry-team .workspace-shell{display:block;width:min(530px,100%);min-height:0}html:not(#entry-theme) .entry-team .entry-team-card{padding:30px;border-radius:25px}html:not(#entry-theme) .entry-team .entry-steps{margin:26px 0}html:not(#entry-theme) .entry-team h1{font-size:32px}}
+@media(max-width:400px){html:not(#entry-theme) body.entry-team{padding:12px}html:not(#entry-theme) .entry-team .entry-team-card{padding:24px}html:not(#entry-theme) .entry-team h1{font-size:28px}}

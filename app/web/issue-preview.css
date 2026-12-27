@@ -1,0 +1,41 @@
+.jira-issue-context-menu { position: fixed; z-index: 11000; width: 190px; max-width: calc(100vw - 16px); padding: 5px; background: #fff; border: 1px solid #dce5f2; border-radius: 9px; box-shadow: 0 12px 36px #14244730; }
+.jira-issue-context-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; text-align: left; background: transparent; font-size: calc(13px * var(--site-font-scale, 1)); }
+.jira-issue-context-menu button:hover, .jira-issue-context-menu button:focus-visible { background: #edf4ff; outline: 2px solid #8ebcff; outline-offset: -2px; }
+dialog.jira-issue-preview { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(520px,100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-left: 1px solid #dce5f2; border-radius: 0; background: #fff; color: #142447; box-shadow: -12px 0 40px #14244724; overflow: visible; }
+.jira-issue-preview::backdrop { background: #10213755; }
+.jira-preview-shell { height: 100%; display: flex; flex-direction: column; }
+.jira-preview-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid #e5ebf3; gap: 12px; }
+.jira-preview-header h2 { color: #0866f5; overflow-wrap: anywhere; }
+.jira-preview-close { font-size: calc(24px * var(--site-font-scale, 1)); line-height: 1; padding: 6px 10px; }
+.jira-preview-body { flex: 1; overflow: auto; padding: 24px; }
+.jira-preview-summary { font-size: calc(20px * var(--site-font-scale, 1)); margin: 0 0 24px; line-height: 1.5; overflow-wrap: anywhere; }
+.jira-preview-fields { display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 14px; margin: 0 0 28px; font-size: calc(13px * var(--site-font-scale, 1)); }
+.jira-preview-fields dt { color: #76859b; }
+.jira-preview-fields dd { margin: 0; overflow-wrap: anywhere; }
+.jira-preview-description { white-space: pre-wrap; line-height: 1.8; font-size: calc(14px * var(--site-font-scale, 1)); overflow-wrap: anywhere; }
+.jira-preview-body h3 { font-size: calc(16px * var(--site-font-scale, 1)); }
+.jira-preview-body h3.jira-preview-summary { font-size: calc(20px * var(--site-font-scale, 1)); }
+.jira-preview-footer { padding: 18px 24px; border-top: 1px solid #e5ebf3; text-align: right; }
+.jira-preview-footer a { color: #0866f5; text-decoration: none; font-weight: 600; }
+.jira-preview-footer .jira-preview-story { margin-right: 18px; }
+.jira-preview-loading { color: #76859b; }
+.jira-preview-error { color: #b52340; margin-bottom: 18px; }
+.jira-preview-toast:not(:empty) { position: fixed; z-index: 12000; bottom: 16px; right: 16px; background: #1c3042; color: #fff; padding: 12px 18px; border-radius: 8px; box-shadow: 0 5px 20px #14244730; }
+.jira-copy-field { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+@media(max-width:400px) { .jira-preview-fields { grid-template-columns: 1fr; gap: 6px; } .jira-preview-fields dd { margin-bottom: 12px; } }
+/* Context menus open smoothly from their trigger corner; they close instantly when removed. */
+.jira-issue-context-menu { transform-origin: top left; animation: pi-menu-fade .12s ease-out backwards; }
+@keyframes pi-menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pi-menu-glide { from { transform: translate3d(0, var(--menu-from-y, -8px), 0) scale(.95); } to { transform: translate3d(0, 0, 0) scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .jira-issue-context-menu { animation: pi-menu-fade .16s ease-out backwards, pi-menu-glide .24s cubic-bezier(.16, 1, .3, 1) backwards; }
+}
+/* Previous / next issue in the table the drawer was opened from. */
+.jira-preview-steps { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.jira-preview-step { width: 32px; height: 32px; padding: 0; border: 1px solid #dce5f2; border-radius: 8px; background: #fff; color: #142447; font-size: calc(15px * var(--site-font-scale, 1)); line-height: 1; cursor: pointer; }
+.jira-preview-step:hover:not(:disabled) { background: #edf4ff; }
+.jira-preview-step:disabled { opacity: .4; cursor: default; }
+.jira-preview-step:focus-visible { outline: 2px solid #8ebcff; outline-offset: 1px; }
+.jira-preview-position { min-width: 52px; text-align: center; color: #76859b; font-size: calc(12px * var(--site-font-scale, 1)); font-variant-numeric: tabular-nums; }
+.jira-preview-header h2 { margin: 0; }
+html[data-theme="dark"] .jira-preview-step { background: transparent; color: inherit; border-color: #ffffff2e; }

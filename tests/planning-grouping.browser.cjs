@@ -1,0 +1,65 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {launch}=require('./cdp-edge.cjs');
+const base=process.env.TEMPORARY_TEST_URL||'http://127.0.0.1:30';
+(async()=>{
+  const browser=await launch();
+  try{
+    const page=await browser.newPage();await page.size(1703,764);
+    await page.goto(base+'/planner.html?team=Framework&basket=2603&sandbox=1&view=Planning',25000);
+    await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector("[data-group=Stories]")&&document.querySelector(".story-panel tr.story-row")',25000);
+    const keys=()=>page.eval('return [...document.querySelectorAll(".story-panel tbody tr.story-row[data-key]")].map(r=>r.dataset.key).sort()');
+    const columns=()=>page.eval('return [...document.querySelectorAll(".story-panel table.story-hierarchy-table thead")[0].querySelectorAll("th[data-col]")].map(e=>e.dataset.col)');
+    const original=await keys(),schema=await columns();
+    assert.ok(original.length>5);
+    assert.equal(await page.eval('return group'),'Stories','Planning opens directly in Stories');
+    assert.equal(await page.eval('return !!document.querySelector(".story-panel .group-row")'),false,'default view has no Change summary rows');
+    assert.equal(await page.eval('return document.querySelector(".story-panel tbody tr").dataset.key'),'DEMO-101','stories start immediately below the column headings');
+    await page.eval('document.querySelector("[data-group=Change]").click()');
+    await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector(".story-panel .group-row")');
+    assert.match(await page.eval('return document.querySelector(".story-panel .group-row").innerText'),/Total Dev Time:\s*168h/);
+    assert.match(await page.eval('return document.querySelector(".story-panel .group-meta [title]").title'),/Sum of known Dev Time/);
+    await page.eval('document.querySelector(".story-panel [data-collapse=\\"DEMO-100\\"]").click()');
+    await page.waitFor('!document.querySelector(".story-panel tr.story-row[data-key=\\"DEMO-101\\"]")');
+    await page.eval('document.querySelector("[data-group=Stories]").click()');
+    await page.waitFor('group==="Stories"&&!document.querySelector(".story-panel .group-row")');
+    assert.deepEqual(await keys(),original,'flat Stories recovers all roots from previously collapsed Changes');
+    assert.deepEqual(await columns(),schema,'same shared columns');
+    assert.equal(await page.eval('return document.querySelector("[data-hierarchy-groups=collapse]").disabled'),true,'no group collapse actions in flat mode');
+    assert.equal(await page.eval('return !!document.querySelector("#sort-backlog-rank")'),false);
+    assert.equal(await page.eval('return document.querySelector(".story-panel .selected-tag").closest("tr").dataset.key'),'DEMO-101');
+    assert.equal(await page.eval('return !!document.querySelector(".story-panel tr.story-row[data-key=\\"DEMO-101\\"] .stage")'),true,'stage editor retained');
+    await page.eval('document.querySelector(".story-panel tr.story-row[data-key=\\"DEMO-101\\"] [data-dependency-toggle]").click()');
+    await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector(".story-panel tr.dependency-column-row")');
+    assert.deepEqual(await keys(),original,'dependency expansion does not replace root stories');
+    assert.equal(await page.eval('return !!document.querySelector(".story-panel .group-row")'),false);
+    await page.eval('const search=document.querySelector("#search");search.value="DEMO-102";search.dispatchEvent(new Event("input",{bubbles:true}))');
+    await page.waitFor('query==="DEMO-102"');
+    const expected=await page.eval('return filteredPlanningStories().map(key).sort()');
+    assert.deepEqual(await keys(),expected,'flat mode keeps search filtering');
+    assert.ok(expected.length>0&&expected.length<original.length);
+    await page.eval('const search=document.querySelector("#search");search.value="no-story-matches-this-unique-query";search.dispatchEvent(new Event("input",{bubbles:true}))');
+    await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector(".story-panel td.empty")');
+    assert.deepEqual(await keys(),[]);
+    await page.eval('const search=document.querySelector("#search");search.value="";search.dispatchEvent(new Event("input",{bubbles:true}));document.querySelector("[data-story-skill=java]").click()');
+    await page.waitFor('frameworkSkillFilter==="java"');
+    assert.deepEqual(await keys(),await page.eval('return filteredPlanningStories().map(key).sort()'),'skill filter retained');
+    for(const grouping of ['Change','Business Service','Sprint','Stories']){
+      await page.eval(`document.querySelector('[data-group="${grouping}"]').click()`);
+      assert.equal(await page.eval('return group'),grouping);
+      assert.equal(await page.eval('return !!document.querySelector(".story-panel .group-row")'),grouping!=='Stories');
+      assert.deepEqual(await columns(),schema);
+    }
+    await page.eval('document.querySelector("[data-story-skill=all]").click()');
+    assert.deepEqual(await keys(),original);
+    await page.eval('document.querySelector("[data-group=Change]").click()');
+    await page.goto(base+'/planner.html?team=Framework&basket=2603&sandbox=1&view=Planning',25000);
+    await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector(".story-panel tr.story-row")',25000);
+    assert.equal(await page.eval('return group'),'Stories','reload restores the requested header-free default');
+    assert.equal(await page.eval('return !!document.querySelector(".story-panel .group-row")'),false);
+    assert.deepEqual(await keys(),original);
+    await page.screenshot(path.join(__dirname,'../artifacts/planning-stories-grouping.png'));
+    assert.deepEqual(page.errors,[]);
+    console.log('PASS: header-free Stories default and reload, optional Change summaries, collapsed-group recovery, shared columns/editors, selection, dependencies, search/empty/skill filters and all grouping modes.');
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

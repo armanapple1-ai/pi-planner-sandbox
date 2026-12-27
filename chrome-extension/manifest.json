@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "PI Planner · Jira Story View",
+  "version": "0.1.0",
+  "description": "Read Jira issues in PI Planner's story layout using your Jira browser session. No planner server required.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Toggle planner story view (open a Jira issue first)" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://jira.example.com/*"],
+    "js": ["vendor/jira-markup.js", "vendor/styles.js", "core.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}

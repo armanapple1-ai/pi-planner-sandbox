@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-default-theme="standard"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sign in to PI Planner with your Jira account.">
+<title>Sign in · PI Planner</title><link rel="icon" href="favicon.svg"><script src="/org-config.js"></script><script src="page-check.js"></script>
+<link rel="stylesheet" href="login.css?v=20261024"><link rel="stylesheet" href="page-transitions.css">
+<script src="page-transitions.js?v=20261124-ux-flow"></script><script src="login-session.js?v=20261107-ready-workspace" defer></script><script src="login.js?v=20261206-remembered-login" defer></script>
+<link rel="stylesheet" href="persian-font.css"><link rel="stylesheet" href="/themes.css"><script src="/themes.js"></script><link rel="stylesheet" href="entry.css?v=20261206-remembered-login"><link rel="stylesheet" href="login-art.css?v=20261028-longer-train-v2"><script src="login-art.js?v=20261028-longer-train-v2" defer></script><script defer src="/register-recovery.js"></script><link rel="stylesheet" href="entry-viewport.css?v=20261206-entry"></head>
+<body class="entry-page entry-login" data-depart-label="Choose your team">
+<div id="login-root"></div>
+<template id="login-template">
+  <main class="entry-shell">
+    <section class="entry-form-panel">
+      <a href="./" data-page-transition class="entry-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg>
+        Back to welcome
+      </a>
+      <div class="entry-form-content">
+        <a href="./" data-page-transition class="entry-brand">
+          <span class="entry-brand-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9Z"/></svg></span>
+          PI Planner
+        </a>
+        <div class="entry-heading"><p class="entry-eyebrow">YOUR NEXT GREAT PLAN</p><h1>Welcome back.</h1></div>
+        <form class="entry-form" aria-busy="false">
+          <div class="entry-field">
+            <label for="jira-username">Jira username</label>
+            <div class="entry-input-wrap"><input id="jira-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Enter your Jira username"></div>
+          </div>
+          <div class="entry-field">
+            <label for="jira-password">Password</label>
+            <div class="entry-input-wrap">
+              <input id="jira-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your Jira password">
+              <button class="entry-password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/><path id="password-visible-mark" d="m3 3 18 18" hidden/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="entry-remember" hidden>
+            <label><input id="jira-remember" type="checkbox"> Remember me on this PC</label>
+            <button type="button" id="jira-forget" hidden>Forget saved login</button>
+          </div>
+          <p role="alert" tabindex="-1" hidden class="entry-error"></p>
+          <button type="submit" class="entry-primary">
+            <span id="jira-submit-label">Sign in with Jira</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <p role="status" class="sr-only" id="jira-login-status"></p>
+        </form>
+        <div class="entry-sandbox"><a href="choose-team.html?sandbox=1" data-page-transition class="entry-secondary">Try the sandbox <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+        <p class="entry-server"><span aria-hidden="true"></span><span id="entry-server-label">jira.example.com</span></p>
+      </div>
+    </section>
+    <aside class="entry-hero entry-hero-logo" aria-label="PI Planner">
+      <div class="entry-logo-stage">
+        <div class="entry-logo-orbit" aria-hidden="true"><i></i></div>
+        <div class="entry-logo-orbit entry-logo-orbit-inner" aria-hidden="true"></div>
+        <div class="entry-logo-disc"><div class="entry-brand-emblem" role="img" aria-label="PI Planner emblem"><svg viewBox="0 0 240 240" width="240" height="240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="entry-emblem-grad" x1="28" y1="24" x2="212" y2="216" gradientUnits="userSpaceOnUse"><stop stop-color="#1d4ed8"/><stop offset="0.55" stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><circle cx="120" cy="120" r="108" fill="url(#entry-emblem-grad)"/><circle cx="120" cy="120" r="88" stroke="#fff" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 8"/><path d="M120 46 186 120 120 194 54 120Z" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M120 74 162 120 120 166 78 120Z" fill="#fff" fill-opacity="0.16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M90 120h60M120 90v60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="120" r="10" fill="#fff"/></svg></div></div>
+        <span class="entry-logo-spark entry-logo-spark-one" aria-hidden="true"></span><span class="entry-logo-spark entry-logo-spark-two" aria-hidden="true"></span>
+      </div>
+    </aside>
+  </main>
+</template>
+<noscript>Please enable JavaScript to sign in to Jira.</noscript>
+</body></html>

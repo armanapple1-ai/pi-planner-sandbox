@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-default-theme="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Welcome to PI Planner. Plan stories, align your team, and focus on delivery.">
+  <title>Welcome · PI Planner</title>
+  <link rel="icon" href="favicon.svg"><script src="/org-config.js"></script>
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
+<link rel="stylesheet" href="page-transitions.css"><script src="page-transitions.js?v=20261124-ux-flow" defer></script><link rel="stylesheet" href="persian-font.css?v=20261205-persian"><link rel="stylesheet" href="/themes.css"><script src="/themes.js"></script><script defer src="/register-recovery.js"></script></head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-fallback"></div>
+    <video id="welcome-video" muted loop playsinline preload="metadata" tabindex="-1">
+      <source src="media/landing.mp4" type="video/mp4">
+    </video>
+    <div class="scene-shade"></div>
+  </div>
+  <div class="welcome-shell">
+    <header class="welcome-header">
+      <a class="welcome-brand" href="./" aria-label="PI Planner welcome page"><span class="brand-mark" aria-hidden="true">◇</span><span>PI Planner</span></a>
+      <span class="header-note">PLAN. TRACK. DELIVER.</span>
+    </header>
+    <main class="welcome-main">
+      <p class="eyebrow"><span aria-hidden="true"></span> YOUR TEAM WORKSPACE</p>
+      <h1>A clear plan.<br><span>A focused team.</span></h1>
+      <p class="welcome-copy">Bring your stories, people, and priorities together.<br>Make room for what comes next.</p>
+      <a class="get-started" href="login.html" data-page-transition aria-label="Hit Me! — sign in to PI Planner"><span class="cta-words" aria-hidden="true"><span class="cta-word cta-default">Hit Me!</span><span class="cta-word cta-hover">RTO</span></span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+      <p class="welcome-caption">One workspace. Every next step.</p>
+    </main>
+    <footer class="welcome-footer">
+      <span>PI PLANNER <span class="footer-divider" aria-hidden="true">/</span> <span id="welcome-version">WELCOME</span></span>
+      <div class="video-controls" id="video-controls" hidden>
+        <p id="video-status" class="video-status" role="status"></p>
+        <button type="button" id="video-play" aria-label="Play background video">Play video</button>
+        <button type="button" id="video-sound" aria-label="Unmute background video" aria-pressed="false">Sound off</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

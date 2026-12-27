@@ -1,0 +1,94 @@
+/* Workspace startup: a release train runs past one station per real loading step. */
+#planner-startup{
+ --su-bg:var(--theme-bg,#f2f5fa);--su-card:var(--theme-surface,#fff);--su-soft:var(--theme-soft,#e8f0fc);
+ --su-ink:var(--theme-ink,#172b4d);--su-muted:var(--theme-muted,#5b6b82);--su-line:var(--theme-line,#d9e2ee);
+ --su-primary:var(--theme-primary,#0a66e0);--su-on-primary:var(--theme-on-primary,#fff);
+ --su-wheel:#26354a;--su-lamp:#ffc845;--su-stop:#d6324a;--su-at:44px;
+ position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px 16px;
+ background:radial-gradient(120% 70% at 50% -10%,var(--su-soft),transparent 62%),var(--su-bg);
+ color:var(--su-ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif
+}
+html[data-theme=dark] #planner-startup{--su-wheel:#0c131c;--su-stop:#ff7d8f}
+#planner-startup[hidden]{display:none}
+#planner-startup .startup-card{width:min(100%,560px);box-sizing:border-box;padding:26px 30px 24px;border:1px solid var(--su-line);border-radius:22px;background:var(--su-card);box-shadow:0 1px 2px rgb(20 40 80/.06),0 28px 60px -34px rgb(20 40 80/.45)}
+#planner-startup .startup-brand{display:flex;align-items:center;gap:8px;margin:0 0 22px;color:var(--su-muted);font-size:13px;font-weight:600}
+#planner-startup .startup-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--su-primary);color:var(--su-on-primary);font-size:13px;line-height:1}
+#planner-startup h1{margin:0;color:var(--su-ink);font-size:clamp(22px,4.6vw,28px);line-height:1.2;font-weight:750;letter-spacing:-.015em;overflow-wrap:anywhere}
+#planner-startup .startup-scope{margin:4px 0 0;color:var(--su-muted);font-size:14px;min-height:21px}
+
+/* Track */
+#planner-startup .startup-line{position:relative;height:92px;margin:24px 0 8px}
+#planner-startup .startup-rails{position:absolute;left:0;right:0;top:44px;height:10px;box-sizing:border-box;border-block:2px solid var(--su-line);background:repeating-linear-gradient(90deg,var(--su-line) 0 3px,transparent 3px 15px);animation:startup-sleepers .55s linear infinite}
+#planner-startup .startup-rails::after{content:"";position:absolute;left:0;top:-2px;height:2px;width:var(--su-at);background:var(--su-primary);transition:width .9s cubic-bezier(.45,0,.2,1)}
+#planner-startup .startup-stations{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+#planner-startup .startup-stations li{position:absolute;top:42px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;color:var(--su-muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+#planner-startup .startup-stations li::before{content:"";width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid var(--su-line);background:var(--su-card);transition:background-color .3s,border-color .3s}
+#planner-startup .startup-stations li[data-station="1"]{left:24%}
+#planner-startup .startup-stations li[data-station="2"]{left:48%}
+#planner-startup .startup-stations li[data-station="3"]{left:72%}
+#planner-startup .startup-stations li[data-station="4"]{left:94%}
+#planner-startup .startup-stations li[data-mark=done]::before{background:var(--su-primary);border-color:var(--su-primary)}
+#planner-startup .startup-stations li[data-mark=current]{color:var(--su-ink)}
+#planner-startup .startup-stations li[data-mark=current]::before{border-color:var(--su-primary);animation:startup-ping 1.6s ease-out infinite}
+
+/* Train: its nose sits on the station being loaded. */
+#planner-startup[data-step="1"]{--su-at:24%}
+#planner-startup[data-step="2"]{--su-at:48%}
+#planner-startup[data-step="3"]{--su-at:72%}
+#planner-startup:is([data-step="4"],[data-step="5"]){--su-at:94%}
+#planner-startup .startup-train{position:absolute;top:0;left:calc(var(--su-at) - 60px);width:66px;height:46px;overflow:visible;transition:left .9s cubic-bezier(.45,0,.2,1)}
+#planner-startup .train-body{fill:var(--su-primary)}
+#planner-startup .train-trim{fill:var(--su-card)}
+#planner-startup .train-wheel{fill:var(--su-wheel)}
+#planner-startup .train-spokes{fill:none;stroke:var(--su-card);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:startup-wheel .7s linear infinite}
+#planner-startup .train-lamp{fill:var(--su-lamp)}
+#planner-startup .train-chassis{animation:startup-chug .35s ease-in-out infinite alternate}
+#planner-startup .train-steam circle{fill:var(--su-muted);opacity:0;transform-box:fill-box;transform-origin:center;animation:startup-steam 1.8s ease-out infinite}
+#planner-startup .train-steam circle:nth-child(2){animation-delay:.6s}
+#planner-startup .train-steam circle:nth-child(3){animation-delay:1.2s}
+
+/* Status, tip and actions */
+#planner-startup .startup-status{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;min-height:23px;font-weight:600}
+#planner-startup #planner-startup-status{overflow-wrap:anywhere}
+#planner-startup .startup-elapsed{flex:none;color:var(--su-muted);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+#planner-startup .startup-tip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:var(--su-soft);color:var(--su-muted);font-size:13.5px}
+#planner-startup .startup-tip:empty{display:none}
+#planner-startup .startup-tip b{color:var(--su-ink);margin-right:6px}
+#planner-startup .startup-tip.is-new{animation:startup-tip .45s ease-out}
+#planner-startup .startup-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:20px}
+#planner-startup .startup-actions a{color:var(--su-muted);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--su-line)}
+#planner-startup .startup-actions a:hover{color:var(--su-primary);text-decoration-color:currentColor}
+#planner-startup #planner-startup-retry{padding:9px 18px;border:1px solid var(--su-primary);border-radius:10px;background:var(--su-primary);color:var(--su-on-primary);font:inherit;font-weight:650;cursor:pointer}
+#planner-startup #planner-startup-retry[hidden]{display:none}
+#planner-startup #planner-startup-retry:hover{filter:brightness(1.08)}
+#planner-startup :is(a,button):focus-visible{outline:3px solid var(--su-primary);outline-offset:3px}
+
+/* Error: the train halts at a red signal on the station that failed. */
+#planner-startup[data-state=error] :is(.startup-rails,.train-spokes,.train-chassis),
+#planner-startup[data-state=error] .startup-stations li::before{animation:none}
+#planner-startup[data-state=error] .train-steam{display:none}
+#planner-startup[data-state=error] .startup-train{opacity:.6}
+#planner-startup[data-state=error] .train-lamp{fill:var(--su-stop)}
+#planner-startup[data-state=error] .startup-stations li[data-mark=current]{color:var(--su-stop)}
+#planner-startup[data-state=error] .startup-stations li[data-mark=current]::before{background:var(--su-stop);border-color:var(--su-stop)}
+#planner-startup[data-state=error] #planner-startup-status{color:var(--su-stop)}
+#planner-startup[data-state=error] .startup-tip{display:none}
+
+html.planner-starting body>.rail,html.planner-starting body>.workspace{visibility:hidden}
+
+@keyframes startup-sleepers{to{background-position:-15px 0}}
+@keyframes startup-wheel{to{transform:rotate(360deg)}}
+@keyframes startup-chug{to{transform:translateY(-.8px)}}
+@keyframes startup-steam{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.45}100%{opacity:0;transform:translate(-14px,-16px) scale(1.6)}}
+@keyframes startup-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--su-primary) 45%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes startup-tip{from{opacity:0;transform:translateY(4px)}}
+
+@media(max-width:480px){
+ #planner-startup .startup-card{padding:22px 18px 20px;border-radius:18px}
+ #planner-startup .startup-stations li{font-size:11.5px}
+ #planner-startup .startup-stations li[data-station="4"]{left:91%}
+}
+@media(prefers-reduced-motion:reduce){
+ #planner-startup *,#planner-startup *::before,#planner-startup *::after{animation:none!important;transition:none!important}
+ #planner-startup .train-steam{display:none}
+}

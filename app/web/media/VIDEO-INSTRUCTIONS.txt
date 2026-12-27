@@ -1,0 +1,20 @@
+LANDING PAGE VIDEO
+
+Copy your MP4 video into this folder and name it exactly:
+landing.mp4
+
+Full location inside your extracted app folder:
+pi-planner\dist\media\landing.mp4
+
+Example if you keep the app on your Desktop:
+C:\Users\YOUR-NAME\Desktop\pi-planner\dist\media\landing.mp4
+
+Use an MP4 with browser-compatible H.264 video. Renaming a MOV/MKV file to
+.mp4 does not convert it. The video itself is not included in this package.
+
+Open http://127.0.0.1:30 and press Ctrl+F5 after adding/replacing the video.
+Muted video loops as the full-screen background. Sound and pause controls
+appear when the video is ready. With reduced motion enabled, press Play video.
+Without a video, the page keeps its designed background and Get Started works.
+
+Keep your own landing.mp4 when upgrading the app in future.

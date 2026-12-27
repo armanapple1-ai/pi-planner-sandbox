@@ -1,0 +1,146 @@
+{
+  "Jira_All_Issues": [
+    {
+      "issue_key": "DEV-1004",
+      "summary": "Implement resilient token refresh flow",
+      "status": "In Progress",
+      "team": "Framework",
+      "sprint": "2026-S14",
+      "basket": "Core Platform",
+      "dev_stage": "Coding",
+      "dev_time": 16
+    },
+    {
+      "issue_key": "DEV-1005",
+      "summary": "Cache invalidation policy tuning",
+      "status": "To Do",
+      "team": "Framework",
+      "sprint": "2026-S14",
+      "basket": "Performance",
+      "dev_stage": "Not Started",
+      "dev_time": 10
+    },
+    {
+      "issue_key": "DEV-1006",
+      "summary": "Production rollout for token refresh v2",
+      "status": "Blocked",
+      "team": "Framework",
+      "sprint": "2026-S14",
+      "basket": "Release Ops",
+      "dev_stage": "Not Started",
+      "dev_time": 6
+    },
+    {
+      "issue_key": "FWK-1024",
+      "summary": "Reduce startup memory footprint in worker pool",
+      "status": "In Progress",
+      "team": "Framework",
+      "sprint": "2026-S14",
+      "basket": "Framework Stability",
+      "dev_stage": "Coding",
+      "dev_time": 18
+    }
+  ],
+  "Jira_History": [
+    {
+      "issue_key": "DEV-1004",
+      "field": "status",
+      "from_value": "To Do",
+      "to_value": "In Progress",
+      "changed_by": "ali.rezaei",
+      "changed_at_utc": "2026-12-21T08:15:00+00:00"
+    },
+    {
+      "issue_key": "DEV-1004",
+      "field": "dev_stage",
+      "from_value": "Analysis",
+      "to_value": "Coding",
+      "changed_by": "ali.rezaei",
+      "changed_at_utc": "2026-12-21T11:30:00+00:00"
+    }
+  ],
+  "Jira_Linked_Issues": [
+    {
+      "issue_key": "DEV-1004",
+      "linked_key": "DEV-1001",
+      "link_type": "Blocks",
+      "direction": "inward"
+    },
+    {
+      "issue_key": "DEV-1004",
+      "linked_key": "DEV-1002",
+      "link_type": "Blocks",
+      "direction": "inward"
+    },
+    {
+      "issue_key": "DEV-1004",
+      "linked_key": "DEV-1006",
+      "link_type": "Blocks",
+      "direction": "outward"
+    }
+  ],
+  "Jira_Sprints": [
+    {
+      "sprint_id": 202614,
+      "name": "2026-S14",
+      "state": "active",
+      "start_utc": "2026-12-20T04:30:00+00:00",
+      "end_utc": "2027-01-03T13:30:00+00:00"
+    },
+    {
+      "sprint_id": 202615,
+      "name": "2026-S15",
+      "state": "future",
+      "start_utc": "2027-01-04T04:30:00+00:00",
+      "end_utc": "2027-01-18T13:30:00+00:00"
+    }
+  ],
+  "Jira_Resource": [
+    {
+      "team": "Framework",
+      "sprint": "2026-S14",
+      "available_hours": 160,
+      "committed_hours": 189,
+      "capacity_pct": 118.1
+    },
+    {
+      "team": "Platform",
+      "sprint": "2026-S14",
+      "available_hours": 120,
+      "committed_hours": 102,
+      "capacity_pct": 85.0
+    }
+  ],
+  "Jira_Worklog": [
+    {
+      "issue_key": "DEV-1004",
+      "sprint": "2026-S14",
+      "author": "ali.rezaei",
+      "hours_logged": 10.5,
+      "work_date": "2026-12-21"
+    },
+    {
+      "issue_key": "FWK-1024",
+      "sprint": "2026-S14",
+      "author": "mina.rahimi",
+      "hours_logged": 8.0,
+      "work_date": "2026-12-22"
+    }
+  ],
+  "Jira_Predecessor_Successors": [
+    {
+      "issue_key": "DEV-1004",
+      "predecessor_key": "DEV-1001",
+      "predecessor_status": "In Progress",
+      "successor_key": "DEV-1006",
+      "successor_status": "Blocked"
+    },
+    {
+      "issue_key": "DEV-1004",
+      "predecessor_key": "DEV-1002",
+      "predecessor_status": "In Progress",
+      "successor_key": "DEV-1006",
+      "successor_status": "Blocked"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+PI PLANNER 5.1 | FULL WORKING SNAPSHOT
+
+The version displayed in the menu identifies the last release. This
+snapshot also contains subsequent edits. Back up your data before use.
+
+Extract the entire ZIP into a new folder. On Windows, double-click
+"Start PI Planner.bat". Install Python 3.11 or newer with the Python
+launcher for Windows. The desktop runtime is included and works offline.
+
+Choose 1 to open the browser, 2 to run the desktop app, or 3 through 5
+for shared hosting. Choose 6 for automation scripts. Their Python runtime
+is included. Excel and Outlook integration require the desktop programs.
+Run Quick Start once before first-time hosting setup.
+Use the address the launcher displays. Stop the previous server and quit
+the previous desktop app from its tray before switching versions.
+
+Your work is kept under %LOCALAPPDATA%\PIPlanner on this computer.
+Set PI_PLANNER_HOME before launch to choose another data directory.
+The first launch can offer to copy a nearby PI Planner database. Check the
+displayed source path before accepting. A copy includes the stored stories,
+account-private drafts and Community attachments. Press N for a new workspace.
+If upgrading an existing data folder, the launcher makes a database backup
+before the first start of this version. Backups are under the data directory.
+An older application may need its own compatible backup to read newer data.
+
+Default local launches run in sandbox-only mode (--edition sandbox), with
+live Jira and Confluence connections disabled and fictional sample data loaded
+from app/org-config.json. Pass --edition full explicitly only when connecting
+a live Jira/Confluence instance, and review app/access-policy.json before
+sharing. Only the default owner is configured. Local grants to publish for
+everyone are not copied.
+The ZIP contains application files. Configure company services on the
+destination PC. Keep AI provider settings and credentials private. For
+shared HTTPS, set up this installation on the hosting PC (menu choice 4).
+Restart the server and hard-refresh your browser after upgrading.

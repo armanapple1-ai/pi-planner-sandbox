@@ -1,0 +1,6 @@
+{
+  "cases_dir": "C:\\SampleDocs\\cases",
+  "hermes_url": "http://127.0.0.1:8642",
+  "hermes_api_key": "<the API_SERVER_KEY from your local profile .env>",
+  "report_language": "en"
+}

@@ -1,0 +1,43 @@
+PI PLANNER (WHITE-LABEL SANDBOX EDITION)
+
+This is the standalone, organization-neutral Sandbox Edition of PI Planner.
+All bundled teams, baskets, stories, users, schedules, and Jira field mappings
+are fictional sample data configured in app/org-config.json. Live Jira and
+Confluence connections are disabled by default (--edition sandbox).
+
+QUICK START
+Run from this folder with Python 3.11 or newer:
+  py -3 app/server.py
+
+Or double-click "Open PI Planner 5.1.vbs" / run "Start PI Planner 5.bat local".
+Open http://127.0.0.1:30 in your browser. The app opens automatically in
+Sandbox Mode with sample teams (team-Framework, team-Payments, team-WebPortal,
+and more), baskets 2603 (ASSET-1001) and 2604 (ASSET-1002), and default owner
+alex.morgan.
+
+LAUNCHER MENU CHOICES
+  1  PI Planner (browser)     - run locally in Sandbox Mode and open in browser
+  2  PI Planner Desktop       - run locally in its own Electron window
+  3  Shared website: start    - host locally over HTTPS (optional)
+  4  Shared website: set up   - first-time HTTPS setup on the hosting PC
+  5  Shared website: stop
+  6  Automation scripts       - sample remote lists and on-call list
+
+CUSTOMIZATION
+Edit app/org-config.json (or set PI_PLANNER_ORG_CONFIG) to change:
+  - orgName, orgShortName, and sandboxOnly
+  - jiraBaseUrl / confluenceBaseUrl (placeholder example.com URLs by default)
+  - teamPrefix, lineOrder, lineColors, and sharedStageTeams
+  - defaultBasket (2603), secondaryBasket (2604), and scheduleFile
+  - defaultOwners (alex.morgan), sampleUsers, and customFields
+
+DATA AND SAFETY
+- Local state is stored in app/planner.sqlite3 (or PI_PLANNER_DB /
+  %LOCALAPPDATA%\PIPlanner\planner.sqlite3 when packaged).
+- Sandbox mode uses isolated fictional data and never contacts external Jira
+  or Confluence servers.
+- Unapplied stage and field edits remain private to the signed-in account.
+- Restart the Python server and hard-refresh open browser tabs (Ctrl+F5)
+  after changing Python code or configuration files.
+
+See README.md for full details and changelog/unreleased.md for recent changes.

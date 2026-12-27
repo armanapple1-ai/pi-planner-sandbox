@@ -1,0 +1,33 @@
+/* JQL typing suggestions (jql-autocomplete.js): a small list under the cursor, like Jira's. */
+.jql-ac{position:relative;min-width:0}
+.jql-ac-list{position:absolute;z-index:40;margin:0;padding:4px;list-style:none;max-height:262px;overflow-y:auto;background:var(--theme-surface,#fff);color:var(--theme-ink,#20313c);border:1px solid var(--theme-line,#dce3e8);border-radius:8px;box-shadow:0 8px 24px rgba(15,30,45,.14);font-size:12px}
+.jql-ac-list[hidden]{display:none}
+.jql-ac-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 9px;border-radius:5px;cursor:pointer;line-height:1.4}
+.jql-ac-list li.is-active,.jql-ac-list li:hover{background:var(--theme-soft,#f3f6f6)}
+.jql-ac-list li.is-active{box-shadow:inset 2px 0 0 var(--theme-primary,#234f48)}
+.jql-ac-label{font-family:Consolas,'Courier New',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.jql-ac-label b{font-weight:700;color:var(--theme-primary,#234f48)}
+.jql-ac-list small{flex:none;font-size:10px;color:var(--theme-muted,#72808a)}
+/* Coloured query (options.highlight): the textarea's text is drawn by the copy underneath. */
+.jql-ac-colored .jql-ac-mirror{position:absolute;margin:0;pointer-events:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;border-style:solid;border-color:transparent;background:var(--jql-ac-bg);color:var(--theme-ink,#20313c)}
+.jql-ac-colored textarea{position:relative;background:transparent!important;color:transparent!important;caret-color:var(--theme-ink,#20313c)}
+.jql-ac-colored textarea::placeholder{color:var(--theme-muted,#72808a)!important}
+.jql-ac-colored textarea::selection{background:color-mix(in srgb,var(--theme-primary,#234f48) 28%,transparent);color:transparent}
+.jql-k-field{color:var(--theme-primary,#0a66e0);font-weight:600}
+.jql-k-operator{color:var(--theme-muted,#72808a)}
+.jql-k-value{color:#1f7a4d}
+.jql-k-function{color:#7a3fb5}
+.jql-k-keyword{color:#b4531a;font-weight:700}
+.jql-k-punct{color:var(--theme-muted,#72808a)}
+.jql-k-error{color:#c62828;text-decoration:underline wavy #c62828;text-underline-offset:3px}
+html[data-theme="dark"] .jql-k-value{color:#7fd1a4}html[data-theme="dark"] .jql-k-function{color:#c9a2f2}html[data-theme="dark"] .jql-k-keyword{color:#f0a36b}html[data-theme="dark"] .jql-k-error{color:#ff8a80;text-decoration-color:#ff8a80}
+/* Quick searches for an issue key: the JQL they run, under their name. */
+.jql-ac-label em{display:block;font-style:normal;font-size:10px;color:var(--theme-muted,#72808a);overflow:hidden;text-overflow:ellipsis}
+.jql-ac-list li:has(em){align-items:flex-start}
+/* The Planning page's JQL button opens the same search bar in a dialog (searchBox in trending.js). */
+.jql-planner-dialog{width:min(980px,calc(100vw - 32px));min-height:min(460px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:18px 20px 20px;border:1px solid var(--theme-line,#dce5f2);border-radius:12px;background:var(--theme-surface,#fff);color:var(--theme-ink,#142447)}
+.jql-planner-dialog::backdrop{background:#14244766}
+.jql-planner-dialog .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.jql-planner-dialog .modal-head h2{margin:0;font-size:16px}
+.jql-planner-dialog .tr-query{border:0;padding:0;margin:0}
+.jql-planner-dialog .tr-jql-scope a{color:var(--theme-primary,#0a66e0);text-decoration:none}.jql-planner-dialog .tr-jql-scope a:hover{text-decoration:underline}

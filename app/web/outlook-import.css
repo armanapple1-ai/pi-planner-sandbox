@@ -1,0 +1,9 @@
+.oi-page { max-width: 780px; margin: 48px auto; padding: 24px; }
+.oi-page label { display: block; margin: 16px 0; }
+.oi-page input { display: block; width: 100%; margin-top: 8px; }
+.oi-page pre, .oi-related pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; max-height: 420px; overflow: auto; }
+#oi-matches button { display: block; text-align: start; width: 100%; margin: 6px 0; }
+.oi-related { padding: 20px; margin: 16px 0; }
+.oi-related article { border-top: 1px solid var(--border, #dde2ea); padding: 12px 0; }
+.oi-related h3 { margin: 0 0 6px; }
+.oi-related summary { cursor: pointer; margin-top: 8px; }

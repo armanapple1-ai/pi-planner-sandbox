@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  try {
+    var storedScheme = localStorage.getItem("color-scheme");
+    document.querySelector('meta[name="color-scheme"]').content =
+      storedScheme === "light" || storedScheme === "dark" ? storedScheme : "light dark";
+  } catch (_) {}
+  </script>
+  <title>Jarvis — Enterprise Local Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">J</div>
+        <div class="brand-meta">
+          <div class="brand-title">Jarvis</div>
+          <div class="brand-sub" id="app-version-label">v0.2.0 · Local-First</div>
+        </div>
+      </div>
+
+      <div class="sidebar-quick-actions">
+        <button type="button" class="btn btn-primary btn-full" id="btn-open-quick-capture" data-i18n="action_forward">
+          Forward to Jarvis
+        </button>
+        <button type="button" class="btn btn-secondary btn-full" id="btn-open-diagnostics" data-i18n="action_diagnostics">
+          Diagnostics
+        </button>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+          <span data-i18n="nav_dashboard">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="conversations">
+          <span data-i18n="nav_conversations">Conversations</span>
+          <span class="nav-badge" id="badge-inbox" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="objectives">
+          <span data-i18n="nav_objectives">Objectives</span>
+          <span class="nav-badge" id="badge-objectives" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="memory">
+          <span data-i18n="nav_memory">Memory</span>
+        </button>
+        <button type="button" class="nav-item" data-view="agents">
+          <span data-i18n="nav_agents">Agents</span>
+        </button>
+        <button type="button" class="nav-item" data-view="approvals">
+          <span data-i18n="nav_approvals">Approvals</span>
+          <span class="nav-badge badge-warn" id="badge-approvals" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="activity">
+          <span data-i18n="nav_activity">Activity</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-row">
+          <span class="pill" id="mode-badge">SIMULATION</span>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-lang-switch" title="Switch Language / تغییر زبان">
+            فا / EN
+          </button>
+        </div>
+        <div class="automation-row">
+          <span class="status-dot" id="automation-dot"></span>
+          <span class="muted-xs" id="automation-label">Automation Active</span>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-toggle-automation" data-i18n="action_pause">
+            Pause
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 class="page-title" id="page-title" data-i18n="nav_dashboard">Dashboard</h1>
+          <span class="muted-sm" id="topbar-subtitle">Localhost 127.0.0.1 · Encrypted DPAPI Storage</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-all" data-i18n="action_refresh">
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view-panel active" id="view-dashboard">
+        <div id="dashboard-warnings" class="warnings-stack"></div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi_objectives">Active Objectives</div>
+            <div class="kpi-value" id="kpi-objectives">0</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi_reminders">Upcoming Reminders</div>
+            <div class="kpi-value" id="kpi-reminders">0</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi_approvals">Pending Approvals</div>
+            <div class="kpi-value" id="kpi-approvals">0</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi_inbox">Unread Inbox</div>
+            <div class="kpi-value" id="kpi-inbox">0</div>
+          </article>
+        </div>
+
+        <div class="health-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="health_outlook">Outlook Adapter</h2>
+              <span class="pill" id="health-outlook-pill">—</span>
+            </div>
+            <p class="panel-desc" id="health-outlook-msg">—</p>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="health_hermes">Hermes Coordinator (Isolated)</h2>
+              <span class="pill" id="health-hermes-pill">—</span>
+            </div>
+            <p class="panel-desc" id="health-hermes-msg">—</p>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="health_litellm">LiteLLM Provider</h2>
+              <span class="pill" id="health-litellm-pill">—</span>
+            </div>
+            <p class="panel-desc" id="health-litellm-msg">—</p>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="health_pi_planner">PI Planner Bridge</h2>
+              <span class="pill" id="health-pi-planner-pill">—</span>
+            </div>
+            <p class="panel-desc" id="health-pi-planner-msg">—</p>
+          </article>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="briefings_qa_title">Briefings &amp; Personal Knowledge QA</h2>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-daily-briefing" data-i18n="action_daily_briefing">
+                  Daily Briefing
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-weekly-briefing" data-i18n="action_weekly_briefing">
+                  Weekly Briefing
+                </button>
+              </div>
+            </div>
+            <form id="knowledge-qa-form" class="inline-form">
+              <input type="text" id="qa-question-input" placeholder="Ask your personal memory (e.g., What did we decide on DEV-1004?)" required>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="action_ask">Ask</button>
+            </form>
+            <div id="qa-result-box" class="result-box" hidden></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="upcoming_reminders_title">Upcoming Reminders &amp; Background Operations</h2>
+            </div>
+            <div id="dashboard-reminders-list" class="compact-list"></div>
+            <div class="divider"></div>
+            <div class="muted-xs" data-i18n="bg_ops_label">Recent Background Operations</div>
+            <div id="dashboard-bg-ops" class="compact-list"></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="recent_activity_title">Recent Activity</h2>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="dash-act-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="dash-act-caption" class="sr-only">Recent Assistant Activity</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Component</th>
+                  <th scope="col">Summary</th>
+                  <th scope="col">Model</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-activity-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: CONVERSATIONS & INBOX -->
+      <section class="view-panel" id="view-conversations">
+        <div class="toolbar">
+          <form id="conv-search-form" class="inline-form">
+            <input type="search" id="conv-search-input" placeholder="Search conversations and assistant inbox...">
+            <button type="submit" class="btn btn-secondary btn-sm" data-i18n="action_search">Search</button>
+          </form>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-show-inbox-tab" data-i18n="tab_inbox">Local Inbox</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-show-threads-tab" data-i18n="tab_threads">Threads</button>
+          </div>
+        </div>
+
+        <div id="threads-pane" class="split-pane">
+          <div class="pane-list" id="conversations-list"></div>
+          <div class="pane-detail panel" id="conversation-detail">
+            <div class="empty-state" data-i18n="select_conversation">Select a conversation to view captured messages, Jarvis replies, and linked records.</div>
+          </div>
+        </div>
+
+        <div id="inbox-pane" class="panel" hidden>
+          <div class="panel-header">
+            <h2 data-i18n="local_inbox_title">Local Assistant Inbox</h2>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="inbox-table-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="inbox-table-caption" class="sr-only">Local Assistant Inbox Messages</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">From</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inbox-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: OBJECTIVES -->
+      <section class="view-panel" id="view-objectives">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="nav_objectives">Objectives</h2>
+            <form id="new-objective-form" class="inline-form">
+              <input type="text" id="new-obj-title" placeholder="New objective title..." required>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="action_create">Create</button>
+            </form>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="objectives-table-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="objectives-table-caption" class="sr-only">Autonomous Objectives</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Deadline</th>
+                  <th scope="col">Last Outcome</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="objectives-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 4: MEMORY -->
+      <section class="view-panel" id="view-memory">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="memory_search_title">Hybrid Memory Explorer</h2>
+            <form id="memory-search-form" class="inline-form">
+              <input type="search" id="memory-search-input" placeholder="Search memories (FTS5 + Entity Graph)...">
+              <select id="memory-category-filter" aria-label="Memory category filter">
+                <option value="">All categories</option>
+                <option value="episodic">Episodic</option>
+                <option value="semantic">Semantic</option>
+                <option value="commitment">Commitment</option>
+                <option value="decision">Decision</option>
+                <option value="procedural">Procedural</option>
+              </select>
+              <button type="submit" class="btn btn-secondary btn-sm" data-i18n="action_search">Search</button>
+            </form>
+          </div>
+
+          <form id="memory-add-form" class="form-grid-inline">
+            <select id="memory-add-category" aria-label="New memory category">
+              <option value="episodic">Episodic</option>
+              <option value="semantic">Semantic</option>
+              <option value="decision">Decision</option>
+              <option value="commitment">Commitment</option>
+              <option value="procedural">Procedural</option>
+            </select>
+            <input type="text" id="memory-add-title" placeholder="Title" required>
+            <input type="text" id="memory-add-content" placeholder="Fact, decision, or note..." required>
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="action_add_memory">Add Memory</button>
+          </form>
+
+          <div tabindex="0" role="region" aria-labelledby="memory-table-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="memory-table-caption" class="sr-only">Stored Personal Memories</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Content</th>
+                  <th scope="col">Provenance</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="memory-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 5: AGENTS -->
+      <section class="view-panel" id="view-agents">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="agents_roles_title">Specialist Roles &amp; Execution Telemetry</h2>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="agents-roles-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="agents-roles-caption" class="sr-only">Specialist Agent Roles</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Allowed Actions</th>
+                  <th scope="col">Runs / Errors</th>
+                  <th scope="col">Avg Latency</th>
+                </tr>
+              </thead>
+              <tbody id="agents-roles-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="agents_identities_title">Virtual Assistant Identities</h2>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="agents-id-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="agents-id-caption" class="sr-only">Virtual Identities</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Email</th>
+                  <th scope="col">Display Name</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="agents-identities-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 6: APPROVALS -->
+      <section class="view-panel" id="view-approvals">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="approvals_title">Approval Center</h2>
+            <select id="approvals-status-filter" aria-label="Approval status filter">
+              <option value="pending">Pending</option>
+              <option value="">All</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="voided">Voided</option>
+            </select>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="approvals-table-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="approvals-table-caption" class="sr-only">Action Approvals</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Expires</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="approvals-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 7: ACTIVITY -->
+      <section class="view-panel" id="view-activity">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="activity_title">Activity &amp; Security Audit Log</h2>
+            <div class="muted-sm" id="activity-totals">—</div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="activity-table-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="activity-table-caption" class="sr-only">Activity Log</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Timestamp</th>
+                  <th scope="col">Component</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Summary</th>
+                  <th scope="col">Model / Tokens</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="activity-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 8: SETTINGS -->
+      <section class="view-panel" id="view-settings">
+        <form id="settings-form" class="settings-layout">
+          <article class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="settings_general">General, Appearance &amp; Operating Mode</h2>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-reopen-wizard" data-i18n="action_open_wizard">
+                Setup Wizard
+              </button>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>Operating Mode</span>
+                <select id="set-mode">
+                  <option value="simulation">Simulation (Synthetic Data)</option>
+                  <option value="production">Production (Real Corporate Adapters)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Coordinator Backend</span>
+                <select id="set-coordinator-backend">
+                  <option value="auto">Auto</option>
+                  <option value="hermes">Hermes (Isolated)</option>
+                  <option value="litellm">Direct LiteLLM</option>
+                  <option value="simulator">Simulator (Simulation Mode Only)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Appearance Theme</span>
+                <select id="set-theme">
+                  <option value="system" id="opt-theme-system">System (Currently light)</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Language</span>
+                <select id="set-language">
+                  <option value="en">English (LTR)</option>
+                  <option value="fa">فارسی (RTL)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Timezone</span>
+                <input type="text" id="set-timezone" value="Asia/Tehran">
+              </label>
+              <label class="field">
+                <span>Autonomy Level (1–5)</span>
+                <select id="set-autonomy">
+                  <option value="1">1 — Observer</option>
+                  <option value="2">2 — Advisor</option>
+                  <option value="3">3 — Assistant</option>
+                  <option value="4">4 — Operator</option>
+                  <option value="5">5 — Delegate</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>AI Gateway (LiteLLM) &amp; Isolated Hermes Worker</h2>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-test-ai">Test LiteLLM</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-test-hermes">Test Hermes</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-test-outlook">Test Outlook</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>LiteLLM Base URL</span>
+                <input type="text" id="set-litellm-url">
+              </label>
+              <label class="field">
+                <span>Default Model</span>
+                <input type="text" id="set-litellm-model">
+              </label>
+              <label class="field">
+                <span>LiteLLM API Key (DPAPI Write-Only)</span>
+                <input type="password" id="set-litellm-key" autocomplete="new-password" placeholder="Leave blank to keep stored key">
+                <span class="muted-xs" id="litellm-key-status">Not set</span>
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-hermes-enabled">
+                <span>Enable Isolated Hermes Coordinator</span>
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-litellm-fallback">
+                <span>Allow Direct LiteLLM Fallback when Hermes Unavailable</span>
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-verify-tls">
+                <span>Verify TLS Certificates</span>
+              </label>
+            </div>
+            <div id="settings-test-output" class="result-box" hidden></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Outlook Inbox Delivery &amp; Unanswered Follow-Up Nudges</h2>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>Outlook Delivery Target</span>
+                <select id="set-outlook-delivery-target">
+                  <option value="local_pst">Local-Only Jarvis PST (never syncs to Exchange)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Unanswered Follow-Up Threshold (Business Hours)</span>
+                <input type="number" id="set-outlook-followup-hours" min="1" step="0.5" value="48">
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-outlook-send">
+                <span>Capture Send to jarvis@ai.invalid locally (requires the active v0.2 Classic Outlook add-in). If disabled or missing, Outlook may submit mail to Exchange. Use the Jarvis ribbon when unsure.</span>
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-outlook-msg-format">
+                <span>Received-email .msg format (From: Jarvis &lt;jarvis@ai.invalid&gt;)</span>
+              </label>
+              <label class="field field-checkbox">
+                <input type="checkbox" id="set-outlook-auto-reply">
+                <span>Auto-reply on unanswered emails</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Database Backup &amp; Verified Restore</h2>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-create-backup">Create Backup Now</button>
+            </div>
+            <div class="inline-form">
+              <input type="text" id="restore-backup-path" placeholder="Path to verified backup .db file...">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-backup">Restore Backup</button>
+            </div>
+            <div id="backup-status-output" class="result-box" hidden></div>
+          </article>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="action_save_settings">Save Settings</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- NATIVE DIALOG 1: QUICK FORWARD-TO-JARVIS CAPTURE -->
+  <dialog id="quick-capture-dialog" aria-labelledby="quick-capture-title">
+    <div class="dialog-header">
+      <h1 id="quick-capture-title" class="dialog-title">Forward to Jarvis (Local Capture)</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form id="quick-capture-form" class="dialog-body">
+      <div class="form-grid">
+        <label class="field">
+          <span>Target Virtual Identity</span>
+          <select id="qc-identity">
+            <option value="jarvis@ai.invalid">Jarvis (jarvis@ai.invalid)</option>
+            <option value="memory@ai.invalid">Jarvis Memory (memory@ai.invalid)</option>
+            <option value="secretary@ai.invalid">Jarvis Secretary (secretary@ai.invalid)</option>
+            <option value="scrum@ai.invalid">Jarvis Scrum (scrum@ai.invalid)</option>
+            <option value="analyst@ai.invalid">Jarvis Analyst (analyst@ai.invalid)</option>
+            <option value="critic@ai.invalid">Jarvis Critic (critic@ai.invalid)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Email Subject (Optional)</span>
+          <input type="text" id="qc-subject" placeholder="Original email subject">
+        </label>
+      </div>
+      <label class="field">
+        <span>Your Instruction (English or فارسی)</span>
+        <textarea id="qc-instruction" rows="4" autofocus placeholder="e.g., Remember this and remind me tomorrow at 10."></textarea>
+      </label>
+      <label class="field">
+        <span>Quoted Email Content (Optional, Treated as Untrusted Data)</span>
+        <textarea id="qc-quoted" rows="3" placeholder="Optional forwarded message excerpt..."></textarea>
+      </label>
+
+      <div id="qc-progress-box" class="progress-box" hidden>
+        <div class="progress-header">
+          <span class="pill" id="qc-state-pill">capturing</span>
+          <span class="muted-sm" id="qc-step-label">Capturing locally...</span>
+          <button type="button" class="btn btn-danger btn-xs" id="btn-qc-cancel" hidden>Cancel</button>
+        </div>
+        <div id="qc-provisional" class="provisional-output" hidden></div>
+        <div id="qc-final" class="final-output" hidden></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="btn-qc-close">Close</button>
+        <button type="submit" class="btn btn-primary" id="btn-qc-submit">Capture &amp; Run</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: DIAGNOSTICS CENTER & SANITIZED EXPORT -->
+  <dialog id="diagnostics-dialog" aria-labelledby="diagnostics-title" class="dialog-wide">
+    <div class="dialog-header">
+      <h1 id="diagnostics-title" class="dialog-title">Diagnostics Center (29 Checks)</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="toolbar">
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-diag-run" autofocus>Run All Checks</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-diag-preview">Preview Sanitized Bundle</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-diag-export">Export Sanitized ZIP</button>
+        </div>
+        <span class="pill" id="diag-overall-pill">—</span>
+      </div>
+      <div id="diag-export-notice" class="result-box" hidden></div>
+      <div tabindex="0" role="region" aria-labelledby="diag-table-caption" class="table-wrapper">
+        <table class="data-table">
+          <caption id="diag-table-caption" class="sr-only">Diagnostic Check Results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Category</th>
+              <th scope="col">Status</th>
+              <th scope="col">Summary</th>
+            </tr>
+          </thead>
+          <tbody id="diag-checks-tbody"></tbody>
+        </table>
+      </div>
+      <div id="diag-preview-pane" class="result-box" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 3: EDIT APPROVAL (VOID OLD & CREATE NEW) -->
+  <dialog id="edit-approval-dialog" aria-labelledby="edit-approval-title">
+    <div class="dialog-header">
+      <h1 id="edit-approval-title" class="dialog-title">Edit Approval Payload (Voids Prior Approval)</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form id="edit-approval-form" class="dialog-body">
+      <input type="hidden" id="edit-apr-id">
+      <label class="field">
+        <span>Target ID</span>
+        <input type="text" id="edit-apr-target" required>
+      </label>
+      <label class="field">
+        <span>Payload JSON</span>
+        <textarea id="edit-apr-payload" rows="7" autofocus required></textarea>
+      </label>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="btn-edit-apr-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Void Old &amp; Save New Approval</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG 4: FIRST-RUN SETUP WIZARD -->
+  <dialog id="wizard-dialog" aria-labelledby="wizard-title">
+    <div class="dialog-header">
+      <h1 id="wizard-title" class="dialog-title">Welcome to Jarvis — Local Enterprise Setup</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form id="wizard-form" class="dialog-body">
+      <p class="panel-desc">
+        Configure Jarvis for safe local operation. All secrets are encrypted with Windows DPAPI and never written to config.json.
+      </p>
+      <div class="form-grid">
+        <label class="field">
+          <span>Operating Mode</span>
+          <select id="wiz-mode" autofocus>
+            <option value="simulation">Simulation Mode (Offline Synthetic Dataset)</option>
+            <option value="production">Production Mode (Classic Outlook &amp; Corporate Systems)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Language</span>
+          <select id="wiz-language">
+            <option value="en">English (LTR)</option>
+            <option value="fa">فارسی (RTL)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>LiteLLM Base URL</span>
+          <input type="text" id="wiz-litellm-url" placeholder="Local LiteLLM gateway URL">
+        </label>
+        <label class="field">
+          <span>LiteLLM API Key (Optional, DPAPI)</span>
+          <input type="password" id="wiz-litellm-key" autocomplete="new-password" placeholder="Optional API key">
+        </label>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="btn-wiz-skip">Skip for Now</button>
+        <button type="submit" class="btn btn-primary">Complete Setup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG 5: EDIT MEMORY -->
+  <dialog id="edit-memory-dialog" aria-labelledby="edit-memory-title">
+    <div class="dialog-header">
+      <h1 id="edit-memory-title" class="dialog-title">Edit Memory Record</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form id="edit-memory-form" class="dialog-body">
+      <input type="hidden" id="edit-mem-id">
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="edit-mem-title" autofocus required>
+      </label>
+      <label class="field">
+        <span>Content</span>
+        <textarea id="edit-mem-content" rows="5" required></textarea>
+      </label>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="btn-edit-mem-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG 6: EDIT OBJECTIVE -->
+  <dialog id="edit-objective-dialog" aria-labelledby="edit-objective-title">
+    <div class="dialog-header">
+      <h1 id="edit-objective-title" class="dialog-title">Modify Objective Schedule</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-xs" value="close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form id="edit-objective-form" class="dialog-body">
+      <input type="hidden" id="edit-obj-id">
+      <label class="field">
+        <span>Deadline (UTC ISO-8601)</span>
+        <input type="text" id="edit-obj-deadline" autofocus placeholder="2026-12-30T12:00:00+00:00">
+      </label>
+      <label class="field">
+        <span>Next Evaluation (UTC ISO-8601)</span>
+        <input type="text" id="edit-obj-next-eval" placeholder="2026-12-24T09:00:00+00:00">
+      </label>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="btn-edit-obj-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update Objective</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

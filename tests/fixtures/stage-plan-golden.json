@@ -1,0 +1,200 @@
+{
+ "6 stories, 0% entered, seed 1": {
+  "hash": "52aa4eca652e18d265802e6ec7bb6c984660ba0f107896bf4cd43ee3665dd9c3",
+  "total": -9693.645811029826,
+  "suggested": 6,
+  "method": "local search"
+ },
+ "6 stories, 0% entered, seed 1, local search, weights": {
+  "hash": "9efa9745d4ebfc00e6c3dbfe393a465c00c9465281df0c806c23c727f8ec11f4",
+  "total": 1807.768535771355,
+  "suggested": 6,
+  "method": "local search"
+ },
+ "6 stories, 0% entered, seed 2": {
+  "hash": "c8bc11707861381cbde9e1e7a2b96dcd3824f2f5cc17bea56dced0b71d19bd00",
+  "total": 1478.5342027530335,
+  "suggested": 4,
+  "method": "local search"
+ },
+ "6 stories, 0% entered, seed 2, local search, weights": {
+  "hash": "cb7b234cf8ac4558ed7a94623bea428b78154b416f430f6fd63122ac7043504a",
+  "total": -61.62681644519108,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "6 stories, 0% entered, seed 3": {
+  "hash": "e105607f2c6740b39d7646aa6d32b8a836320fa8c1823e7e0ac63ec1447aeea1",
+  "total": -10577.482083856838,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "6 stories, 0% entered, seed 3, local search, weights": {
+  "hash": "858f77197895a410282710881a7f56184c444eec696115b7dde5ea4ea60e9808",
+  "total": -417.3234071556785,
+  "suggested": 4,
+  "method": "local search"
+ },
+ "6 stories, 50% entered, seed 4": {
+  "hash": "692ce468e9528e0f3c03420b7a06060fbce076b64b3518b6855da872b422cc6c",
+  "total": 142.65401035470745,
+  "suggested": 2,
+  "method": "exhaustive"
+ },
+ "6 stories, 50% entered, seed 4, local search, weights": {
+  "hash": "110948b3e95e06939b896b79a758bd68b342a14e3f248b5ca6aef98861f13706",
+  "total": 0,
+  "suggested": 0,
+  "method": "local search"
+ },
+ "6 stories, 50% entered, seed 5": {
+  "hash": "20387cdea31b8f90623f44f7177ea3f185150f393210d24f8faf82aaa0446bfd",
+  "total": 0,
+  "suggested": 1,
+  "method": "exhaustive"
+ },
+ "6 stories, 50% entered, seed 5, local search, weights": {
+  "hash": "9a8c72134f1471984835d736dbb6817944b0bf29dc0799b6cb2b5463947733b3",
+  "total": -16526.291668471564,
+  "suggested": 3,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 6": {
+  "hash": "76574d9dfb7d445963dbe2ba54865a6ad7baed50e2fa81021562f49d19284e84",
+  "total": 9183.784449982455,
+  "suggested": 15,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 6, local search, weights": {
+  "hash": "b3c97cbc4ec3b1e6db1f506272c409864a899297a303f30226bce2af4cde195c",
+  "total": 7048.12018266619,
+  "suggested": 15,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 7": {
+  "hash": "d19752b72bfca23e4994a7b2ad583c792a3ccf95cf7788056f3e7598f5998d4c",
+  "total": 9219.826684180407,
+  "suggested": 15,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 7, local search, weights": {
+  "hash": "e319c6055104be43840c1ba8215d517767f89a9b5ea64b262ddcdcfd287b5d5b",
+  "total": 9237.514352944674,
+  "suggested": 16,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 8": {
+  "hash": "8423311e58206db1fd6de9e6923a77dfbc2dcdde31532930dd0621d3d5bf1592",
+  "total": 6760.409495366217,
+  "suggested": 17,
+  "method": "local search"
+ },
+ "20 stories, 0% entered, seed 8, local search, weights": {
+  "hash": "353853bfd13e8b628bef710288af312e51a25f6e7c4c0c58bbb350b7b8e0be22",
+  "total": 6370.818859269831,
+  "suggested": 15,
+  "method": "local search"
+ },
+ "20 stories, 60% entered, seed 9": {
+  "hash": "28bf3fcd6c062c2957860a3a7d8e2f29860ef94aa3dfa0e7e66a6dea12a09f23",
+  "total": -419.40857249070484,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "20 stories, 60% entered, seed 9, local search, weights": {
+  "hash": "aa483a76aa140b4ec69f5970a8155bb5529152730ffa87e605f886c0dd7496ff",
+  "total": 1943.2100362565172,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "20 stories, 60% entered, seed 10": {
+  "hash": "17cb694663bf692f94657d0e71adde581bc50568de6056e81df37e3719f28ee3",
+  "total": 898.3448351187853,
+  "suggested": 4,
+  "method": "local search"
+ },
+ "20 stories, 60% entered, seed 10, local search, weights": {
+  "hash": "44be47feb5a6838c5da6519bd058325967540b4674b809e6400ba8bab1f95f4f",
+  "total": 1790.7208520038519,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "40 stories, 0% entered, seed 11": {
+  "hash": "8d4edb82c8a0189fa53c152e41b9350c13eff54255a3ea83994d1c00460b4e8e",
+  "total": 18327.24526671536,
+  "suggested": 32,
+  "method": "local search"
+ },
+ "40 stories, 0% entered, seed 11, local search, weights": {
+  "hash": "0113db9a846604427e57391874169c46fead145c68771769fd11bde66b8b537d",
+  "total": 12699.67851728701,
+  "suggested": 30,
+  "method": "local search"
+ },
+ "40 stories, 0% entered, seed 12": {
+  "hash": "e8d30f7c82a01b216694fe0f6db39c30ef92565840395fa1e9734fcd675ae1e2",
+  "total": 19486.49202688173,
+  "suggested": 32,
+  "method": "local search"
+ },
+ "40 stories, 0% entered, seed 12, local search, weights": {
+  "hash": "8d1dd148769399ce358438857b946e6750bf80e5371783b551c8e1df184185f4",
+  "total": 12688.005023182504,
+  "suggested": 31,
+  "method": "local search"
+ },
+ "40 stories, 80% entered, seed 13": {
+  "hash": "c4365d7f3cea14f9b62f966f934a40101962547ebcc28f4e0e77ba7b2ee6dce0",
+  "total": 653.2082187668834,
+  "suggested": 5,
+  "method": "local search"
+ },
+ "40 stories, 80% entered, seed 13, local search, weights": {
+  "hash": "090bad93f2a1d02b753fe08db30c5060df8912a13dba3a9df3805ff5e90c7243",
+  "total": -264182.7453968387,
+  "suggested": 2,
+  "method": "local search"
+ },
+ "80 stories, 0% entered, seed 14": {
+  "hash": "78fdfd3f2a158502c223da387dc760396fdfa908e5ec97fcd65b56aa41a48dd1",
+  "total": 40638.2653443906,
+  "suggested": 65,
+  "method": "local search"
+ },
+ "80 stories, 0% entered, seed 15": {
+  "hash": "8ba9679115da691e0d06439b9daf3de66eabefdaf37b1eb448b1561d38c0ce4e",
+  "total": 36071.59101174543,
+  "suggested": 67,
+  "method": "local search"
+ },
+ "80 stories, 50% entered, seed 16": {
+  "hash": "b127eccedecfaeb8e513132e25c1f3aad1d51d67e1b386d47b789323c0d0aab0",
+  "total": -53658.9448423732,
+  "suggested": 17,
+  "method": "local search"
+ },
+ "160 stories, 0% entered, seed 17": {
+  "hash": "36e980d8e2ac111004b29ff16ecd105927e67df0f45121f15f0a432ff11a29a8",
+  "total": 84442.47946011086,
+  "suggested": 135,
+  "method": "local search"
+ },
+ "160 stories, 80% entered, seed 18": {
+  "hash": "b14465cea22fb315a3ac2b7b21de27af256eb4a02044ee6762053e53b81b3fdb",
+  "total": -21435.590115895095,
+  "suggested": 19,
+  "method": "local search"
+ },
+ "40 stories, no capacity pools": {
+  "hash": "6319545c5002fff51c2a2b5cfa1518c65a3644946fb8f9ae4688e30ccdc3f630",
+  "total": 20774.80143226102,
+  "suggested": 29,
+  "method": "local search"
+ },
+ "40 stories, P01 and P06 off": {
+  "hash": "4211cf976eaba3e77f41c67fcea9ed1510550e5d2b2a6f73469c6ac826a22c23",
+  "total": 9733.816316386914,
+  "suggested": 25,
+  "method": "local search"
+ }
+}

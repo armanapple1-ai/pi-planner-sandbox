@@ -1,0 +1,62 @@
+[
+  {
+    "message_id": "fa_msg_001",
+    "conversation_id": "conv_fa_dev_1004",
+    "folder": "Inbox",
+    "sender": "ali.rezaei@example.invalid",
+    "sender_name": "علی رضایی",
+    "to": ["scrum.lead@example.invalid"],
+    "subject": "به‌روزرسانی وضعیت تسک DEV-1004 در اسپرینت جدید",
+    "body_text": "سلام،\n\nگزارش تست یکپارچه‌سازی تسک DEV-1004 تا تاریخ ۱۴۰۵/۱۰/۰۳ (1405/10/03) آماده می‌شود و برای بررسی تیم ارسال خواهد شد. در حال حاضر پیاده‌سازی بخش بازیابی توکن انجام‌شده و فقط تست‌های نهایی باقی مانده است.",
+    "received_at_utc": "2026-12-22T05:30:00+00:00",
+    "unread": true,
+    "jira_keys": ["DEV-1004"],
+    "jalali_date": "1405/10/01",
+    "tags": ["commitment", "fa", "testing"]
+  },
+  {
+    "message_id": "fa_msg_002",
+    "conversation_id": "conv_fa_planning",
+    "folder": "Inbox",
+    "sender": "mina.rahimi@example.invalid",
+    "sender_name": "مینا رحیمی",
+    "to": ["team@example.invalid"],
+    "subject": "برنامه‌ریزی ظرفیت تیم Framework برای جلسه چهارشنبه",
+    "body_text": "دوستان عزیز،\n\nظرفیت تیم Framework در اسپرینت 2026-S14 بیش از ۱۱۸ درصد برآورد شده است. لطفاً پیش از جلسه برنامه‌ریزی روز 1405/10/02 اولویت‌بندی تسک‌های FWK-1024 و DEV-1006 را مرور کنید تا بتوانیم محدوده واقعی را نهایی کنیم.",
+    "received_at_utc": "2026-12-22T06:20:00+00:00",
+    "unread": true,
+    "jira_keys": ["FWK-1024", "DEV-1006"],
+    "jalali_date": "1405/10/01",
+    "tags": ["capacity", "fa", "sprint_planning"]
+  },
+  {
+    "message_id": "fa_msg_003",
+    "conversation_id": "conv_fa_followup",
+    "folder": "Inbox",
+    "sender": "sara.ahmadi@example.invalid",
+    "sender_name": "سارا احمدی",
+    "to": ["scrum.lead@example.invalid"],
+    "subject": "پیگیری وابستگی‌های مسدودکننده DEV-1006",
+    "body_text": "لطفاً پیگیری کنید که آیا پیش‌نیازهای DEV-1004 یعنی DEV-1001 و DEV-1002 بسته شده‌اند یا خیر. اگر تا 1405/10/05 پاسخی از تیم زیرساخت دریافت نشود، زمان‌بندی انتشار DEV-1006 به تعویق می‌افتد.",
+    "received_at_utc": "2026-12-22T07:10:00+00:00",
+    "unread": true,
+    "jira_keys": ["DEV-1006", "DEV-1004", "DEV-1001", "DEV-1002"],
+    "jalali_date": "1405/10/01",
+    "tags": ["followup", "dependency", "fa"]
+  },
+  {
+    "message_id": "fa_msg_004",
+    "conversation_id": "conv_fa_ux_commitment",
+    "folder": "Inbox",
+    "sender": "neda.nouri@example.invalid",
+    "sender_name": "ندا نوری",
+    "to": ["scrum.lead@example.invalid"],
+    "subject": "تأیید نهایی طراحی‌ها و مستندات UX",
+    "body_text": "با سلام،\n\nبازبینی طراحی‌های مربوط به DEV-1005 تکمیل شده است و گزارش نهایی تا ساعت ۱۵ روز ۱۴۰۵/۱۰/۰۴ تحویل داده می‌شود. پیشنهاد می‌کنم تغییرات به‌صورت مرحله‌ای در محیط تست بارگذاری شوند.",
+    "received_at_utc": "2026-12-22T07:25:00+00:00",
+    "unread": false,
+    "jira_keys": ["DEV-1005"],
+    "jalali_date": "1405/10/01",
+    "tags": ["ux", "commitment", "fa"]
+  }
+]

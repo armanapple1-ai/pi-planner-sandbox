@@ -1,0 +1,66 @@
+/* PI Planner file tree. Colors come from the active theme (themes.css) with fallbacks. */
+.pi-file-tree {
+  color: var(--theme-ink, #1f2933);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.pi-file-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding-right: 8px;
+  border-radius: var(--ui-radius, 6px);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pi-file-tree-row:hover {
+  background: var(--theme-soft, #f1f5f9);
+}
+
+.pi-file-tree-row:focus-visible {
+  outline: 2px solid var(--theme-primary, #2563eb);
+  outline-offset: -2px;
+}
+
+.pi-file-tree-row.is-selected {
+  background: var(--theme-primary, #2563eb);
+  color: var(--theme-on-primary, #ffffff);
+}
+
+.pi-file-tree-row.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pi-file-tree-chevron {
+  display: inline-block;
+  width: 12px;
+  flex: 0 0 12px;
+  color: var(--theme-muted, #64748b);
+  text-align: center;
+}
+
+.pi-file-tree-row.is-selected .pi-file-tree-chevron {
+  color: inherit;
+}
+
+.pi-file-tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pi-file-tree-empty {
+  margin: 0;
+  padding: 8px;
+  color: var(--theme-muted, #64748b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-file-tree-row {
+    transition: none;
+  }
+}

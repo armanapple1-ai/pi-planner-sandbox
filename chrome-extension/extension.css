@@ -1,0 +1,36 @@
+:host { all:initial; position:fixed; inset:0; z-index:2147483647; display:block; color-scheme:light; }
+*, *::before, *::after { box-sizing:border-box; }
+[hidden] { display:none!important; }
+.story-cockpit { font:14px/1.5 "Segoe UI",Tahoma,Arial,sans-serif; height:100%; overflow:auto; overscroll-behavior:contain; }
+button, input, select { font:inherit; }
+button, summary { cursor:pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #0866f5; outline-offset:3px; }
+h2, h3, p { margin:0 0 10px; }
+.sv-appbar { flex-wrap:wrap; height:auto; min-height:52px; padding:10px 18px; }
+.sv-appbar label { display:flex; gap:6px; align-items:center; font-size:12px; }
+.sv-sidebar h2 { margin:0; }
+.sv-module > summary { color:#42526e; font-weight:600; padding:6px 0; }
+.sv-module-body { padding:8px 0; }
+.sv-field dd { overflow-wrap:anywhere; }
+.sv-error { margin:18px; padding:22px; }
+.sv-badge { display:inline-block; background:#edf2f8; border-radius:4px; padding:2px 7px; font-size:12px; }
+.sv-badge.done { color:#216e4e; background:#dcfff1; }
+.sv-badge.indeterminate { color:#0747a6; background:#deebff; }
+.sv-scroll { overflow:auto; }
+.sv-relations { width:100%; border-collapse:collapse; font-size:13px; }
+.sv-relations th, .sv-relations td { text-align:start; padding:9px; border-bottom:1px solid #e1e8f2; }
+.sv-relations th { color:#6b778c; font-weight:500; }
+.sv-relations .current { background:#eef5ff; }
+.sv-key { white-space:nowrap; }
+.sv-notice { color:#6b7d96; font-size:12px; margin-top:8px; }
+.sv-comments-toggle { display:inline-flex!important; }
+.sv-native-launcher { position:fixed; bottom:22px; right:22px; border:1px solid #cfe0fb; border-radius:24px; background:#1c3042; color:white; padding:12px 18px; font:600 14px "Segoe UI",Tahoma,sans-serif; box-shadow:0 4px 20px #14244733; }
+:host(.native) { pointer-events:none; }
+:host(.native) .story-cockpit { background:transparent; min-height:0; height:0; overflow:visible; pointer-events:none; }
+.sv-native-launcher { pointer-events:auto; }
+@media(max-width:1100px) {
+  .sv-page { display:block; }
+  .sv-sidebar { position:static; width:auto; height:65vh; transform:none; visibility:visible; border-top:1px solid #e1e8f2; }
+  .sv-sidebar:not(.is-open) { display:flex; }
+}
+@media(max-width:600px) { .sv-brand { font-size:13px; } .sv-main { padding:10px; } .sv-appbar label { width:100%; } .sv-relations th, .sv-relations td { padding:7px; } }

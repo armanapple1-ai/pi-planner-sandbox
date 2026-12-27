@@ -1,0 +1,26 @@
+/* Combiner team files: a team picker and a plain list of that team's sheets. */
+.cb-switch{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--collab-line)}
+.cb-switch a{padding:8px 14px;text-decoration:none;color:var(--collab-muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.cb-switch a[aria-current]{color:var(--collab-ink);border-bottom-color:var(--collab-primary)}
+
+.tf{max-width:860px}
+.tf .tf-head{display:flex;align-items:center;gap:16px;margin:8px 0 14px;flex-wrap:wrap}
+.tf .tf-head h3{margin:0;font-size:18px;margin-right:auto}
+.tf .tf-other{margin:0;display:flex;align-items:center;gap:8px;font-weight:400;font-size:13px;color:var(--collab-muted)}
+.tf .tf-other select{margin:0;padding:6px 10px;font-size:13px}
+.tf .tf-search{margin:0}
+.tf .tf-search input[type=search]{margin:0;width:200px;padding:7px 12px;font-size:13px}
+.tf .tf-files{list-style:none;margin:0;padding:0;border:1px solid var(--collab-line);border-radius:12px;background:var(--collab-surface,#fff);overflow:hidden}
+.tf .tf-files li+li{border-top:1px solid var(--collab-line)}
+.tf .tf-file{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:var(--collab-ink)}
+.tf .tf-file:hover,.tf .tf-file:focus-visible{background:var(--collab-field,#f4f5f2)}
+.tf .tf-icon{flex:none;width:28px;height:34px}
+.tf .tf-page{fill:#fff;stroke:#3c8d4f;stroke-width:1.1}.tf .tf-fold{fill:#d9eedd;stroke:#3c8d4f;stroke-width:1.1}.tf .tf-grid{fill:#e7f4e9;stroke:#3c8d4f;stroke-width:.8}
+.tf .tf-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tf .tf-text strong{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf .tf-text small{font-size:12px;color:var(--collab-muted)}
+.tf .tf-state{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tf .tf-ok{background:#e4f2e1;color:#2f6a2b}.tf .tf-bad{background:#fbe5e0;color:#a53226}.tf .tf-empty.tf-state,.tf .tf-state.tf-empty{background:#eef0ec;color:#5f6b5c;padding:3px 10px}
+.tf .tf-open{font-size:13px;font-weight:600;color:var(--collab-primary);white-space:nowrap}
+.tf-empty{color:var(--collab-muted);font-size:14px;padding:18px;margin:0}
+@media (max-width:640px){.tf .tf-search{width:100%}.tf .tf-search input[type=search]{width:100%}.tf .tf-file{flex-wrap:wrap}.tf .tf-text{flex-basis:calc(100% - 50px)}}

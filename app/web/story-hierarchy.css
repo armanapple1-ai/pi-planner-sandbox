@@ -1,0 +1,559 @@
+/* Shared table profiles inherit Planning's tags, relation colors and flow outlines.
+ * Every hierarchy shares presentation controls; only editable tables opt into Planning editors. */
+.story-hierarchy-surface.stories { min-width:0; }
+/* Sliding rows must not create a temporary vertical scroll range in the
+   horizontal table scroller. Clip only the moving rows' vertical overflow. */
+.story-hierarchy-surface:has(> table.dependency-ghosting) { overflow-y:clip; }
+.story-hierarchy-table .stage-with-lock{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;vertical-align:middle}
+.story-hierarchy-table .stage-with-lock .stage{min-width:0;flex:1}
+.story-hierarchy-table .planning-lock{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;padding:4px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--theme-muted,#77869b);cursor:pointer;vertical-align:middle}
+.story-hierarchy-table .planning-lock:hover{background:var(--theme-soft,#edf3fc);border-color:var(--theme-line,#d0d4dc);color:var(--theme-primary,#2464c5)}
+.story-hierarchy-table .planning-lock.is-locked{color:var(--theme-primary,#2464c5);background:var(--theme-soft,#edf3fc)}
+.story-hierarchy-table .planning-lock.is-readonly{cursor:default}
+.story-hierarchy-table .planning-lock:focus-visible{outline:2px solid var(--theme-primary,#2464c5);outline-offset:2px}
+.story-hierarchy-table .planning-lock:disabled{opacity:.45;cursor:wait}
+/* Group collapse/expand are disabled when the table has no groups (Stories): unavailable, not loading. */
+.hierarchy-group-actions button:disabled{cursor:not-allowed}
+.table-scroll:has(> .story-hierarchy-surface),.sv-deps-scroll { position:relative; }
+.story-hierarchy-table { --dependency-key-gutter:8px; table-layout:fixed; width:100%; min-width:1100px; color:var(--theme-ink,#20314b); }
+.story-hierarchy-table :is(th,td)[data-col="relationship"] { width:34px; }
+:root:not([data-appearance="jira"]) .story-hierarchy-table :is(th,td)[data-col="relationship"] { width:44px; }
+.story-hierarchy-table :is(th,td)[data-col="issue-key"] { width:56px; text-align:center; }
+.story-hierarchy-table :is(th,td)[data-col="summary"] { width:280px; }
+.story-hierarchy-table :is(th,td)[data-col="business-service"] { width:140px; }
+:is(table.stories, table.story-hierarchy-table) tbody tr:not(.group-row) > td[data-col="business-service"]:not(.cell-editing) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+.story-hierarchy-table :is(th,td)[data-col="dev-time"] { width:80px; }
+.story-hierarchy-table :is(th,td)[data-col="dev-stage"] { width:100px; white-space:nowrap; }
+.story-hierarchy-table :is(th,td)[data-col="status"] { width:130px; }
+.story-hierarchy-table :is(th,td)[data-col="description"] { width:200px; }
+.story-hierarchy-table .story-issue-identity { flex-direction:column; justify-content:center; gap:3px; }
+.story-hierarchy-table .issue-type-tag.type-dependent-story,
+html[data-theme="modern"]:not(#mui) .story-hierarchy-table .issue-type-tag.type-dependent-story { background:#fff3cd; border:1px solid #f2cc75; color:#8a4b08!important; }
+.dependency-column-row .summary .dependency-relation-label > small.technology-badge,
+.story-hierarchy-table .dependency-relation-label > .technology-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #cbd7e8;
+  background: #eef3fa;
+  color: #355070;
+  font: 700 calc(10px * var(--site-font-scale, 1))/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.story-hierarchy-table .dependency-relation-label > .technology-badge[data-tech="java"] {
+  background: #e8f1ff; border-color: #bfd6fa; color: #1755b3;
+}
+.story-hierarchy-table .dependency-relation-label > .technology-badge[data-tech="dotnet"] {
+  background: #f1ebff; border-color: #d4c2fa; color: #6438b8;
+}
+.story-hierarchy-table .dependency-relation-label > .technology-badge[data-tech="unclassified"] {
+  background: #fff3cd; border-color: #f2cc75; color: #8a4b08;
+}
+.story-hierarchy-table .dependency-toggle { position:relative; z-index:1; }
+.story-hierarchy-table .hierarchy-relationship-controls { display:flex; align-items:center; justify-content:flex-start; gap:1px; }
+:root:not(#fit) .story-hierarchy-table .sp-dependency-chevron { width:18px!important; min-width:18px!important; height:20px; padding:2px!important; }
+:root:not(#fit) .story-hierarchy-table .hierarchy-relationship-controls > .dependency-toggle-space { flex:0 0 18px; width:18px; }
+:root:not([data-appearance="jira"]) .story-hierarchy-table .hierarchy-relationship-controls > :is(.dependency-toggle, .dependency-toggle-space):first-child { margin-inline-start:10px; }
+:root:not([data-appearance="jira"]) .story-hierarchy-table .hierarchy-relationship-controls > .hierarchy-pick + :is(.dependency-toggle, .dependency-toggle-space) { margin-inline-start:8px; }
+:root:not(#fit) .story-hierarchy-table .hierarchy-relationship-controls > .story-indicators { flex-direction:row; flex-wrap:nowrap; gap:1px; margin-inline-start:auto; }
+:root:not(#fit) .story-hierarchy-table .hierarchy-relationship-controls .story-indicator { width:15px; height:15px; border-radius:4px; }
+:root:not(#fit) .story-hierarchy-table .hierarchy-relationship-controls .story-indicator .sp-icon { width:10px; height:10px; }
+/* Keep text badges on one optical line even when rows use a larger font.
+   Jira's issue-type icons retain their own square dimensions. */
+.story-hierarchy-table .dependency-column-row {
+  --dependency-badge-height:max(18px, 1.55em);
+}
+.story-hierarchy-table .hierarchy-level,
+:root:not(#fit) .story-hierarchy-table .dependency-column-row .dependency-relation-label > :is(strong,.issue-type-tag,.technology-badge) {
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; height:var(--dependency-badge-height);
+  padding:0 4px; margin:0; border-radius:5px;
+  line-height:1; font-weight:600; white-space:nowrap; vertical-align:middle;
+}
+.story-hierarchy-table .dependency-column-row .dependency-relation-label { gap:4px; }
+.story-hierarchy-table .hierarchy-level {
+  flex:none; min-width:18px; padding-inline:2px;
+  color:var(--theme-primary,#2464c5);
+  background:color-mix(in srgb,currentColor 10%,var(--theme-surface,#fff));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 20%,transparent);
+}
+.story-hierarchy-table .hierarchy-relationship-controls .sp-dependency-chevron svg {
+  flex:none; max-width:16px; max-height:16px;
+}
+/* Draw over the pinned body cells (3) and beneath the pinned headers (5). */
+.table-scroll:has(> .story-hierarchy-surface) > :is(.dependency-flow-layer, .dependency-flow-leaving) { z-index:4; }
+.story-hierarchy-table .stage-readonly { white-space:nowrap; }
+.story-hierarchy-table .story-summary > span { max-width:100%; }
+.story-hierarchy-table .issue-type-tag { display:inline-flex; align-items:center; justify-content:center; min-width:52px; }
+.story-hierarchy-table .status-tag { display:inline-flex; justify-content:center; min-width:90px; max-width:100%; }
+.sv-hierarchy-group { margin-top:20px; }
+.sv-hierarchy-group > h3 { margin:0 0 8px; font-size:14px; color:var(--theme-ink,#20314b); }
+.sv-hierarchy-group > h3 small { margin-inline-start:6px; color:var(--theme-muted,#66758b); font-weight:400; }
+.hierarchy-context { margin-top:14px; color:var(--theme-ink,#20314b); }
+.hierarchy-context > summary { width:fit-content; cursor:pointer; color:var(--theme-muted,#66758b); font-size:12px; }
+.hierarchy-context > .table-scroll,.hierarchy-context > dl { margin-top:10px; }
+.hierarchy-context dl > div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px; padding:6px 0; }
+.hierarchy-context dt,.hierarchy-context dd { margin:0; font-size:12px; }
+
+/* Keep the story identity visible while the remaining columns scroll. */
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) { table-layout: fixed; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) tbody td[data-col] { width: auto; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) :is(thead th, tbody tr:not(.group-row) td)[data-col="relationship"] { position: sticky; left: 0; z-index: 3; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) :is(thead th, tbody tr:not(.group-row) td)[data-col="issue-key"] { position: sticky; left: var(--story-pin-controls, 34px); z-index: 3; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) :is(thead th, tbody tr:not(.group-row) td)[data-col="summary"] { position: sticky; left: var(--story-pin-key, 90px); z-index: 3; box-shadow: 2px 0 5px -4px #243b63; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) thead th:is([data-col="relationship"], [data-col="issue-key"], [data-col="summary"]) { z-index: 5; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) tbody tr:not(.group-row) td:is([data-col="relationship"], [data-col="issue-key"], [data-col="summary"]) { background: #fff; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) tbody tr.story-row.current td:is([data-col="relationship"], [data-col="issue-key"], [data-col="summary"]) { background: #eff6ff; }
+
+/* Use the same size for values, controls and badges inside story cells across themes. */
+:root:not(#story-row-text):not(#story-row-text) .story-hierarchy-table tbody :is(td[data-col],td[data-extra-col],td[data-col] *,td[data-extra-col] *) {
+  font-size:calc(12px * var(--site-font-scale, 1));
+}
+:is(table.stories, table.story-hierarchy-table) thead th { font-size: calc(11.5px * var(--site-font-scale, 1)); }
+/* Distinct, accessible header surface across main and floating/pinned story hierarchy tables. */
+:root:not(#hierarchy-th):not(#hierarchy-th) :is(table.stories, table.story-hierarchy-table, .story-floating-header table) thead th {
+  background: var(--story-th-bg, #eef3fa);
+  color: var(--story-th-fg, #2c3e57);
+  border-bottom: 1px solid var(--story-th-border, #d8e2ef);
+}
+:root:not(#hierarchy-th):not(#hierarchy-th) :is(table.stories, table.story-hierarchy-table, .story-floating-header table) thead th + th::before {
+  background: var(--story-th-border, #d8e2ef);
+}
+table.stories:not(.story-hierarchy-table,.story-floating-clone) td[data-col="relationship"] .sp-dependency-chevron { transform: translateX(-5px); }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) .issue-type-tag { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 52px; }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) td.story-summary > .issue-type-tag + span { max-width: calc(100% - 64px); }
+:is(table.stories, table.story-hierarchy-table):not(.story-floating-clone) .status-tag { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: min(132px, 100%); max-width: 100%; white-space: nowrap; }
+
+.hierarchy-table { min-width:0; }
+.hierarchy-table-tools { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:12px; padding:10px 20px; border-bottom:1px solid #edf1f7; }
+.hierarchy-table-tools .legend { margin-right:auto; }
+.hierarchy-table [hidden] { display:none !important; }
+.hierarchy-table .story-time-total { display:flex; gap:12px; padding:10px 20px; font-size:12px; color:var(--theme-muted,#66758b); }
+
+.hierarchy-group-actions { display:flex; gap:4px; }
+.hierarchy-group-actions button { display:inline-flex; align-items:center; justify-content:center; min-width:30px; padding:6px; }
+
+/* Root-cause descriptions preserve paragraphs and follow the text direction. */
+.story-hierarchy-table td.extra-col[data-extra-col="Root Cause Description"] {
+  direction:rtl;
+  text-align:right!important;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  overflow:visible;
+  text-overflow:clip;
+  max-width:none;
+  line-height:1.65;
+}
+.story-hierarchy-table td[data-extra-col="Root Cause Description"] > span {
+  display:block;
+  max-width:100%;
+  text-align:start;
+  unicode-bidi:isolate;
+}
+.story-hierarchy-table td[data-extra-col="Root Cause Description"].editable-cell > .muted {
+  display:block;
+  direction:rtl;
+  cursor:text;
+  text-align:start;
+  color:var(--theme-muted,#657892);
+}
+.story-hierarchy-table td[data-extra-col="Root Cause Description"].editable-cell:hover > .muted {
+  color:var(--theme-primary,#0866f5);
+}
+
+/* Fit visible columns to the viewport, allowing full text to grow the rows. */
+table.story-hierarchy-table.content-fit-columns { min-width:0; max-width:100%; }
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns :is(th,td)[data-col],
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns :is(th,td)[data-extra-col] {
+  box-sizing:border-box; min-width:0; max-width:none; padding:6px 5px!important;
+  white-space:normal; overflow-wrap:anywhere; text-overflow:clip; overflow:visible;
+}
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns :is(th,td)[data-col="relationship"] { padding-inline:2px!important; }
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns :is(th,td)[data-col="issue-key"] { padding-inline:3px!important; }
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns .dependency-flow-root td[data-col="issue-key"] {
+  padding-inline-start:calc(3px + var(--dependency-key-gutter))!important;
+}
+:root:not(#fit) .content-fit-columns :is(.status-tag,.issue-type-tag,.stage-readonly,.issue-link) {
+  min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip;
+}
+/* A status stays one pill on one line: its column's minimum is the whole label (story-columns.js). */
+:root:not(#fit) .content-fit-columns .status-tag { white-space:nowrap; overflow-wrap:normal; }
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns tbody tr:not(.group-row) > td[data-col="business-service"]:not(.cell-editing) {
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal;
+}
+:root:not(#fit) .content-fit-columns :is(.story-issue-identity,.dependency-relation-label,.stage-with-lock) { flex-wrap:wrap; max-width:100%; }
+:root:not(#fit) .content-fit-columns .dependency-relation-label > .technology-badge { white-space:nowrap; overflow-wrap:normal; }
+:root:not(#fit) .content-fit-columns .sp-stage-control { min-width:0; max-width:100%; }
+:root:not(#fit) .content-fit-columns :is(.sp-stage-trigger,select.stage) {
+  min-width:0; max-width:100%; width:100%; padding:4px; gap:3px; white-space:normal; overflow-wrap:anywhere;
+}
+:root:not(#fit) .content-fit-columns .story-summary > span:not(.issue-type-tag),
+:root:not(#fit) .content-fit-columns .dependency-tree-summary > span:last-child { display:block; max-width:100%; }
+:root:not(#fit) .content-fit-columns .dependency-key-cell .dependency-column-key {
+  transform:none; display:grid; grid-template-columns:14px minmax(0,1fr); align-items:center; justify-items:start;
+  width:100%; box-sizing:border-box; gap:2px;
+  padding-inline-start:calc(var(--dependency-key-gutter) + min(8px,calc(var(--dependency-depth,0) * 3px)));
+}
+.content-fit-columns .dependency-column-key > .sp-tree-icon { grid-column:1; grid-row:1; width:14px; height:14px; }
+.content-fit-columns .dependency-column-key > .issue-link { grid-column:2; grid-row:1; }
+.content-fit-columns .dependency-column-key > :not(.sp-tree-icon,.issue-link) { grid-column:2; }
+:root:not(#fit) .content-fit-columns td[data-col="issue-key"] .issue-link { white-space:nowrap; flex:none; }
+:root:not(#fit) .content-fit-columns td[data-col="issue-key"] .context-team { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+:root:not(#fit) .content-fit-columns :is(.group-title,.group-title-text,.change-summary-link,.group-meta) {
+  min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+}
+:root:not(#fit) .content-fit-columns .group-meta { flex-wrap:wrap; }
+
+:root:not(#fit) .content-fit-columns .change-heading { flex-wrap:wrap; }
+:root:not(#fit) .content-fit-columns .group-title { flex:1 1 0!important; max-width:100%; }
+/* Group headers line up with the Summary column: the title block ends where the summary text ends
+ * (story-columns.js measures --group-title-w); the type tag and the rest of the row follow it. */
+:root:not(#fit) .content-fit-columns[style*="--group-title-w"] .group-title { flex:0 0 var(--group-title-w)!important; max-width:var(--group-title-w); }
+:root:not(#fit) .content-fit-columns[style*="--group-title-w"] .change-heading { flex-wrap:nowrap; }
+
+:root:not(#fit) .content-fit-columns .summary > span:not(.dependency-relation-label),
+:root:not(#fit) .content-fit-columns :is(.edit-description,.bug-summary-text) {
+  white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible; text-overflow:clip; max-width:100%;
+}
+:root:not(#fit) .content-fit-columns .edit-description { height:auto; min-height:0; max-height:none; }
+
+/* Stage controls stay together; only the explanatory suggestion may wrap. */
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] .stage-with-lock {
+  display:inline-flex; width:100%; flex-wrap:nowrap; align-items:center; gap:6px;
+}
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] :is(.sp-stage-control,.stage-readonly,.shared-stage,select.stage) {
+  flex:1 1 auto; min-width:0; max-width:100%; white-space:nowrap; overflow-wrap:normal;
+}
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] .sp-stage-trigger {
+  width:100%; min-width:0; gap:5px; white-space:nowrap; overflow-wrap:normal;
+}
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] .sp-stage-trigger > span {
+  white-space:nowrap; overflow-wrap:normal;
+}
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] :is(.sp-stage-chevron,.planning-lock,.shared-stage > span) { flex:none; }
+:root:not(#fit) table.story-hierarchy-table.content-fit-columns td[data-col="dev-stage"] .suggested-stage-hint {
+  margin-top:4px; white-space:normal; overflow-wrap:normal; line-height:1.35;
+}
+.suggested-stage-hint .stage-code { white-space:nowrap; }
+
+/* Weight and the group row distinguish the group heading. */
+:root:not(#hierarchy-type):not(#hierarchy-type) :is(table.stories,table.story-hierarchy-table) .group-row :is(.group-title-text,.change-summary-link) {
+ font-size:calc(12.5px * var(--site-font-scale,1)); font-weight:600;
+}
+
+/* Let group metadata wrap as a unit before it can squeeze the summary into single letters. */
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-row .group-title {
+ flex-wrap:wrap; column-gap:8px; row-gap:2px;
+}
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-title > .group-meta {
+  display:inline-flex; align-items:center; flex:0 1 auto; min-width:0; max-width:100%;
+  flex-wrap:wrap; gap:5px; white-space:normal; overflow-wrap:normal;
+  color:var(--theme-muted,#667085); font-size:calc(11.5px * var(--site-font-scale,1));
+  font-variant-numeric:tabular-nums; line-height:1.35;
+}
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-row .group-title-text {
+ flex:0 1 auto; min-width:min(100%,12ch); max-width:100%; white-space:normal; overflow-wrap:break-word; word-break:normal;
+}
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-row .change-summary-link {
+ white-space:normal; overflow-wrap:break-word; word-break:normal;
+}
+
+/* Keep the type badge on the right of the summary instead of on a separate line. */
+:root:not(#hierarchy-badge):not(#hierarchy-badge) :is(table.stories,table.story-hierarchy-table) td.story-summary > .issue-type-tag + span {
+ display:inline-block; width:auto; max-width:calc(100% - 64px); vertical-align:middle;
+}
+
+/* Editable cells open directly; no pencil control or reserved pencil space is needed. */
+:root:not(#hierarchy-edit):not(#hierarchy-edit) :is(table.stories,table.story-hierarchy-table) td.editable-cell {
+ cursor:pointer; padding-inline:8px!important;
+}
+:root:not(#hierarchy-edit):not(#hierarchy-edit) :is(table.stories,table.story-hierarchy-table).content-fit-columns td.editable-cell { padding-inline:5px!important; }
+:root:not(#hierarchy-edit):not(#hierarchy-edit) :is(table.stories,table.story-hierarchy-table) td.editable-cell:focus-visible {
+ outline:2px solid var(--theme-primary,#0866f5); outline-offset:-2px;
+}
+
+html:not(#hierarchy-edit) .field-editor { z-index:1300; max-height:calc(100dvh - 16px); overflow:auto; box-sizing:border-box; }
+/* In-cell editing (field-edits.js, app.js editDescription): the value turns editable where it sits.
+ * No popup, no buttons: a soft tinted field with an accent underline, text in its own direction. */
+.story-hierarchy-table td.cell-editing > :not(.cell-editor),
+.story-hierarchy-table td.cell-editing::before { display:none !important; }
+.story-hierarchy-table td.cell-editing { background:var(--theme-surface,#fff) !important; }
+.cell-editor { display:block; width:100%; min-width:0; text-align:inherit; white-space:normal; cursor:text; }
+.cell-editor-input {
+  display:block; width:100%; min-width:0; margin:0; padding:3px 6px;
+  border:0; border-radius:4px; outline:none; resize:none; overflow:hidden;
+  background:var(--theme-surface-muted,#f3f7fd); color:inherit;
+  box-shadow:inset 0 -2px 0 var(--theme-primary,#0866f5) !important;
+  font:inherit; font-weight:inherit; line-height:1.7; text-align:inherit; unicode-bidi:plaintext;
+}
+.story-hierarchy-table td[data-extra-col="Root Cause Description"] .cell-editor-input {
+  text-align:right; unicode-bidi:isolate;
+}
+.cell-editor-input::placeholder { color:var(--theme-muted,#8a97a8); font-weight:400; }
+.cell-editor-input[type="number"] { text-align:center; }
+.cell-editor[aria-busy="true"] .cell-editor-input { opacity:.6; cursor:progress; }
+.cell-editor-error { margin:3px 0 0; font-size:calc(11px * var(--site-font-scale, 1)); line-height:1.35; color:#c3374a; text-align:start; }
+.cell-editor-error:empty { display:none; }
+.cell-editor-undo {
+  display:inline; margin:2px 0 0; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important;
+  font-size:calc(11px * var(--site-font-scale, 1)) !important; color:var(--theme-primary,#0866f5) !important; text-decoration:underline; cursor:pointer;
+}
+
+/* Wrap count/time/rank metrics as readable units at narrow summary widths. */
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-meta > span { flex:0 0 auto; max-width:100%; }
+
+/* Group figures read as a quiet, compact metric rail—not a sentence of repeated labels. */
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-meta > span:not([aria-hidden="true"]) {
+  display:inline-flex; align-items:baseline; column-gap:4px; min-height:22px; box-sizing:border-box;
+  padding:2px 7px; border:1px solid var(--theme-line,#e3e8ef); border-radius:999px;
+  background:var(--theme-surface,#fff); white-space:nowrap;
+}
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-meta > [aria-hidden="true"] { display:none; }
+:root:not(#hierarchy-wrap):not(#hierarchy-wrap) :is(table.stories,table.story-hierarchy-table) .group-meta .change-backlog-rank {
+  color:var(--theme-primary,#3569c8); font-weight:600;
+}
+
+/* Readable automatic minima may exceed a narrow panel; use the existing horizontal scroller. */
+:root:not(#hierarchy-width) table.story-hierarchy-table.content-fit-columns { max-width:none; }
+:root:not(#hierarchy-width):not(#hierarchy-width) table.story-hierarchy-table.summary-unpinned :is(th,td)[data-col="summary"] {
+ position:relative; left:auto; z-index:1; box-shadow:none;
+}
+/* Counter the pinned-header table's scrolling transform for the pinned identity columns. */
+:root:not(#hierarchy-width):not(#hierarchy-width) table.story-floating-clone :is(th[data-col="relationship"],th[data-col="issue-key"]),
+:root:not(#hierarchy-width):not(#hierarchy-width) table.story-floating-clone:not(.summary-unpinned) th[data-col="summary"] {
+ position:relative; transform:translateX(var(--pinned-scroll-left,0px)); z-index:5; background:var(--story-th-bg,#eef3fa);
+}
+
+/* Description cell: reads as a note rather than a raised button. Each paragraph follows its own direction
+ * (Persian sits right, English left), with Persian-friendly line height and whole-word wrapping. */
+:root:not(#desc) .story-hierarchy-table td[data-col="description"] .edit-description {
+  text-align:start !important; unicode-bidi:plaintext;
+  font-weight:400 !important; line-height:1.8;
+  overflow-wrap:break-word; word-break:normal;
+  padding:6px 10px; border:1px solid transparent; background:transparent; box-shadow:none !important;
+}
+:root:not(#desc) .story-hierarchy-table td[data-col="description"] .edit-description:is(:hover,:focus-visible) {
+  border-color:var(--theme-line,#dce5ef); background:var(--theme-surface-muted,#f5f8fc); color:inherit;
+}
+/* Empty description: a quiet dashed placeholder, centred. */
+:root:not(#desc) .story-hierarchy-table td[data-col="description"] .edit-description:has(> .muted:only-child) {
+  text-align:center !important; line-height:1.4; border:1px dashed var(--theme-line,#cfd8e3);
+}
+
+/* Jira appearance only (Settings → Appearance → Jira; themes.js sets data-appearance="jira").
+ * Modern and the other themes keep the original rows and tree.
+ *
+ * Compact rows (every theme; the Jira default; Columns → Rows → Compact rows). Each story stays on one line:
+ * prose ends in an ellipsis with the full text as a tooltip (story-columns.js), short values keep
+ * their width. Stage advice, tags under the key and Root Cause Description keep their own lines. */
+:root .hierarchy-table.density-compact .hierarchy-table-tools { padding:6px 12px; gap:8px; }
+:root .hierarchy-table.density-compact .story-time-total { padding:6px 12px; }
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact tbody tr:not(.group-row) > td:is([data-col],[data-extra-col]) {
+  padding-block:3px!important; line-height:1.35; vertical-align:middle;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact tbody tr:not(.group-row) > td:is([data-col="business-service"],[data-col="dev-time"],[data-col="description"],[data-extra-col]:not([data-extra-col="Root Cause Description"])) {
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact tbody td[data-extra-col]:not([data-extra-col="Root Cause Description"]) > span { white-space:nowrap; }
+/* Summary: the type tag (or relation label) sits at the start; the text takes the rest of the line. */
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.story-summary > .issue-type-tag + span,
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.story-summary > span[dir="auto"],
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.dependency-tree-summary > span[dir="auto"] {
+  display:block; width:auto; max-width:none; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; overflow-wrap:normal;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.story-summary > .issue-type-tag { float:right; margin-inline-start:6px; }
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.dependency-tree-summary > .dependency-relation-label {
+  float:right; display:block; max-width:100%; margin:0; text-align:right;
+  /* Balance complete labels across narrow rows so the last badge isn't stranded. */
+  text-wrap:balance; line-height:calc(var(--dependency-badge-height) + 4px);
+}
+:root:not(#fit) .story-hierarchy-table.density-compact .dependency-relation-label > :is(strong,.issue-type-tag,.technology-badge) {
+  vertical-align:top; margin-block:2px;
+}
+:root:not(#fit) .story-hierarchy-table.density-compact .dependency-relation-label > :is(strong,.issue-type-tag,.technology-badge) + * {
+  margin-inline-start:4px;
+}
+/* Keep a readable summary beside the tags when it fits. In narrow columns
+   let the text move below them instead of shrinking to zero width. */
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.dependency-tree-summary > span[dir="auto"] {
+  min-width:min(100%,7em); box-sizing:border-box; padding-inline:6px 0; line-height:calc(var(--dependency-badge-height) + 4px);
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .status-tag {
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td[data-col="description"] .edit-description {
+  display:block; width:100%; min-height:0; height:auto; padding:2px 6px; line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td[data-col="description"] .edit-description:has(> .muted:only-child) { border-style:dashed; }
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .dependency-toggle { display:inline-flex; align-items:center; gap:1px; }
+/* Planning's 46px row floor (ui-enhancements.css) gives way to a 32px floor in compact rows. */
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact tbody tr:not(.group-row) > td { height:32px; }
+/* Keep the heading and numbered links on the same rail. */
+table.story-hierarchy-table.density-compact {
+  --number-rail:calc(12px + 15px * var(--site-font-scale, 1));
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact :is(th,td)[data-col="issue-key"]:not(.dependency-key-cell) {
+  text-align:left!important; padding-inline:8px!important;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact th[data-col="issue-key"] .story-heading-icon {
+  width:var(--number-rail);
+}
+table.story-hierarchy-table.density-compact .story-issue-identity > .issue-link.is-row-index {
+  min-width:var(--number-rail)!important; box-sizing:border-box;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .dependency-flow-root td[data-col="issue-key"]:not(.dependency-key-cell) {
+  padding-inline-start:calc(8px + var(--dependency-key-gutter))!important;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity {
+  display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:flex-start; gap:0 5px; width:100%;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity > .issue-link {
+  order:0; flex:none; margin-inline-end:auto; font-variant-numeric:tabular-nums;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity > :is(.reopen-count,.draft-state) {
+  order:1; flex:none;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity > .draft-state {
+  height:18px; padding:0 5px 0 3px; gap:2px; font-size:calc(10.5px * var(--site-font-scale, 1));
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity > .draft-state .sp-icon {
+  width:11px; height:11px;
+}
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact .story-issue-identity > .selected-tag {
+  order:2; flex:none; margin:0; padding:0 4px; height:20px;
+}
+/* The Java/.NET badge follows the summary text in the markup; pin it to the cell's far end instead. */
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td:is(.story-summary,.dependency-tree-summary):has(> .technology-badge) { padding-left:48px!important; }
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td:is(.story-summary,.dependency-tree-summary) > .technology-badge {
+  position:absolute; left:6px; top:50%; transform:translateY(-50%); margin:0;
+}
+
+/* Jira-style tree (every density and screen in the Jira appearance). The disclosure sits in the Summary cell beside a Jira-style
+ * issue type icon; dependency rows indent by level from the start of the summary (the right for Persian).
+ * Story, DP Story, Bug and Change tags become icons; their text stays for assistive technology and
+ * their title. Other issue types keep their text tag. */
+:root[data-appearance="jira"] .story-hierarchy-table td.summary > .hierarchy-tree-toggle { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-end:2px; }
+:root[data-appearance="jira"] .story-hierarchy-table .hierarchy-tree-toggle > .dependency-toggle-space { display:inline-block; width:18px; }
+:root[data-appearance="jira"] .story-hierarchy-table .dependency-key-rails { display:none; }
+:root[data-appearance="jira"]:not(#tree):not(#tree):not(#tree) table.story-hierarchy-table tbody tr.dependency-column-row > td.summary {
+  padding-inline-start:calc(6px + (var(--dependency-depth,0) + 1) * 20px)!important;
+}
+/* In a right-to-left summary a closed branch points to the text, as in Jira's tree. */
+:root[data-appearance="jira"] .story-hierarchy-table [dir="rtl"] .sp-dependency-chevron:not([aria-expanded="true"]) svg { transform:scaleX(-1); }
+:root[data-appearance="jira"]:not(#jira-type):not(#jira-type):not(#jira-type) .story-hierarchy-table .issue-type-tag:is(.type-story,.type-dependent-story,.type-bug,.type-change) {
+  display:inline-block; box-sizing:border-box; width:16px!important; min-width:16px!important; max-width:16px!important; height:16px; padding:0!important; margin:0 4px;
+  border:0!important; border-radius:3px; overflow:hidden; white-space:nowrap; text-indent:100%; line-height:16px; color:transparent!important; vertical-align:middle; flex:none;
+  background:var(--jira-type-icon) center/16px 16px no-repeat!important; box-shadow:none!important;
+}
+:root[data-appearance="jira"] .story-hierarchy-table .issue-type-tag:is(.type-story,.type-dependent-story) { --jira-type-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%2363ba3c'/%3E%3Cpath d='M5 3.5h6v9l-3-2.2-3 2.2z' fill='%23fff'/%3E%3C/svg%3E"); }
+:root[data-appearance="jira"] .story-hierarchy-table .issue-type-tag.type-bug { --jira-type-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23e5493a'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23fff'/%3E%3C/svg%3E"); }
+:root[data-appearance="jira"] .story-hierarchy-table .issue-type-tag.type-change { --jira-type-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23904ee2'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M5.2 10.8 10.8 5.2' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-appearance="jira"]:not(#jira-type):not(#jira-type):not(#jira-type) :is(table.stories,table.story-hierarchy-table) td.story-summary > .issue-type-tag:is(.type-story,.type-bug) + span { max-width:calc(100% - 56px); }
+/* The relation reads as quiet coloured text after the icon, not a pill. */
+:root[data-appearance="jira"] .story-hierarchy-table .dependency-relation-label { display:inline-flex; align-items:center; gap:4px; }
+:root[data-appearance="jira"] .story-hierarchy-table .dependency-relation-label > strong { font-weight:600; font-size:calc(11px * var(--site-font-scale,1)); }
+:root[data-appearance="jira"] .story-hierarchy-table tr.dependency-column-row.predecessor .dependency-relation-label > strong { color:var(--theme-primary,#0866f5); }
+:root[data-appearance="jira"] .story-hierarchy-table tr.dependency-column-row.successor .dependency-relation-label > strong { color:#7c4dce; }
+/* Selected story: an accent bar at the start of the row instead of a tinted row. */
+:root[data-appearance="jira"]:not(#tree-sel):not(#tree-sel):not(#tree-sel) body .story-hierarchy-table tbody tr.story-row.current > td { background:var(--ui-background,var(--theme-surface,#fff))!important; }
+:root[data-appearance="jira"]:not(#tree-sel):not(#tree-sel):not(#tree-sel) body .story-hierarchy-table tbody tr.story-row.current > td:first-child { box-shadow:inset 3px 0 0 var(--theme-primary,#0866f5)!important; }
+/* Compact rows: the toggle joins the type icon at the start of the summary line. */
+:root[data-appearance="jira"]:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact td.summary > .hierarchy-tree-toggle { float:right; }
+/* The dependency count sits beside the tree arrow (towards the icon), not under it. */
+:root[data-appearance="jira"]:not(#tree):not(#tree):not(#tree) .story-hierarchy-table .hierarchy-tree-toggle { margin-inline-end:8px; }
+:root[data-appearance="jira"]:not(#tree):not(#tree):not(#tree) .story-hierarchy-table .hierarchy-tree-toggle .sp-dependency-chevron .dependency-toggle-count {
+  top:50%; left:auto; right:auto; inset-inline-end:-7px; margin:0; transform:translateY(-50%);
+}
+/* Compact rows: Change group rows are tree rows too — one line, no extra space above. */
+:root:not(#compact):not(#compact):not(#compact) table.story-hierarchy-table.density-compact tbody tr.group-row > td { padding:4px 12px!important; height:32px; }
+
+/* An empty Description shows its "+ Add description" button only on the row being pointed at or focused. */
+@media (hover:hover) { :root:not(#add-desc) .story-hierarchy-table tbody tr:not(:hover):not(:focus-within) td[data-col="description"] .edit-description:has(> .muted:only-child) { opacity:0; } }
+
+/* Pick (opt-in, PI Plan, Epic cleaner): a checkbox on root story rows and on group rows. The framework draws it; the screen handles change. */
+.hierarchy-pick, .hierarchy-pick-group { inline-size:15px; block-size:15px; margin-inline-end:4px; accent-color:var(--accent); }
+
+/* Use one opaque surface across the header and its pinned copy.
+   The icons carry the field colors. */
+.story-hierarchy-table th[data-heading-kind] { --heading-accent:#526682; }
+.story-hierarchy-table th:is([data-heading-kind="issue-key"],[data-heading-kind="person"]) { --heading-accent:#275bc8; }
+.story-hierarchy-table th[data-heading-kind="summary"] { --heading-accent:#6843c3; }
+.story-hierarchy-table th[data-heading-kind="business-service"] { --heading-accent:#007e86; }
+.story-hierarchy-table th:is([data-heading-kind="dev-time"],[data-heading-kind="calendar"]) { --heading-accent:#bf6904; }
+.story-hierarchy-table th:is([data-heading-kind="dev-stage"],[data-heading-kind="tag"]) { --heading-accent:#a13b87; }
+.story-hierarchy-table th[data-heading-kind="status"] { --heading-accent:#038653; }
+.story-hierarchy-table th[data-heading-kind="description"] { --heading-accent:#1675a9; }
+.story-hierarchy-table th[data-heading-kind="priority"] { --heading-accent:#be4545; }
+:root:not(#mui) .story-hierarchy-table thead th[data-heading-kind] {
+  --heading-ink:var(--theme-ink,#152238);
+  --heading-muted:var(--theme-muted,#64748b);
+  background:color-mix(in srgb,var(--heading-muted) 7%,var(--theme-surface,#fff)) !important;
+  color:color-mix(in srgb,var(--heading-muted) 25%,var(--heading-ink)) !important;
+  border-bottom:1px solid var(--theme-line,#dce2ea);
+  font-weight:650;
+  vertical-align:middle;
+}
+:root .story-hierarchy-table thead th[data-heading-kind] .story-heading-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  vertical-align:middle; margin:-2px 4px 0 0;
+  color:color-mix(in srgb,var(--heading-accent) 85%,var(--heading-ink));
+}
+:root .story-hierarchy-table thead th[data-heading-kind="relationship"] .story-heading-icon { margin:0; }
+:root .story-hierarchy-table thead th[data-col="issue-key"] { white-space:nowrap; }
+:root .story-hierarchy-table thead th[data-col="issue-key"] .story-heading-icon { margin:0 2px 0 0; }
+:root .story-hierarchy-table thead th[data-col="issue-key"] .col-filter-btn { margin-left:2px; }
+:root .story-hierarchy-table thead th[data-col="issue-key"] .col-sort-mark { margin-left:2px; }
+:root .story-hierarchy-table .story-heading-icon svg { width:14px; height:14px; }
+html[data-theme="dark"] .story-hierarchy-table thead th[data-heading-kind] .story-heading-icon {
+  color:color-mix(in srgb,var(--heading-accent) 45%,white);
+}
+
+/* Numbered row hyperlinks inside the compact # Issue Key column (story-columns.js).
+ * Keep font-size: inherit so every cell's text size follows the uniform row scale. */
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index {
+  display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+  min-width:22px; height:20px; padding:0 6px; border-radius:5px;
+  font-size:inherit; font-variant-numeric:tabular-nums; font-weight:600; line-height:1;
+  text-decoration:none; white-space:nowrap;
+  background:color-mix(in srgb, var(--theme-primary, #2464c5) 9%, transparent);
+  color:var(--theme-primary, #2464c5);
+  transition:background-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index.is-sub-index {
+  background:color-mix(in srgb, var(--theme-ink, #20314b) 7%, transparent);
+  font-weight:500;
+}
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index:hover,
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index:focus-visible {
+  background:color-mix(in srgb, var(--theme-primary, #2464c5) 18%, transparent);
+  text-decoration:underline; text-underline-offset:2px;
+}
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index:focus-visible {
+  outline:2px solid var(--theme-primary, #2464c5); outline-offset:1px;
+}
+:root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index.is-key-match {
+  background:#fef08a; color:#713f12; box-shadow:inset 0 0 0 1px #eab308;
+}
+html[data-theme="dark"] .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index.is-key-match {
+  background:#854d0e; color:#fef08a; box-shadow:inset 0 0 0 1px #ca8a04;
+}
+:root .story-hierarchy-table tr.is-cancelled td[data-col="issue-key"] a.issue-link.is-row-index {
+  text-decoration:line-through; opacity:.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .story-hierarchy-table td[data-col="issue-key"] a.issue-link.is-row-index { transition:none; }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_Load">
+  <ribbon>
+    <tabs>
+      <tab idMso="TabMail">
+        <group id="JarvisExplorerGroup" label="Jarvis">
+          <button id="BtnExplorerForwardToJarvis"
+                  label="Forward to Jarvis"
+                  size="large"
+                  imageMso="Forward"
+                  screentip="Forward to Jarvis (Local)"
+                  supertip="Capture the selected message locally for Jarvis without sending email or creating a mailbox draft."
+                  onAction="OnForwardToJarvis" />
+          <button id="BtnExplorerReplyToJarvis"
+                  label="Reply to Jarvis"
+                  size="large"
+                  imageMso="Reply"
+                  screentip="Reply to Jarvis (Local)"
+                  supertip="Send a follow-up instruction locally to Jarvis over the user-restricted Named Pipe."
+                  onAction="OnReplyToJarvis" />
+        </group>
+      </tab>
+      <tab idMso="TabReadMessage">
+        <group id="JarvisReadInspectorGroup" label="Jarvis">
+          <button id="BtnInspectorForwardToJarvis"
+                  label="Forward to Jarvis"
+                  size="large"
+                  imageMso="Forward"
+                  screentip="Forward to Jarvis (Local)"
+                  supertip="Capture this message locally for Jarvis without sending email or creating a mailbox draft."
+                  onAction="OnForwardToJarvis" />
+          <button id="BtnInspectorReplyToJarvis"
+                  label="Reply to Jarvis"
+                  size="large"
+                  imageMso="Reply"
+                  screentip="Reply to Jarvis (Local)"
+                  supertip="Add a local reply instruction to Jarvis for this conversation."
+                  onAction="OnReplyToJarvis" />
+        </group>
+      </tab>
+      <tab idMso="TabNewMailMessage">
+        <group id="JarvisComposeGroup" label="Jarvis">
+          <button id="BtnComposeCheckRecipients"
+                  label="Check Recipients"
+                  size="large"
+                  imageMso="FilePermissionRestrict"
+                  screentip="Check for Virtual Recipients"
+                  supertip="Verify this draft does not mix virtual Jarvis identities (@ai.invalid) with real email recipients."
+                  onAction="OnCheckRecipients" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

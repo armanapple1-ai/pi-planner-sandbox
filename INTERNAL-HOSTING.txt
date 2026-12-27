@@ -1,0 +1,74 @@
+PI PLANNER - HOST ON ANOTHER WINDOWS PC
+Updated: 28 October 2026. CMD/Python setup fix, not an application release.
+
+ON THE PC THAT WILL HOST THE WEBSITE
+1. Put the planner folder in a location your Windows account can read and write,
+   such as Downloads or Documents. Keep your existing app/planner.sqlite3 and data.
+   Do not replace a working database with a development/sample database.
+2. Stop any planner already running there.
+3. Double-click "Open PI Planner 5.1.vbs" ON THAT PC and choose 4 (Shared website: set up).
+4. If several connections are listed, type the number of the office connection
+   colleagues use in the Answer box and press Enter.
+5. Setup prints THAT PC's HTTPS URL and writes new files in Share with colleagues.
+6. Double-click "Open PI Planner 5.1.vbs" and choose 3 (Shared website: start).
+   Keep the PI Planner 5.1 window open and the PC awake; its Stop button, or
+   closing it, stops the shared website.
+7. Follow the generated Share with colleagues/README.txt to trust the certificate
+   on your account, then open the printed URL. Send those two public files and that
+   URL to colleagues, who follow the same one-time instructions.
+
+Do not use the previous PC's URL, settings, Python path or private key on this PC.
+Colleagues who only VIEW the website do not run these launchers; they use its URL.
+The BAT launchers use CMD and Python only. PowerShell and .NET are NOT required.
+Python 3.11+ must be installed and permitted on the Windows host PC. The setup uses
+built-in Windows cryptography and does not download/install additional packages.
+It does not require administrator access for its own files/certificate generation.
+
+WHAT SETUP DOES
+Detects local Python and the network address, makes a local 180-day HTTPS certificate,
+and saves account-private settings/key material outside the application under:
+%USERPROFILE%\.pi-planner-hosting\<installation-folder-id>
+The folder grants access only to this Windows account and SYSTEM. New installations
+get distinct keys. Repeating setup preserves existing keys and reruns readiness.
+It checks local readiness without starting a listener, contacting Jira, modifying
+any database, importing certificates or changing firewall/trust permissions.
+Only the PUBLIC certificate and instructions go in Share with colleagues.
+Never distribute the private hosting folder or a private key.
+
+START, STOP, RESTART
+Use "Open PI Planner 5.1.vbs", choice 5, to stop this installation's shared server.
+The new CMD stop launcher only stops a process it started and recorded. For an
+older server, stop it in its existing window before switching to these launchers.
+Use "Open PI Planner 5.1.vbs", choice 3, after a PC restart. Startup is not automatic.
+Starting an already running matching shared server prints its address and exits.
+To return to desktop use, stop shared mode (choice 5), then choose 1 or 2.
+Switching modes signs everyone out. Both modes use the same existing database.
+Shared mode disables desktop Outlook search and enforces existing access rules.
+The current owner's permissions, default role and publishing grants are preserved;
+review Access before giving the URL to more people.
+Hourly backups (48 retained), pre-start recovery points and logs use the private
+hosting folder. The database and owner policy remain inside app; preserve them
+when updating application files. No migration or release-version change is added.
+
+IF YOU SEE ACCESS DENIED
+Copy the complete error including the line above it. It may identify Python,
+Python, a folder or an organization policy. Keep the app in a writable folder
+owned by your account and run first-time setup on the destination PC/account.
+Do not copy another user's private hosting folder or loosen permissions to Everyone.
+This setup does not bypass company application-control or certificate policies.
+
+NETWORK AND REMAINING LIMITS
+Colleagues must be able to reach the HOST PC's address. Wi-Fi isolation, VPN routing
+or a firewall can prevent this even if the host's own browser works.
+No firewall, router, administrator, sleep or automatic-start settings are changed.
+If Windows asks to allow Python through the firewall, allow only the appropriate
+internal/private network if your account/company permits it. Do not expose the
+planner to the public internet. A company restriction may still require IT help.
+If the IP changes, both URL and certificate may need updating. Rerunning setup
+retains keys; request a deliberate reconfiguration for address changes.
+Managed browsers may block certificate import. Do not ignore remaining HTTPS warnings.
+
+VERIFICATION
+Tested locally through CMD/Python against disposable app/data copies; the
+other physical PC, its access-denied message, policies, firewall and live Jira
+workflows cannot be verified from here. No database or private key is in the fix ZIP.

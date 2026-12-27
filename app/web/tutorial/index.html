@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزش PI Planner</title>
+<meta name="description" content="درس‌های گام‌به‌گام PI Planner روی صفحه‌های واقعی برنامه، با داده‌ی آزمایشی.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="tutorial.css">
+<link rel="stylesheet" href="/themes.css"><script src="/org-config.js"></script><script src="/themes.js"></script></head>
+<body>
+<header class="menu-top">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◇</span>PI Planner</a>
+  <span class="section-name">آموزش</span>
+  <a class="btn quiet" href="/planner.html">بازگشت به برنامه‌ریزی</a>
+</header>
+
+<main class="menu-main">
+  <section class="intro">
+    <h1>PI Planner را امتحان کنید</h1>
+    <p>دموهای کوتاه روی خود برنامه، با داده‌ی آزمایشی. هر کدام را خواستید باز کنید؛ ترتیب لازم نیست و چیزی به Jira نمی‌رسد.</p>
+    <p class="seen" id="seen"></p>
+  </section>
+
+  <div id="categories"></div>
+</main>
+
+<script src="lessons.js"></script>
+<script src="tour.js"></script>
+<script>
+  const { lessons, zones } = window.TUTORIAL;
+  const fa = Tutorial.fa;
+
+  function render() {
+    const done = Tutorial.progress.done();
+    document.getElementById('seen').innerHTML = done.size
+      ? `${fa(done.size)} از ${fa(lessons.length)} دمو دیده شده · <button type="button" id="reset-progress">پاک کردن</button>` : '';
+    document.getElementById('reset-progress')?.addEventListener('click', () => { Tutorial.progress.reset(); render(); });
+
+    document.getElementById('categories').innerHTML = zones.map((z, i) => {
+      const items = lessons.filter(l => l.zone === i);
+      return `<section class="category" aria-labelledby="cat-${i}">
+        <h2 id="cat-${i}">${z.name}</h2>
+        <div class="cards">${items.map(l => `
+          <a class="card${done.has(l.id) ? ' done' : ''}" href="lesson.html?lesson=${l.id}">
+            <b>${l.name}</b>
+            <span>${l.summary}</span>
+            <small>${done.has(l.id) ? '✓ دیده شده' : `حدود ${fa(l.minutes)} دقیقه`}</small>
+          </a>`).join('')}
+        </div>
+      </section>`;
+    }).join('');
+  }
+  render();
+</script>
+</body>
+</html>

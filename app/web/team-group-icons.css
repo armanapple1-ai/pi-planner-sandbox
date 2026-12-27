@@ -1,0 +1,28 @@
+/* Team group icons (team-group-icons.js): a small tinted tile in front of the Analysis, Development and Test headings. */
+.team-group-icon {
+  --team-group: #2563eb;
+  display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
+  width: 18px; height: 18px; margin-inline-end: 7px; border-radius: 5px; vertical-align: -4px;
+  color: var(--team-group); background: color-mix(in srgb, var(--team-group) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--team-group) 22%, transparent);
+}
+.team-group-icon svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.team-group-icon .team-group-liquid { fill: currentColor; fill-opacity: .3; stroke: none; }
+.team-group-icon[data-group="Analysis"] { --team-group: #7c3aed; }
+.team-group-icon[data-group="Test"] { --team-group: #059669; }
+html[data-theme="dark"] .team-group-icon { --team-group: #93c5fd; }
+html[data-theme="dark"] .team-group-icon[data-group="Analysis"] { --team-group: #c4b5fd; }
+html[data-theme="dark"] .team-group-icon[data-group="Test"] { --team-group: #6ee7b7; }
+.team-group-icon.is-compact {
+  width: 17px; height: 17px; margin: 0; border-radius: 4px; vertical-align: middle;
+}
+.team-group-icon.is-compact svg { width: 11px; height: 11px; }
+.team-line-dot {
+  display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 999px;
+  background: var(--team-line, #64748b);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--team-line, #64748b) 18%, transparent);
+}
+@media (forced-colors: active) {
+  .team-group-icon { color: CanvasText; background: none; box-shadow: inset 0 0 0 1px CanvasText; }
+  .team-line-dot { background: CanvasText; box-shadow: none; }
+}

@@ -1,0 +1,212 @@
+/* Standard deliberately preserves each page's original design. */
+/* PI Planner's compact diamond mark follows the selected theme, without added motion. */
+.pi-brand-symbol{display:block;width:20px;height:20px;margin:auto;flex:none}
+.rail .brand .logo:has(.pi-brand-symbol){display:grid;place-items:center}
+.tools-brand-mark:has(.pi-brand-symbol){display:grid;place-items:center}
+#workspace-section{color:var(--theme-primary,var(--ui-primary,#0a66e0))}
+.site-theme-picker{display:flex;align-items:center;gap:8px;font:calc(12px * var(--site-font-scale, 1)) "Segoe UI",Arial,sans-serif;line-height:1.5}
+.site-theme-picker select{font:inherit!important;min-width:0;max-width:100%;padding:7px 8px!important;border:1px solid #65758a!important;border-radius:7px!important;background:#fff!important;color:#23334c!important;cursor:pointer}
+.site-theme-picker.in-rail{flex-direction:column;align-items:stretch;margin:12px 16px;color:#dce5ef;flex-shrink:0}
+.site-theme-picker.floating{position:fixed;right:16px;bottom:16px;z-index:10001;padding:8px 12px;background:#142238;color:#fff;border:1px solid #65758a;border-radius:10px;box-shadow:0 4px 18px #0003;margin:0}
+.site-theme-picker select:focus-visible{outline:3px solid #80b1ff;outline-offset:3px}
+html[data-theme="dark"]{color-scheme:dark;--theme-bg:#101820;--theme-surface:#1c2834;--theme-soft:#263645;--theme-ink:#e5edf5;--theme-muted:#b0c0d0;--theme-line:#425467;--theme-primary:#91c1ff;--theme-on-primary:#10263e;--theme-rail:#0c131c;--story-th-bg:#243445;--story-th-fg:#dbe7f5;--story-th-border:#425467}
+html[data-theme="green"]{color-scheme:light;--theme-bg:#f8f9f5;--theme-surface:#fff;--theme-soft:#edf2e2;--theme-ink:#233231;--theme-muted:#596854;--theme-line:#dce3d5;--theme-primary:#334e3b;--theme-on-primary:#fff;--theme-rail:#1e302e;--story-th-bg:#e5ecdb;--story-th-fg:#233231;--story-th-border:#cfd9c4}
+html[data-theme="ocean"]{color-scheme:light;--theme-bg:#edf7fa;--theme-surface:#fff;--theme-soft:#dff0f5;--theme-ink:#183b4b;--theme-muted:#4c6c7b;--theme-line:#c4dfe8;--theme-primary:#086b85;--theme-on-primary:#fff;--theme-rail:#103541;--story-th-bg:#d6ebf2;--story-th-fg:#183b4b;--story-th-border:#b7d6e1}
+html[data-theme="sunset"]{color-scheme:light;--theme-bg:#fff6ee;--theme-surface:#fffcf8;--theme-soft:#fce8d9;--theme-ink:#50352e;--theme-muted:#7e5e51;--theme-line:#ecd5c5;--theme-primary:#a34428;--theme-on-primary:#fff;--theme-rail:#422c30;--story-th-bg:#f8dfd0;--story-th-fg:#50352e;--story-th-border:#e3c5b3}
+html[data-theme]:not([data-theme="standard"]),html[data-theme]:not([data-theme="standard"]) body{background:var(--theme-bg);color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) body{
+ --sv-ink:var(--theme-ink);--sv-muted:var(--theme-muted);--sv-line:var(--theme-line);--sv-soft:var(--theme-soft);--sv-blue:var(--theme-primary);--sv-card:var(--theme-surface);
+ --collab-canvas:var(--theme-bg);--collab-surface:var(--theme-surface);--collab-field:var(--theme-surface);--collab-soft:var(--theme-soft);--collab-ink:var(--theme-ink);--collab-muted:var(--theme-muted);--collab-line:var(--theme-line);--collab-field-line:var(--theme-line);--collab-rail:var(--theme-rail);--collab-primary:var(--theme-primary);--collab-primary-hover:var(--theme-primary);--collab-secondary:var(--theme-primary);--collab-accent:var(--theme-primary);--collab-lime:var(--theme-soft);
+}
+html[data-theme]:not([data-theme="standard"]) :is(.workspace,main,.story-cockpit){color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) :is(.panel,.card,.settings-pane,.settings-nav,dialog,.sp-stage-menu,.tree,header,.story-header,.story-section){background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) :is(button,input,select,textarea,.button){background-color:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line);accent-color:var(--theme-primary)}
+html[data-theme]:not([data-theme="standard"]) :is(button.primary,.primary.button){background:var(--theme-primary);border-color:var(--theme-primary);color:var(--theme-on-primary)}
+html[data-theme]:not([data-theme="standard"]) :is(th,.group-row td,.capacity-table tbody th,.technology-controls,.upload,.resource-notice,.poll-sandbox,.choice:has(input:checked),.settings-nav button.active,.sp-stage-item[aria-checked="true"],.sp-team-menu [aria-selected="true"]){background:var(--theme-soft);color:var(--theme-ink);border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) :is(td,th,.settings-head,.settings-group,.panel-heading,.dependencies,.stage-schedule,.change-list>div){border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) :is(h1,h2,h3,h4,dt,dd,label,legend,.tree-story,.list a,.result-line){color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) :is(.muted,.hint,.eyebrow,.subtitle,.settings-head p,.settings-group-head p,.settings-nav small,.panel-heading p,.capacity-scope,.list small,.tools-topline,.tools-topline strong,.tools-topline a,small){color:var(--theme-muted)}
+html[data-theme]:not([data-theme="standard"]) :is(a:not(.brand):not(.button),.issue,.stage,.sp-stage-chevron){color:var(--theme-primary)}
+html[data-theme]:not([data-theme="standard"]) :is(.rail,.poll-rail){background:var(--theme-rail);color:#dce5ef}
+html[data-theme]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(a,button,small){color:#dce5ef;background-color:transparent}
+html[data-theme]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(button.active,a.active){background:var(--theme-soft);color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) :is(input,textarea)::placeholder{color:var(--theme-muted)}
+html[data-theme]:not([data-theme="standard"]) :is(.scene,.scene-fallback,.scene-shade,.login-hero){background:var(--theme-rail)}
+/* The planner's neutral table layer uses !important; themes must override that layer. */
+html[data-theme]:not([data-theme="standard"]) body .stories tbody tr > td{background:var(--theme-surface)!important;color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) body .stories tbody tr:is(.group-row,.context-row) > td,
+html[data-theme]:not([data-theme="standard"]) body .stories tbody tr:hover > td{background:var(--theme-soft)!important}
+html[data-theme]:not([data-theme="standard"]) body .stories td.is-edited{background:var(--theme-soft)!important;box-shadow:inset 3px 0 #d99325}
+html[data-theme]:not([data-theme="standard"]) :is(.story-issue-identity .issue-link,.stories .extra-col,.stories .group-row .group-title,.stories .group-row .change-heading,.stories .story-summary,.stories .cell-edit,#notice){color:var(--theme-ink)!important}
+html[data-theme]:not([data-theme="standard"]) :is(.capacity-mini-label,.capacity-mini-hours,.capacity-mini-row,.group-meta,.group-toolbar>.muted){color:var(--theme-muted)}
+html[data-theme="dark"] .is-over :is(.capacity-mini-label span,.capacity-mini-hours){color:#ff9fa9}
+html[data-theme]:not([data-theme="standard"]) :is(.column-panel,.col-filter-panel,.sp-text-preview,.sv-bubble){background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) .segmented{background:var(--theme-soft)!important;border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) .seg-thumb{background:var(--theme-primary)}
+html[data-theme]:not([data-theme="standard"]) .segmented.has-thumb>button.on{color:var(--theme-on-primary)!important}
+html[data-theme]:not([data-theme="standard"]) .site-theme-picker select{background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+html[data-theme]:not([data-theme="standard"]) :is(.stage-readonly,.stories .group-row .change-summary-link,.capacity-mini-label span,.capacity-mini-hours,.settings-facts dd){color:var(--theme-ink)}
+html[data-theme]:not([data-theme="standard"]) :is(.shared-stage-menu,.choose-team main){background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="standard"]) .stories .group-row :is(.group-title-text,.change-summary-link){color:var(--theme-ink)!important}
+html[data-theme]:not([data-theme="standard"]) .stories .group-row .group-meta span{color:var(--theme-muted)}
+@media(max-width:850px){.rail .site-theme-picker.in-rail{margin:8px 3px;font-size:calc(10px * var(--site-font-scale, 1))}.rail .site-theme-picker select{padding:5px 1px!important;font-size:calc(10px * var(--site-font-scale, 1))!important}}
+@media(max-width:620px){.poll-rail .site-theme-picker.in-rail{flex-direction:row;align-items:center;margin:0}.site-theme-picker.floating{right:8px;bottom:8px}}
+body.rail-collapsed .rail .site-theme-picker.in-rail{margin:8px 3px;font-size:calc(10px * var(--site-font-scale, 1))}
+body.rail-collapsed .rail .site-theme-picker select{padding:5px 1px!important;font-size:calc(10px * var(--site-font-scale, 1))!important}
+
+/* Planner components with fixed light-theme colors need explicit dark surfaces. */
+html[data-theme="dark"] :is(.planning-main,.group-toolbar,.story-skill-filter,.batch-panel,.batch-panel summary){color:var(--theme-ink)}
+html[data-theme="dark"] :is(.group-toolbar>span,.story-skill-filter>span,.planning-side-tools,.jira-refreshed,.pending-heading){color:var(--theme-muted)}
+html[data-theme="dark"] .group-toolbar>.muted{background:var(--theme-soft);border-color:var(--theme-line);color:var(--theme-muted)}
+html[data-theme="dark"] .group-toolbar>.muted .count-up-slot{color:var(--theme-ink)}
+html[data-theme="dark"] .batch-panel details{background:var(--theme-surface);border:1px solid var(--theme-line);border-radius:9px;color:var(--theme-ink);margin-top:12px}
+html[data-theme="dark"] .batch-panel summary{padding:3px 0;line-height:1.6}
+html[data-theme="dark"] .batch-panel summary:hover{color:var(--theme-primary)}
+html[data-theme="dark"] .batch-panel summary:focus-visible{outline:2px solid var(--theme-primary);outline-offset:5px;border-radius:3px}
+html[data-theme="dark"] .batch-panel :is(td,.batch-results){background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line)}
+html[data-theme="dark"] .batch-panel td.muted{color:var(--theme-muted)}
+html[data-theme="dark"] .batch-panel tbody tr:hover td{background:var(--theme-soft)}
+html[data-theme="dark"] :is(.table-scroll,.person-card,.capacity-mini-row,.modal-actions){border-color:var(--theme-line)}
+html[data-theme="dark"] .story-floating-actions{background:var(--theme-surface);border-color:var(--theme-line);box-shadow:0 4px 18px #0005}
+html[data-theme="dark"] .story-floating-actions button{background:var(--theme-soft);color:var(--theme-ink)}
+html[data-theme="dark"] .story-floating-actions button[aria-pressed=true]{background:var(--theme-primary);color:var(--theme-on-primary)}
+html[data-theme="dark"] :is(.capacity-mini-track,.person-stage-track){background:var(--theme-soft)}
+html[data-theme="dark"] .workspace button.danger-button{background:#632832;color:#ffdce1;border-color:#b55968}
+html[data-theme="dark"] :is(.error,.over-note,.estimate-note,.person-stage small){color:#ffadb8}
+html[data-theme="dark"] :is(button,.button):enabled:hover{background-color:var(--theme-soft)}
+html[data-theme="dark"] button.primary:enabled:hover{background-color:#b3d4ff;color:var(--theme-on-primary)}
+html[data-theme="dark"] .workspace button.danger-button:enabled:hover{background:#80313f}
+html[data-theme="dark"] body a.issue-link{color:var(--theme-primary)!important}
+html[data-theme="dark"] body a.issue-link:hover{text-decoration:underline}
+
+/* Use the available window in CSS pixels, including split screens and OS display scaling.
+   Keep the same coordinate system for sticky headers, menus, dragging and table measurements.
+   Fixed font choices retain the original layout. Auto changes only at these size boundaries. */
+:root {
+  --site-ui-scale: 1;
+  --site-space: calc(1px * var(--site-ui-scale));
+  --site-control-height: calc(32px * var(--site-ui-scale));
+  --site-icon-size: calc(16px * var(--site-ui-scale));
+}
+@media screen {
+  :root[data-font-size="auto"] { --site-font-scale: var(--site-ui-scale); }
+}
+/* Save space mostly in the gutters. Phones keep full-size text and controls. */
+@media screen and (max-width: 1399px), screen and (max-height: 799px) {
+  :root[data-font-size="auto"] { --site-space: .75px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1399px),
+       screen and (min-width: 768px) and (max-height: 799px) {
+  :root[data-font-size="auto"] { --site-ui-scale: .95; }
+}
+/* Grow more slowly than the window so wide displays still show additional content. */
+@media screen and (min-width: 1600px) and (min-height: 850px) {
+  :root[data-font-size="auto"] { --site-ui-scale: 1.05; }
+}
+@media screen and (min-width: 1800px) and (min-height: 920px) {
+  :root[data-font-size="auto"] { --site-ui-scale: 1.1; }
+}
+@media screen and (min-width: 2240px) and (min-height: 1200px) {
+  :root[data-font-size="auto"] { --site-ui-scale: 1.2; }
+}
+@media screen and (min-width: 3000px) and (min-height: 1600px) {
+  :root[data-font-size="auto"] { --site-ui-scale: 1.3; }
+}
+/* Weak selector preserves page-specific root sizes; rem text follows the saved scale. */
+:where(html){font-size:calc(100% * var(--site-font-scale, 1))}
+#appearance-theme-host{display:flex;flex-direction:column;gap:16px}
+
+/* Modern theme: shadcn (new-york, neutral base) tokens with PI Planner blue as the primary color.
+   --ui-* names map one to one to shadcn's variables (--ui-primary is shadcn's --primary). */
+html[data-theme="modern"]{color-scheme:light;
+ --ui-radius:.625rem;--ui-background:#fff;--ui-foreground:#0a0a0a;--ui-card:#fff;--ui-card-foreground:#0a0a0a;--ui-popover:#fff;--ui-popover-foreground:#0a0a0a;
+ --ui-primary:#0a66e0;--ui-primary-hover:#0958c2;--ui-primary-foreground:#fff;--ui-secondary:#f5f5f5;--ui-secondary-foreground:#171717;--ui-muted:#f5f5f5;--ui-muted-foreground:#737373;
+ --ui-accent:#f5f5f5;--ui-accent-foreground:#171717;--ui-destructive:#dc2626;--ui-border:#e5e5e5;--ui-input:#e5e5e5;--ui-ring:#0a66e0;--ui-ring-soft:#0a66e033;
+ --ui-sidebar:#fafafa;--ui-sidebar-foreground:#404040;--ui-sidebar-accent:#ededed;--ui-sidebar-accent-foreground:#0a0a0a;--ui-sidebar-border:#e5e5e5;
+ --ui-shadow-xs:0 1px 2px 0 #0000000d;--ui-shadow-sm:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--ui-shadow-md:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;
+ --theme-bg:#fafafa;--theme-surface:#fff;--theme-soft:#f5f5f5;--theme-ink:#0a0a0a;--theme-muted:#737373;--theme-line:#e5e5e5;--theme-primary:#0a66e0;--theme-on-primary:#fff;--theme-rail:#fafafa;--story-th-bg:#eef3fa;--story-th-fg:#2c3e57;--story-th-border:#d8e2ef}
+html[data-theme="modern"] body{font-family:Inter,"Planner Persian",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.006em}
+/* Sidebar: light shadcn sidebar instead of the dark rail. */
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail,.sv-sidebar){background:var(--ui-sidebar);color:var(--ui-sidebar-foreground);border-right:1px solid var(--ui-sidebar-border)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(a,button,small,span,strong,.site-theme-picker){color:var(--ui-sidebar-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) a:not(.brand):not(.button){color:var(--ui-sidebar-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(.brand,.brand-label){color:var(--ui-sidebar-accent-foreground);border-color:var(--ui-sidebar-border)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) .brand small{color:var(--ui-muted-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) nav :is(button,a){border-radius:calc(var(--ui-radius) - 2px)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) nav :is(button,a):hover{background:var(--ui-sidebar-accent);color:var(--ui-sidebar-accent-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(button.active,a.active){background:var(--ui-sidebar-accent);color:var(--ui-sidebar-accent-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(button.active,a.active) *{color:inherit}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail) :is(.rail-bottom,.rail-tools,.brand){border-color:var(--ui-sidebar-border)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.rail,.poll-rail,.sv-appbar,body) .logo{background:var(--ui-primary);color:var(--ui-primary-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) small.issue-type-tag{color:#fff;border-radius:calc(var(--ui-radius) - 4px);font-weight:500}
+html[data-theme="modern"] .sv-appbar{background:var(--ui-background);color:var(--ui-foreground);border-bottom:1px solid var(--ui-border)}
+html[data-theme="modern"] .sv-appbar :is(a,span,strong){color:inherit}
+html[data-theme="modern"] .sv-appbar :is(.sv-appbar-crumb,.sv-appbar-link){color:var(--ui-muted-foreground)}
+/* Buttons: shadcn outline by default, primary filled. */
+html[data-theme="modern"]:not([data-theme="standard"]) :is(button,.button):not(.rail *):not(.poll-rail *):not(.segmented>button):not(.sp-stage-item){border-radius:calc(var(--ui-radius) - 2px);border-color:var(--ui-input);font-weight:500;transition:background-color .15s,box-shadow .15s,border-color .15s}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(button,.button):is([class]:not(.rail *)):not(.segmented>button):not(.sp-stage-item):not(.ghost):not(.link-button){box-shadow:var(--ui-shadow-xs)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(button,.button):enabled:hover:not(.rail *):not(.poll-rail *):not(.segmented>button){background-color:var(--ui-accent);color:var(--ui-accent-foreground)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(button.primary,.primary.button){background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-primary-foreground);box-shadow:var(--ui-shadow-xs)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(button.primary,.primary.button):enabled:hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-primary-foreground)}
+html[data-theme="modern"] .workspace button.danger-button{background:var(--ui-destructive);border-color:var(--ui-destructive);color:#fff}
+/* Inputs: hairline border, soft blue focus ring. */
+html[data-theme="modern"]:not([data-theme="standard"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:calc(var(--ui-radius) - 2px);border-color:var(--ui-input);box-shadow:var(--ui-shadow-xs)}
+html[data-theme="modern"] :is(button,input,select,textarea,a,[tabindex]):focus-visible{outline:none;border-color:var(--ui-ring);box-shadow:0 0 0 3px var(--ui-ring-soft)}
+html[data-theme="modern"] :is(input,textarea)::placeholder{color:var(--ui-muted-foreground)}
+/* Cards, panels and popovers. */
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.panel,.card,.settings-pane,.story-section,.story-panel,.choose-team main,.person-card){border-color:var(--ui-border);border-radius:calc(var(--ui-radius) + 2px);box-shadow:var(--ui-shadow-sm)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(dialog,.sp-stage-menu,.shared-stage-menu,.column-panel,.col-filter-panel,.sp-text-preview,.sp-team-menu,.sv-bubble){border:1px solid var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow-md);background:var(--ui-popover);color:var(--ui-popover-foreground)}
+html[data-theme="modern"] dialog::backdrop{background:#00000066}
+html[data-theme="modern"] :is(.sp-stage-item,.sp-team-menu [role=option]){border-radius:calc(var(--ui-radius) - 4px)}
+html[data-theme="modern"]:not([data-theme="standard"]) :is(.sp-stage-item[aria-checked="true"],.sp-team-menu [aria-selected="true"]){background:var(--ui-accent);color:var(--ui-accent-foreground)}
+/* Tabs (segmented controls): muted track, white raised thumb. */
+html[data-theme="modern"]:not([data-theme="standard"]) .segmented{background:var(--ui-muted)!important;border-color:transparent;border-radius:var(--ui-radius);padding:3px}
+html[data-theme="modern"]:not([data-theme="standard"]) .seg-thumb{background:var(--ui-background);box-shadow:var(--ui-shadow-sm);border-radius:calc(var(--ui-radius) - 3px)}
+html[data-theme="modern"]:not([data-theme="standard"]) .segmented>button{color:var(--ui-muted-foreground);font-weight:500;background:transparent;box-shadow:none}
+html[data-theme="modern"]:not([data-theme="standard"]) .segmented.has-thumb>button.on,html[data-theme="modern"]:not([data-theme="standard"]) .segmented>button.on{color:var(--ui-foreground)!important}
+/* Tables: transparent muted headers; story rows stay borderless. */
+html[data-theme="modern"]:not([data-theme="standard"]) th{background:var(--ui-background);color:var(--ui-muted-foreground);font-weight:500}
+html[data-theme="modern"]:not([data-theme="standard"]) body .stories tbody tr:hover > td{background:#fafafa!important}
+html[data-theme="modern"]:not([data-theme="standard"]) body .stories tbody tr:is(.group-row,.context-row) > td{background:var(--ui-background)!important}
+/* Badges and progress. */
+html[data-theme="modern"] :is(.status-tag,.level-tag){border-radius:calc(var(--ui-radius) - 4px);font-weight:500}
+html[data-theme="modern"] :is(.sp-progress-track,.capacity-mini-track,.person-stage-track){background:var(--ui-muted)}
+html[data-theme="modern"] .sp-progress-fill{background:var(--ui-primary)}
+/* Choose-team page: light card instead of the dark hero. */
+html[data-theme="modern"] body.entry-team{background:var(--theme-bg);color:var(--ui-foreground)}
+html[data-theme="modern"] body.entry-team main{background:var(--ui-card);border:1px solid var(--ui-border);border-radius:calc(var(--ui-radius) + 6px);box-shadow:var(--ui-shadow-sm)}
+html[data-theme="modern"] body.entry-team :is(p,ol,.eyebrow){color:var(--ui-muted-foreground)}
+html[data-theme="modern"] body.entry-team a{color:var(--ui-primary)}
+html[data-theme="modern"] body.entry-team :is(select,#team-combo){background:var(--ui-background);color:var(--ui-foreground);border:1px solid var(--ui-input);border-radius:calc(var(--ui-radius) - 2px);box-shadow:var(--ui-shadow-xs)}
+html[data-theme="modern"] body.entry-team #team-combo::placeholder{color:var(--ui-muted-foreground)}
+html[data-theme="modern"] body.entry-team #team-options{background:var(--ui-popover);color:var(--ui-popover-foreground);border:1px solid var(--ui-border);box-shadow:var(--ui-shadow-md)}
+html[data-theme="modern"] body.entry-team #team-options li:is(.is-active,:hover){background:var(--ui-accent);color:var(--ui-accent-foreground)}
+html[data-theme="modern"] body.entry-team main>button,html[data-theme="modern"] body.entry-team form button{border-radius:calc(var(--ui-radius) - 2px);background:var(--ui-primary);color:var(--ui-primary-foreground)}
+html[data-theme="modern"] body.entry-team li[data-state=done]{color:#15803d}
+html[data-theme="modern"] body.entry-team li[data-state=loading]{color:var(--ui-foreground)}
+html[data-theme="modern"] body.entry-team li[data-state=skipped]{color:#b45309}
+html[data-theme="modern"] body.entry-team .team-alert{background:#fef2f2;border-color:#fecaca;border-left-color:var(--ui-destructive);color:#7f1d1d}
+html[data-theme="modern"] body.entry-team .team-alert :is(strong,h3,li a){color:#7f1d1d}
+html[data-theme="modern"] body.entry-team .team-alert :is(p,span,.more,li span){color:#991b1b}
+html[data-theme="modern"] body.entry-team .team-alert li{background:#fee2e2}
+html[data-theme="modern"] .sv-appbar .sv-appbar-link{color:var(--ui-muted-foreground)!important}
+html[data-theme="modern"] .sv-appbar .sv-appbar-link:hover{background:var(--ui-accent);color:var(--ui-accent-foreground)!important}
+
+/* Light animations (Appearance > Animations, themes.js). Skips the motion that costs the most on slower PCs:
+   page fades, live blurs and endless decorative loops. Menu pops, hover fades and spinners stay. The
+   panel collapse morph, dependency slides and page departure are skipped in their scripts. */
+html[data-motion="light"], html[data-motion="light"].sp-page-leaving { animation:none; transition:none; }
+html[data-motion="light"] *, html[data-motion="light"] *::backdrop { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+html[data-motion="light"] .sp-noise-frame::after { animation:none!important; }
+html[data-motion="light"] :is(.story-indicator.stage-conflict .sp-icon, .rto-logo .rto-steam circle, .rto-logo .rto-sleepers path, .sv-skeleton, .heart) { animation:none!important; }
+html[data-motion="light"] .animate-element { filter:none!important; }
+
+/* Jira theme (themes.js): Modern's interface (data-theme="modern") with Jira's colours and tighter corners.
+   Its compact rows and Jira-style story tree live in story-hierarchy.css under data-appearance="jira". */
+html[data-appearance="jira"]{
+ --ui-radius:.25rem;--ui-foreground:#172b4d;--ui-card-foreground:#172b4d;--ui-popover-foreground:#172b4d;
+ --ui-primary:#0c66e4;--ui-primary-hover:#0055cc;--ui-secondary:#f1f2f4;--ui-secondary-foreground:#172b4d;--ui-muted:#f1f2f4;--ui-muted-foreground:#626f86;
+ --ui-accent:#f1f2f4;--ui-accent-foreground:#172b4d;--ui-destructive:#c9372c;--ui-border:#dcdfe4;--ui-input:#dcdfe4;--ui-ring:#388bff;--ui-ring-soft:#388bff33;
+ --ui-sidebar:#f7f8f9;--ui-sidebar-foreground:#44546f;--ui-sidebar-accent:#e9f2ff;--ui-sidebar-accent-foreground:#0c66e4;--ui-sidebar-border:#dcdfe4;
+ --theme-bg:#f7f8f9;--theme-soft:#f1f2f4;--theme-ink:#172b4d;--theme-muted:#626f86;--theme-line:#dcdfe4;--theme-primary:#0c66e4;--theme-rail:#f7f8f9}
+html[data-appearance="jira"] body{letter-spacing:0}

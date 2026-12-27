@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const store=new Map();let now=1000;
+const context=vm.createContext({window:{},Date:{now:()=>now},sessionStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../app/web/workspace-entry.js'),'utf8'),context);
+const cache=context.window.PIPlannerWorkspaceEntry,plain=value=>JSON.parse(JSON.stringify(value));
+cache.save('Framework','2603',[{basket:'2603',label:'2603 (CMDB-1)',account:'private',stories:[{Summary:'private draft'}],password:'secret'}]);
+const raw=[...store.values()][0];assert.doesNotMatch(raw,/private|password|secret|stories|account/);
+assert.deepEqual(plain(cache.take('Framework','2603')),{baskets:[{basket:'2603',label:'2603 (CMDB-1)'}]});
+assert.equal(cache.take('Framework','2603'),null,'handoff is consumed once');
+cache.save('Framework','2603',[]);assert.equal(cache.take('Payments','2603'),null);assert.equal(store.size,0,'wrong scope is discarded');
+cache.save('Framework','2603',[]);now+=60001;assert.equal(cache.take('Framework','2603'),null,'expired metadata is discarded');
+cache.save('Framework','2603',[]);now-=1;assert.equal(cache.take('Framework','2603'),null,'future timestamp is rejected');
+store.set('sp-workspace-entry','bad JSON');assert.equal(cache.take('Framework','2603'),null);
+console.log('PASS: metadata-only workspace handoff, one-use/scope/expiry/future/invalid-data guards; no private rows or credentials stored.');

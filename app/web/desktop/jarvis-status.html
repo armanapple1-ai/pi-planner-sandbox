@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Jarvis status · PI Planner</title>
+<link rel="stylesheet" href="/desktop/jarvis-status.css?v=20261226-jarvis">
+<script src="/org-config.js"></script></head>
+<body>
+<main class="js-wrap">
+  <section class="js-card" aria-labelledby="js-title">
+    <div class="js-head">
+      <span class="js-dot" id="js-dot" aria-hidden="true"></span>
+      <span class="js-badge" id="js-badge">Unavailable</span>
+    </div>
+    <h1 id="js-title">Checking Jarvis…</h1>
+    <p class="js-detail" id="js-detail">PI Planner stays ready to use while Jarvis status loads.</p>
+    <p class="js-note" id="js-note" hidden></p>
+    <div class="js-actions">
+      <button type="button" class="js-button js-primary" id="js-retry">Retry Jarvis</button>
+      <button type="button" class="js-button" id="js-settings">Open Desktop settings</button>
+    </div>
+    <p class="js-meta" id="js-meta" hidden></p>
+  </section>
+</main>
+<script src="/desktop/jarvis-status.js?v=20261226-jarvis"></script>
+</body>
+</html>

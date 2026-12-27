@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-default-theme="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PI Planner for the Release Train Office. Plan stories, clear dependencies and balance capacity across every team.">
+  <meta name="theme-color" content="#131e36">
+  <title>PI Planner</title>
+  <link rel="icon" href="favicon.svg"><script src="/org-config.js"></script><script src="page-check.js"></script>
+  <link rel="stylesheet" href="rto-landing.css?v=20261028-smooth">
+  <script src="rto-train.js?v=20261221-pearl-party" defer></script>
+  <script src="rto-scroll.js?v=20261028-steady" defer></script>
+  <script src="login-session.js?v=20261107-ready-workspace" data-entry="welcome" defer></script>
+<link rel="stylesheet" href="page-transitions.css"><script src="page-transitions.js?v=20261124-ux-flow" defer></script><link rel="stylesheet" href="persian-font.css?v=20261205-persian"><link rel="stylesheet" href="/themes.css"><script src="/themes.js"></script>
+  <script defer src="/register-recovery.js"></script></head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-fallback"></div>
+    <canvas id="rto-world"></canvas>
+  </div>
+  <canvas id="rto-train" aria-hidden="true"></canvas>
+
+  <header class="rto-header">
+    <a class="welcome-brand" href="./" aria-label="PI Planner welcome page"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/></svg></span><span>PI Planner</span></a>
+    <span class="header-note">RELEASE TRAIN OFFICE</span>
+  </header>
+
+  <nav class="route" aria-label="Route">
+    <ol>
+      <li><a href="#arrival" data-route><span>Overview</span></a></li>
+      <li><a href="#platform-1" data-route><span>Jira sign-in</span></a></li>
+      <li><a href="#platform-2" data-route><span>Pick a team</span></a></li>
+      <li><a href="#platform-3" data-route><span>Plan sprints</span></a></li>
+      <li><a href="#platform-4" data-route><span>Check capacity</span></a></li>
+      <li><a href="#departure" data-route><span>Get started</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="arrival" class="stop stop-hero" data-stop="0" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="display display-hero"><span class="line">PI</span><span class="line">Planner</span></h1>
+      <div class="hero-foot ui">
+        <div class="hero-copy">
+          <div class="actions">
+            <a class="get-started" href="login.html" data-page-transition aria-label="Hit Me! — sign in to PI Planner"><span class="cta-words" aria-hidden="true"><span class="cta-word cta-default">Hit Me!</span><span class="cta-word cta-hover">RTO</span></span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+            <a class="ride-link" href="tutorial/">Take the tutorial <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <section class="board" aria-label="Departure board">
+          <div class="board-head"><span>DEPARTURES</span><span class="flaps board-clock" data-flap="" data-len="5" data-clock></span></div>
+          <div class="board-row"><span class="board-label">DESTINATION</span><span class="flaps" data-flap="RELEASE" data-len="12"></span></div>
+          <div class="board-row"><span class="board-label">PLATFORM</span><span class="flaps" data-flap="12 TEAMS" data-len="12"></span></div>
+          <div class="board-row"><span class="board-label">STATUS</span><span class="flaps is-go" data-flap="ON TIME" data-len="12"></span></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="platform-1" class="stop stop-station" data-stop="1" aria-label="Sign in">
+      <p class="display display-station reveal" aria-hidden="true"><span class="num">01</span><span class="line">Sign in</span></p>
+    </section>
+
+    <section id="platform-2" class="stop stop-station" data-stop="2" aria-labelledby="p2-title">
+      <p class="display display-station reveal" aria-hidden="true"><span class="num">02</span><span class="line">Pick a team</span></p>
+      <article class="stop-card ui reveal">
+        <h2 id="p2-title">Choose a team and basket</h2>
+        <p>Pick a team and a basket, then start planning.</p>
+      </article>
+    </section>
+
+    <section id="platform-3" class="stop stop-station" data-stop="3" aria-labelledby="p3-title">
+      <p class="display display-station reveal" aria-hidden="true"><span class="num">03</span><span class="line">Plan sprints</span></p>
+      <article class="stop-card ui reveal">
+        <h2 id="p3-title">Plan stories by sprint</h2>
+        <p>Place stories in sprints and follow their dependencies.</p>
+      </article>
+    </section>
+
+    <section id="platform-4" class="stop stop-station" data-stop="4" aria-labelledby="p4-title">
+      <p class="display display-station reveal" aria-hidden="true"><span class="num">04</span><span class="line">Capacity</span></p>
+      <article class="stop-card ui reveal">
+        <h2 id="p4-title">Check team capacity</h2>
+        <p>See planned hours against each sprint's capacity.</p>
+      </article>
+    </section>
+
+    <section id="departure" class="stop stop-final" data-stop="5" aria-labelledby="final-title">
+      <p class="display display-final reveal" aria-hidden="true"><span class="line">Let's plan</span></p>
+      <div class="final-card ui reveal">
+        <h2 id="final-title">Open your team's plan</h2>
+        <a class="get-started" href="login.html" data-page-transition aria-label="Hit Me! — sign in to PI Planner"><span class="cta-words" aria-hidden="true"><span class="cta-word cta-default">Hit Me!</span><span class="cta-word cta-hover">RTO</span></span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+        <p class="welcome-caption"><a class="ride-link" href="tutorial/">Take the tutorial</a></p>
+      </div>
+      <ol class="manifest ui" aria-label="Lines on board, in wagon order">
+        <li data-line="PLATFORM" data-love><span>01</span>Platform <b class="heart">❤️</b></li>
+        <li data-line="PAYMENTS"><span>02</span>Payments</li>
+        <li data-line="CHANNELS"><span>03</span>Channels</li>
+        <li data-line="DATA"><span>04</span>Data</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rto-footer ui">
+    <span>PI PLANNER <span class="footer-divider" aria-hidden="true">/</span> <span id="welcome-version">WELCOME</span></span>
+    <span>RELEASE TRAIN OFFICE</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Shared confirmation dialog (ux-dialog.js), shadcn AlertDialog pattern. Colours follow the active theme
+   (Modern --ui-*, other themes --theme-*) with neutral fallbacks, so it also fits pages without ux-refresh.css. */
+:root:not(#uxd):not(#uxd) dialog.uxd {
+ --uxd-surface: var(--ui-popover, var(--theme-surface, #fff));
+ --uxd-ink: var(--ui-popover-foreground, var(--theme-ink, #0a0a0a));
+ --uxd-muted: var(--ui-muted-foreground, var(--theme-muted, #6b7280));
+ --uxd-soft: var(--ui-muted, var(--theme-soft, #f5f5f5));
+ --uxd-line: var(--ui-border, var(--theme-line, #e5e5e5));
+ --uxd-primary: var(--ui-primary, var(--theme-primary, #0a66e0));
+ --uxd-on-primary: var(--ui-primary-foreground, var(--theme-on-primary, #fff));
+ --uxd-danger: #dc2626;
+ --uxd-warn: #d97706;
+ width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto;
+ border: 1px solid var(--uxd-line); border-radius: 12px; background: var(--uxd-surface); color: var(--uxd-ink);
+ box-shadow: 0 20px 40px -12px #00000047; font-size: calc(14px * var(--site-font-scale, 1)); line-height: 1.5; text-align: start;
+}
+html[data-theme="dark"]:not(#uxd):not(#uxd) dialog.uxd { --uxd-danger: #ff8a96; --uxd-warn: #f5b454; }
+:root:not(#uxd):not(#uxd) dialog.uxd::backdrop { background: #0f172a66; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-head { display: flex; align-items: center; gap: 12px; padding: 20px 22px 6px; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-icon {
+ flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
+ background: color-mix(in srgb, var(--uxd-primary) 12%, transparent); color: var(--uxd-primary);
+}
+:root:not(#uxd):not(#uxd) dialog.uxd[data-tone="danger"] .uxd-icon { background: color-mix(in srgb, var(--uxd-danger) 12%, transparent); color: var(--uxd-danger); }
+:root:not(#uxd):not(#uxd) dialog.uxd[data-tone="warning"] .uxd-icon { background: color-mix(in srgb, var(--uxd-warn) 14%, transparent); color: var(--uxd-warn); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-title { margin: 0; font-size: calc(16px * var(--site-font-scale, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--uxd-ink); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-body { padding: 2px 22px 4px 68px; color: var(--uxd-muted); overflow-wrap: anywhere; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-body p { margin: 0 0 8px; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-items {
+ margin: 4px 0 8px; padding: 8px 10px 8px 26px; max-height: 220px; overflow: auto; border: 1px solid var(--uxd-line);
+ border-radius: 8px; background: var(--uxd-soft); color: var(--uxd-ink); font-size: calc(13px * var(--site-font-scale, 1));
+}
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-items li + li { margin-top: 2px; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-items .uxd-more { list-style: none; margin-left: -16px; color: var(--uxd-muted); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px 18px; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-foot button {
+ min-height: 36px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 500; cursor: pointer; box-shadow: none;
+}
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-cancel { border: 1px solid var(--uxd-line); background: var(--uxd-surface); color: var(--uxd-ink); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-cancel:hover { background: var(--uxd-soft); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-ok { border: 1px solid var(--uxd-primary); background: var(--uxd-primary); color: var(--uxd-on-primary); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-ok.is-danger { border-color: var(--uxd-danger); background: var(--uxd-danger); color: #fff; }
+html[data-theme="dark"]:not(#uxd):not(#uxd) dialog.uxd .uxd-ok.is-danger { color: #1a0004; }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-ok:hover { filter: brightness(1.06); }
+:root:not(#uxd):not(#uxd) dialog.uxd .uxd-foot button:focus-visible { outline: 2px solid var(--uxd-primary); outline-offset: 2px; }
+:root:not(#uxd):not(#uxd) dialog.uxd[dir="rtl"] .uxd-body, :root[dir="rtl"]:not(#uxd):not(#uxd) dialog.uxd .uxd-body { padding: 2px 68px 4px 22px; }
+@media (max-width: 480px) {
+ :root:not(#uxd):not(#uxd) dialog.uxd .uxd-body { padding-inline: 22px; }
+ :root:not(#uxd):not(#uxd) dialog.uxd .uxd-foot { flex-direction: column-reverse; }
+ :root:not(#uxd):not(#uxd) dialog.uxd .uxd-foot button { width: 100%; }
+}
+@keyframes uxd-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+@keyframes uxd-fade { from { opacity: 0; } }
+:root:not([data-motion="light"]) dialog.uxd[open] { animation: uxd-in .16s cubic-bezier(.2, 0, 0, 1); }
+:root:not([data-motion="light"]) dialog.uxd[open]::backdrop { animation: uxd-fade .16s ease-out; }
+@media (prefers-reduced-motion: reduce) { dialog.uxd[open], dialog.uxd[open]::backdrop { animation: none !important; } }

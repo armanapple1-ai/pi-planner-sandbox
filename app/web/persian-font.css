@@ -1,0 +1,19 @@
+/* Only Persian/Arabic glyphs use B Nazanin Bold; Latin keeps its existing font.
+   B Nazanin draws small next to Latin fonts at the same size, so its glyphs are drawn 15% larger (size-adjust) and a
+   Persian word reads at the size of the Latin text around it. */
+@font-face {
+  font-family:"Planner Persian";
+  src:url("b-nazanin-bold.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  size-adjust:115%;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
+}
+
+/* Persian text standard, for every block marked lang="fa" (docs/persian-text.md). :where() keeps these at zero
+   specificity: a screen's own rules still win, but nothing inherited breaks Persian. Letters of a word join, so no
+   letter spacing; Persian has no capitals and no italics; lines need room for dots above and below the letters. */
+:where([lang="fa"]) { letter-spacing:0; text-transform:none; font-style:normal; font-synthesis:none; hyphens:manual; word-break:normal; }
+:where(p[lang="fa"], li[lang="fa"], dd[lang="fa"], blockquote[lang="fa"], td[lang="fa"], th[lang="fa"], figcaption[lang="fa"]) { line-height:1.9; }
+:where(ol[lang="fa"]) { list-style-type:persian; }

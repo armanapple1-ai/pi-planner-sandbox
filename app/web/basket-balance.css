@@ -1,0 +1,26 @@
+/* Basket balance treemap (basket-balance.js). Tile colours are the reference treemap's own and stay the same
+   in every theme; the dark gaps between tiles are its background colour too. */
+.bb-head{max-width:none}
+.bb-head .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bb-status:empty{display:none}
+.bb-word-over{color:#d2464b}
+.bb-word-under{color:#2f9e4f}
+.bb-chart{overflow:hidden}
+.bb-map{position:relative;width:100%;min-height:240px;background:#262931;border-radius:6px;overflow:hidden}
+.bb-line{position:absolute;box-sizing:border-box;background:#1b1d23;border:1px solid #4a4f5e;border-radius:4px;overflow:hidden}
+.bb-line-name{position:absolute;left:0;right:0;top:0;height:18px;padding:0 6px;font-size:11px;font-weight:700;line-height:18px;
+  letter-spacing:.04em;text-transform:uppercase;color:#d7dae2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-tile{position:absolute;box-sizing:border-box;border:1px solid #262931;background:var(--bb-tone);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;padding:2px 4px;overflow:hidden;
+  text-align:center;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.45);cursor:default}
+.bb-tile:hover,.bb-tile:focus-visible{outline:2px solid #ffd54a;outline-offset:-2px;z-index:1}
+/* The team name always shows: in very small tiles it wraps rather than being cut off. */
+.bb-name{font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.bb-figure{font-size:.82em;font-weight:600;font-variant-numeric:tabular-nums}
+.bb-hours{font-size:.62em;opacity:.85;font-variant-numeric:tabular-nums}
+/* Capacity unknown: the neutral grey, striped so it never reads as "no stories". */
+.bb-tile.bb-unknown,.bb-swatch.bb-unknown{background:repeating-linear-gradient(135deg,#414554 0 8px,#353845 8px 16px)}
+.bb-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:12px}
+.bb-legend li{display:flex;align-items:center;gap:6px}
+.bb-swatch{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--bb-tone);border:1px solid rgba(0,0,0,.25)}
+.bb-hidden{margin:8px 0 0;font-size:12px}

@@ -1,0 +1,121 @@
+/* Batch issue creator tab (batch-creator.js). Colors follow style.css. */
+.bic { display: flex; flex-direction: column; gap: 14px; max-width: 1280px; }
+.bic .muted { margin-left: 0; }
+.bic .panel { padding: 16px 18px; }
+.bic h2 { font-size: calc(15px * var(--site-font-scale, 1)); }
+.bic-req { color: #c3374a; font-weight: 600; }
+.bic-error { color: #c3374a; font-size: calc(12.5px * var(--site-font-scale, 1)); }
+.bic [aria-invalid="true"] { border-color: #e0697a; box-shadow: 0 0 0 2px #fbe3e7; }
+
+.bic-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bic-toolbar-gap { flex: 1; }
+.bic-mode button:disabled { opacity: .55; cursor: default; }
+.bic-button { border: 1px solid #dce5f2; background: #fff; color: #223b63; border-radius: 7px; padding: 9px 13px; text-decoration: none; font-size: calc(14px * var(--site-font-scale, 1)); }
+.bic-button:hover { background: #edf4ff; }
+
+.bic-notice { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: 8px; border: 1px solid #d6e4f7; background: #f3f8ff; color: #223b63; line-height: 1.55; }
+.bic-notice span { flex: 1; }
+.bic-notice.is-warning { border-color: #f1d49a; background: #fff8e8; color: #6b4a07; }
+.bic-notice button { padding: 5px 10px; }
+
+.bic-section-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.bic-section-head .muted { font-size: calc(12.5px * var(--site-font-scale, 1)); }
+
+.bic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.bic-grid > label, .bic-lookup label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: calc(13px * var(--site-font-scale, 1)); color: #33496d; }
+.bic-grid input { width: 100%; font-weight: 400; }
+.bic-wide { grid-column: 1 / -1; }
+.bic-radios { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.bic-radios legend { font-weight: 600; font-size: calc(13px * var(--site-font-scale, 1)); color: #33496d; padding: 0; margin-bottom: 6px; width: 100%; }
+.bic-radios label { display: inline-flex; align-items: center; gap: 6px; font-size: calc(13.5px * var(--site-font-scale, 1)); cursor: pointer; }
+.bic-radios input { min-height: 0; margin: 0; }
+.bic-radios[aria-invalid="true"] { box-shadow: none; }
+.bic-radios[aria-invalid="true"] legend { color: #c3374a; }
+
+.bic-lookup { display: flex; align-items: flex-end; gap: 8px; }
+.bic-lookup input { width: 220px; font-weight: 400; }
+.bic-lookup-result { margin-top: 10px; min-height: 22px; }
+.bic-found { display: inline-flex; align-items: center; gap: 6px; color: #1f6b3a; flex-wrap: wrap; }
+
+.bic .table-scroll { margin: 0; }
+.bic-table { width: 100%; border-collapse: collapse; }
+.bic-table th { text-align: left; font-size: calc(12px * var(--site-font-scale, 1)); color: #6b7c96; font-weight: 600; padding: 8px; background: #f7f9fd; border-bottom: 1px solid #e5edf8; white-space: nowrap; }
+.bic-table td { padding: 7px 8px; border-bottom: 1px solid #eef2f8; vertical-align: top; }
+.bic-table tr:last-child td { border-bottom: 0; }
+.bic-table input { width: 100%; min-width: 120px; }
+.bic-table td.bic-summary input { min-width: 210px; }
+.bic-table td.bic-desc { min-width: 240px; }
+.bic-table textarea.bic-desc-input {
+  width: 100%; min-width: 220px; min-height: 44px; max-height: 180px; resize: vertical;
+  padding: 7px 9px; font: inherit; line-height: 1.5; border: 1px solid #d0dceb; border-radius: 6px;
+  background: #fff; color: inherit; box-sizing: border-box;
+}
+.bic-table textarea.bic-desc-input[lang="fa"] { font-family: "Planner Persian", inherit; line-height: 1.75; letter-spacing: 0; }
+.bic-table td.bic-service input, .bic-table input[data-bucket="Story Business Service"] { min-width: 170px; }
+.bic-table td.bic-reporter input { min-width: 140px; }
+.bic-table th.bic-col-draggable { cursor: grab; user-select: none; position: relative; transition: background-color 140ms ease, opacity 140ms ease; }
+.bic-table th.bic-col-draggable:hover { background: #edf3fc; color: #223b63; }
+.bic-table th.bic-col-draggable:active { cursor: grabbing; }
+.bic-col-grip { display: inline-block; margin-right: 5px; color: #9aa9bf; font-size: 11px; letter-spacing: -1px; opacity: .55; }
+.bic-table th.bic-col-draggable:hover .bic-col-grip { opacity: 1; color: #4d678f; }
+.bic-table th.is-dragging { opacity: .45; }
+.bic-table th.is-drop-before { box-shadow: inset 3px 0 0 #0866f5; background: #eaf2ff; }
+.bic-table th.is-drop-after { box-shadow: inset -3px 0 0 #0866f5; background: #eaf2ff; }
+.bic-reset-cols { padding: 6px 10px; font-size: calc(12.5px * var(--site-font-scale, 1)); color: #5b6b84; }
+.bic-table td.bic-hours input { min-width: 0; width: 84px; }
+.bic-table .bic-candidate { text-align: center; }
+.bic-table td.bic-candidate { padding-top: 16px; }
+.bic-table td.bic-candidate input { min-width: 0; width: 18px; height: 18px; min-height: 0; margin: 0; cursor: pointer; accent-color: #0866f5; }
+.bic-mark-all { padding: 6px 12px; font-size: calc(13px * var(--site-font-scale, 1)); }
+.bic-mark-all[aria-pressed="true"] { color: #6b7c96; }
+.bic-email { overflow-x: auto; background: #fff; }
+.bic-email table { min-width: 640px; width: 100%; }
+.bic-num { color: #6b7c96; font-weight: 600; padding-top: 16px !important; white-space: nowrap; }
+.bic-story.is-created td { background: #f6fbf7; }
+.bic-story.is-failed td { background: #fff7f8; }
+.bic-story.is-uncertain td { background: #fffaf0; }
+.bic-row-error td { padding-top: 0; }
+
+.bic-links { min-width: 150px; }
+.bic-chip { display: inline-flex; align-items: center; gap: 5px; margin: 2px 4px 2px 0; padding: 3px 4px 3px 9px; border-radius: 999px; background: #eef4ff; color: #223b63; font-size: calc(12.5px * var(--site-font-scale, 1)); }
+.bic-chip.is-failed { background: #fdecef; }
+.bic-chip.is-verified { background: #e7f6ec; }
+.bic-chip-x { border: 0; background: none; padding: 0 5px; font-size: calc(15px * var(--site-font-scale, 1)); line-height: 1; color: #6b7c96; }
+.bic-add-link, .bic-remove { border: 0; background: none; padding: 4px 6px; color: #0866f5; font-size: calc(13px * var(--site-font-scale, 1)); }
+.bic-remove { color: #8795aa; font-size: calc(18px * var(--site-font-scale, 1)); line-height: 1; }
+.bic-remove:hover { color: #c3374a; background: #fdecef; }
+.bic-row-status { white-space: nowrap; padding-top: 14px !important; }
+.bic-row-status > * { margin-right: 6px; }
+.bic-parent { display: block; margin-top: 4px; color: #6b7c96; }
+.bic-add-story { margin-top: 10px; border-style: dashed; color: #0866f5; }
+
+.bic-link-editor td { background: #f7f9fd; }
+.bic-link-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bic-link-form > span { font-weight: 600; color: #33496d; }
+.bic-link-form input { width: 190px; min-width: 0; }
+
+.bic-status { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: calc(11.5px * var(--site-font-scale, 1)); font-weight: 600; vertical-align: 1px; }
+.bic-status.is-ok { background: #e2f5e8; color: #1f6b3a; }
+.bic-status.is-bad { background: #fde3e7; color: #a32236; }
+.bic-status.is-warn { background: #fff0cf; color: #7a5200; }
+.bic-status.is-wait { background: #edf1f7; color: #5b6b84; }
+
+.bic-uncertain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 7px; background: #fff8e8; color: #6b4a07; }
+.bic-uncertain input { width: 160px; min-height: 32px; }
+.bic-uncertain button { padding: 6px 10px; }
+
+.bic-problems { border: 1px solid #f3c1c9; background: #fff6f7; color: #8c2232; border-radius: 8px; padding: 10px 14px; }
+.bic-problems ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.6; }
+.bic-actions { display: flex; justify-content: flex-end; gap: 9px; }
+
+.bic-result.is-success { border-color: #bfe3cb; }
+.bic-result.is-warning { border-color: #f1d49a; }
+.bic-result p { margin-bottom: 8px; }
+.bic-tree, .bic-tree ul { list-style: none; margin: 0; padding: 0; }
+.bic-tree ul { margin: 6px 0 0 8px; padding-left: 16px; border-left: 2px solid #dce5f2; }
+.bic-tree li { padding: 3px 0; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .bic-grid { grid-template-columns: minmax(0, 1fr); }
+  .bic-toolbar-gap { display: none; }
+}

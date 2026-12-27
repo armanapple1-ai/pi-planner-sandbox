@@ -1,0 +1,18 @@
+UNRELEASED CMD/PYTHON HOSTING SETUP FIX - 28 OCTOBER 2026
+
+This replaces the earlier fix that required PowerShell. Setup, start and stop
+now use BAT/CMD and Python only. No PowerShell scripts, downloads, administrator
+changes, database or private key are included. Python 3.11+ must be allowed to run.
+
+1. Copy/extract this ZIP's contents into the EXISTING planner folder on the PC
+   that will HOST the website. Replace only matching scripts/instructions.
+   The ZIP does not include or replace app/planner.sqlite3 or saved planner data.
+2. Stop the planner there, then double-click "Open PI Planner 5.1.vbs" and choose 4.
+3. Double-click "Open PI Planner 5.1.vbs" again and choose 3.
+4. Use the NEW URL printed on THAT PC. Send colleagues the freshly generated
+   Share with colleagues folder and follow its certificate instructions.
+
+Read INTERNAL-HOSTING.txt for details, prerequisites and limitations.
+If Windows still says Access denied, paste the COMPLETE error text, including
+the command/file/line it names. Security policies or protected folders on the
+destination PC cannot be diagnosed or bypassed by this local test.

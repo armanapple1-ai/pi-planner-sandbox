@@ -1,0 +1,16 @@
+{
+  "name": "pi-planner-desktop",
+  "private": true,
+  "version": "0.0.0",
+  "description": "PI Planner 5 Desktop: the local planner in its own Windows app.",
+  "main": "main/main.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "check": "electron . --check",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.4.1"
+  }
+}

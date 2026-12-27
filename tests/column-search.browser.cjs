@@ -1,0 +1,67 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const {launch}=require('./cdp-edge.cjs');
+const base=process.env.TEMPORARY_TEST_URL||'http://127.0.0.1:30';
+(async()=>{
+ const browser=await launch();
+ try{
+  const page=await browser.newPage();await page.size(1703,950);
+  const url=base+'/planner.html?team=Framework&basket=2603&sandbox=1&view=Planning';
+  async function open(){await page.eval('document.querySelector(".column-chooser-btn").click()');await page.waitFor('document.querySelector(".column-search input")');}
+  async function search(value){await page.eval(`const input=document.querySelector('.column-search input');input.value=${JSON.stringify(value)};input.dispatchEvent(new Event('input',{bubbles:true}))`);}
+  const options=()=>page.eval('return [...document.querySelectorAll(".column-panel .column-option:not([hidden])")].map(n=>n.querySelector("span").textContent)');
+  await page.goto(url,25000);await page.waitFor('!document.documentElement.classList.contains("planner-starting")&&document.querySelector(".column-chooser-btn")',25000);
+  await open();assert.equal(await page.eval('return document.activeElement.getAttribute("aria-label")'),'Search columns');
+  const all=await options(),before=await page.eval('return localStorage.getItem(window.PIPlannerTemporary?"sp-story-columns-temporary":"sp-story-columns")');
+  assert.ok(all.length>20);
+  await search('  StAgE ');assert.deepEqual(await options(),['Dev Stage','Analysis Stage','UX Stage','Test Stage']);
+  await search('time ANALYSIS');assert.deepEqual(await options(),['Analysis Time'],'all search words match regardless of order/case');
+  assert.equal(await page.eval('return document.querySelectorAll(".column-panel .column-section:not([hidden])").length'),1,'hide empty sections');
+  await page.eval('document.querySelector(".column-search input").dispatchEvent(new Event("change",{bubbles:true}))');
+  assert.equal(await page.eval('return localStorage.getItem(window.PIPlannerTemporary?"sp-story-columns-temporary":"sp-story-columns")'),before,'search never changes column preferences');
+  await page.eval('document.querySelector(".column-search input").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true}))');
+  assert.equal(await page.eval('return document.activeElement.value'),'Analysis Time');
+  await page.eval('document.activeElement.click()');
+  assert.equal(await page.eval('return document.querySelector(".column-search input").value'),'time ANALYSIS','preserve search after selection');
+  assert.equal(await page.eval('return document.activeElement.value'),'Analysis Time','preserve checkbox keyboard focus');
+  assert.deepEqual(await options(),['Analysis Time']);
+  await page.waitFor('document.querySelector(".story-panel th[data-extra-col=\\"Analysis Time\\"]")');
+  await search('no-column-matches-<not-markup>');
+  assert.deepEqual(await options(),[]);assert.equal(await page.eval('return document.querySelector(".column-search-empty").hidden'),false);
+  assert.equal(await page.eval('return document.querySelectorAll(".column-panel not-markup").length'),0);
+  await search('issue');assert.deepEqual(await options(),['Issue Key','Related issues']);
+  assert.equal(await page.eval('return document.querySelector(".column-panel input[value=issue-key]").disabled'),true,'locked identity columns stay locked');
+  await search('');assert.deepEqual(await options(),all,'clearing restores every option');
+  await page.eval('document.querySelector(".column-search input").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+  assert.equal(await page.eval('return !!document.querySelector(".column-panel")'),false);
+  assert.equal(await page.eval('return document.activeElement.classList.contains("column-chooser-btn")'),true,'Escape returns focus after a preference change');
+  await open();assert.equal(await page.eval('return document.querySelector(".column-search input").value'),'','new menu starts with an empty query');
+  await page.eval('document.querySelector(".column-reset").click()');
+  assert.equal(await page.eval('return !!document.querySelector(".story-panel th[data-extra-col=\\"Analysis Time\\"]")'),false);
+  const hidden=await page.eval('return [...document.querySelectorAll(".story-panel thead th.col-hidden[data-col]")].map(n=>n.dataset.col).sort()');
+  assert.deepEqual(hidden,await page.eval('return window.PIPlannerTemporary?["description"]:[]'));
+  await search('time');assert.ok((await options()).includes('Analysis Time'));
+  await search('team');assert.deepEqual(await options(),['Team','Analysis Team','Dev Team','Test Team']);
+  await page.eval('document.querySelector(".column-panel input[data-group=\\"extra\\"][value=\\"Analysis Team\\"]").click()');
+  await page.eval('document.querySelector(".column-panel input[data-group=\\"extra\\"][value=\\"Dev Team\\"]").click()');
+  await page.eval('document.querySelector(".column-panel input[data-group=\\"extra\\"][value=\\"Test Team\\"]").click()');
+  await page.waitFor('document.querySelector(".story-panel th[data-extra-col=\\"Test Team\\"]")');
+  const demo101=await page.eval('const r=document.querySelector(".story-panel tr.story-row[data-key=\\"DEMO-101\\"]");return ["Analysis Team","Dev Team","Test Team"].map(id=>r.querySelector(`td[data-extra-col="${id}"]`).textContent.trim())');
+  assert.deepEqual(demo101,['A-Framework','Framework','FrameworkTest']);
+  const demo102=await page.eval('const r=document.querySelector(".story-panel tr.story-row[data-key=\\"DEMO-102\\"]");return ["Analysis Team","Dev Team","Test Team"].map(id=>r.querySelector(`td[data-extra-col="${id}"]`).textContent.trim())');
+  assert.deepEqual(demo102,['Analysts','Framework','QA']);
+  await page.eval('document.body.click();document.querySelector(".story-panel th[data-extra-col=\\"Test Team\\"] .col-filter-btn").click()');
+  await page.waitFor('document.querySelector(".col-filter-menu")');
+  const filterVals=await page.eval('return [...document.querySelectorAll(".col-filter-menu .col-filter-item:not(.col-filter-all) input")].map(i=>i.value)');
+  assert.ok(filterVals.includes('FrameworkTest')&&filterVals.includes('QA'),'Test Team filter offers FrameworkTest and QA: '+filterVals);
+  await page.eval('document.querySelector(".col-filter-menu .col-filter-item[data-value=\\"frameworktest\\"] input").closest("label").parentElement.querySelectorAll(".col-filter-item:not(.col-filter-all) input").forEach(i=>{i.checked=i.value==="FrameworkTest";i.dispatchEvent(new Event("change",{bubbles:true}));});document.querySelector(".col-filter-menu [data-act=\\"ok\\"]").click()');
+  await page.waitFor('document.querySelectorAll(".story-panel tr.story-row[data-key]").length===1');
+  assert.equal(await page.eval('return document.querySelector(".story-panel tr.story-row[data-key]").dataset.key'),'DEMO-101');
+  await page.eval('columnFilters.clear();render();');
+  await open();
+  await page.eval('document.querySelector(".column-reset").click()');
+  await page.eval('await Promise.all(document.querySelector(".column-panel").getAnimations().map(animation=>animation.finished.catch(()=>{})))');
+  await page.screenshot(path.join(__dirname,'../artifacts/column-search.png'));
+  assert.deepEqual(page.errors,[]);
+  console.log('PASS: Columns search autofocus, case/word matching across base/extra fields, empty state/sections, no preference changes from typing, selection/query/focus persistence, clearing, locked fields, Escape/reopen/reset; no browser errors.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

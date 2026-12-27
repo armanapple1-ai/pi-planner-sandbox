@@ -1,0 +1,54 @@
+# Runtime data: the live database, its locks, recovery points and upload stores never go into git.
+*.sqlite3
+*.sqlite3-*
+*.server-lock
+*.upgrade-failed.json
+*.bak
+backups/
+community-files/
+app/maintenance
+
+# Secrets and machine-local settings (for example the company AI API key).
+*.local.json
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Logs and Python/Node build output.
+*.log
+__pycache__/
+*.pyc
+node_modules/
+# The standalone desktop build (npm run build in desktop/electron): about 300 MB, rebuilt from node_modules.
+desktop/PI Planner 5 Desktop/
+
+# Session scratch, verification output and generated drafts.
+tmp/
+artifacts/
+output/
+.superpowers/
+.worktrees/
+
+# The bundled automation runtime (built by packaging/build_automation_runtime.py).
+automation/runtime/
+automation/runtime.building/
+automation/runtime.old/
+
+# Machine-local credentials and generated public hosting certificate.
+*.secret
+Share with colleagues/*.cer
+
+# Local presentation exports and Office temporary lock files.
+*.pptx
+~$*
+
+# Jarvis runtime and build outputs.
+jarvis/build/
+jarvis/release/
+jarvis/**/__pycache__/
+jarvis/**/*.db
+jarvis/**/*.db-*
+jarvis/**/*.log

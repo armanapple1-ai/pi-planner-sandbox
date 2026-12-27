@@ -1,0 +1,2 @@
+# No third-party dependencies. Run directly with: py server.py
+# Optional: pywin32 is used for Outlook search on the story page when installed; without it, PowerShell is used.

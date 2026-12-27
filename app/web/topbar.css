@@ -1,0 +1,464 @@
+/* Top bar, shadcn/ui style (8 November 2026). Loaded last; overrides toolbar.css, themes.css and modern-ui.css
+ * for the header only. Specs come from the shadcn registry (new-york v4) components:
+ *   Button sm      h-8 rounded-md px-3 gap-1.5 text-sm font-medium; icon size-8; outline = border bg-background shadow-xs
+ *   Badge          rounded-full border px-2 py-0.5 text-xs font-medium
+ *   DropdownMenu   rounded-md border bg-popover p-1 shadow-md; item rounded-sm px-2 py-1.5 gap-2; radio item pl-8
+ *   Tabs           list bg-muted rounded-lg p-[3px]; trigger rounded-md, active bg-background shadow-sm
+ * Layout: [logo | Team / Basket  Sprint] [| Group  Filters  Search  Sort]  ...  [Sandbox  Jira  JQL  Excel] [| Pending  Apply  Cancel]
+ * When one row does not fit (toolbar.js sets .tb-wrap), the whole view group moves to a second row. */
+body.rto-toolbar {
+  --sc-bg: var(--ui-background, var(--theme-surface, #fff));
+  --sc-fg: var(--ui-foreground, var(--theme-ink, #0a0a0a));
+  --sc-muted: var(--ui-muted, var(--theme-soft, #f5f5f5));
+  --sc-muted-fg: var(--ui-muted-foreground, var(--theme-muted, #737373));
+  --sc-accent: var(--ui-accent, var(--theme-soft, #f5f5f5));
+  --sc-accent-fg: var(--ui-accent-foreground, var(--theme-ink, #171717));
+  --sc-border: var(--ui-border, var(--theme-line, #e5e5e5));
+  --sc-input: var(--ui-input, var(--theme-line, #e5e5e5));
+  --sc-primary: var(--ui-primary, var(--theme-primary, #0a66e0));
+  --sc-primary-fg: var(--ui-primary-foreground, var(--theme-on-primary, #fff));
+  --sc-destructive: var(--ui-destructive, #dc2626);
+  --sc-ring: var(--ui-ring, var(--theme-primary, #0a66e0));
+  --sc-popover: var(--ui-popover, var(--theme-surface, #fff));
+  --sc-popover-fg: var(--ui-popover-foreground, var(--theme-ink, #0a0a0a));
+  --sc-shadow-xs: 0 1px 2px 0 #0000000d;
+  --sc-shadow-sm: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;
+  --sc-shadow-md: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+  --sc-text: calc(13px * var(--site-font-scale, 1));
+  --sc-text-xs: calc(12px * var(--site-font-scale, 1));
+  --sc-h: 32px;
+}
+html[data-theme="dark"] body.rto-toolbar { --sc-shadow-xs: 0 1px 2px 0 #0000004d; --sc-shadow-md: 0 6px 16px -2px #00000080; }
+
+/* ---------- Bar and zones ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header {
+  min-height: 56px; height: auto; padding-block: 10px; column-gap: 8px; row-gap: 8px; align-items: center;
+  background: var(--sc-bg); border-bottom: 1px solid var(--sc-border);
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .rto-logo { order: 1; padding-inline-end: 12px; margin-inline-end: 0; border-inline-end: 1px solid var(--sc-border); height: 24px; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .rto-logo .rto-mark { width: 28px; height: 28px; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label { order: 2; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip { order: 3; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-view { order: 4; gap: 8px; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip { order: 10; margin-inline-start: auto; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-jira { order: 11; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #jql-search-open { order: 12; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #excel-export { order: 13; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync { order: 14; }
+/* With the Sandbox chip absent (real Jira), Jira starts the right-hand group. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header:not(:has(> #sandbox-chip)) > .tb-jira { margin-inline-start: auto; }
+/* Vertical separators (shadcn Separator, h-5) between zones. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > :is(.tb-view, .tb-sync)::before {
+  content: ""; flex: none; align-self: center; width: 1px; height: 20px; margin-inline-end: 4px; background: var(--sc-border);
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-view:empty::before { content: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control { gap: 8px; }
+/* Secondary actions first, the primary Apply last (far right). */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control > #pending-review { order: 1; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control > :has(#discard-pending), html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control > #discard-pending { order: 2; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control > .sp-noise-frame { order: 3; }
+/* Two rows (toolbar.js sets .tb-wrap when one row overflows): row 1 is context (left) and data tools (right);
+ * a full-width divider breaks the line; row 2 is the story view tools (left) and pending changes (right). */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap::after {
+  content: ""; order: 29; flex: 0 0 100%; height: 1px; margin: 2px 0; background: var(--sc-border);
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap > .tb-view { order: 30; flex: 0 1 auto; min-width: 0; } /* natural width: toolbar.js sums item widths to decide when one row fits again */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap > .tb-view::before { content: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap > .tb-sync { order: 31; margin-inline-start: auto; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap > .tb-sync::before { content: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header.tb-wrap > .tb-view > :is(.group-toolbar, .bug-toolbar) { flex-wrap: wrap !important; row-gap: 8px !important; }
+
+/* ---------- Button: outline (default for every header control) ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(
+  .tb-trigger, .tb-chip, #excel-export, #jql-search-open, .tb-view .story-floating-actions > button,
+  #sandbox-chip > summary, .pending-review-trigger, #discard-pending, .column-chooser-btn
+) {
+  box-sizing: border-box; height: var(--sc-h) !important; min-height: 0 !important; padding: 0 12px !important; margin: 0;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--sc-input) !important; border-radius: 6px !important;
+  background: var(--sc-bg) !important; background-image: none !important; color: var(--sc-fg) !important;
+  box-shadow: var(--sc-shadow-xs) !important; font-size: var(--sc-text) !important; font-weight: 500 !important;
+  line-height: 1 !important; white-space: nowrap; list-style: none; cursor: pointer; filter: none !important;
+  transition: background-color .15s, color .15s, box-shadow .15s, border-color .15s;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(
+  .tb-trigger, .tb-chip, #excel-export, #jql-search-open, .tb-view .story-floating-actions > button,
+  #sandbox-chip > summary, .pending-review-trigger, .column-chooser-btn
+):is(:hover, [aria-expanded="true"], details[open] > *) { background: var(--sc-accent) !important; color: var(--sc-accent-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(button, summary, input, .sp-stage-trigger):focus-visible {
+  outline: none !important; border-color: var(--sc-ring) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-ring) 50%, transparent) !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(button, summary) svg { flex: none; width: 16px; height: 16px; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(.tb-chip, .tb-trigger, .pending-review-trigger) > svg:last-child:not(:first-child) { width: 14px; height: 14px; opacity: .5; margin-inline-start: -2px; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(.tb-chip, .tb-trigger, #sandbox-chip > summary)::before,
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(.tb-chip, .tb-trigger)::after { margin: 0; }
+/* Icon buttons: size-8. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(#jql-search-open, #excel-export, .tb-view .story-floating-actions > button, .tb-sync #discard-pending) {
+  width: var(--sc-h) !important; padding: 0 !important;
+}
+/* Excel and Cancel are icon buttons at every width; their tooltips and aria-labels keep the names. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(#excel-export, .tb-sync #discard-pending) > span { display: none !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header #jql-search-open > span { font-size: calc(17px * var(--site-font-scale, 1)); line-height: 1; transform: translateY(-1px); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header #jql-search-open > strong { display: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .story-floating-actions { gap: 8px !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .story-floating-actions > button[aria-pressed="true"] { background: var(--sc-accent) !important; color: var(--sc-primary) !important; border-color: color-mix(in srgb, var(--sc-primary) 40%, var(--sc-input)) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .story-floating-actions > button::after { content: none !important; }
+
+/* Button: primary (Apply) */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-sync #apply-jira-batch {
+  height: var(--sc-h) !important; min-height: 0 !important; padding: 0 12px !important; gap: 6px; border-radius: 6px !important;
+  border: 1px solid transparent !important; background: var(--sc-primary) !important; color: var(--sc-primary-fg) !important;
+  box-shadow: var(--sc-shadow-xs) !important; font-size: var(--sc-text) !important; font-weight: 500 !important; line-height: 1;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-sync #apply-jira-batch:enabled:hover { background: color-mix(in srgb, var(--sc-primary) 90%, transparent) !important; filter: none; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-sync #apply-jira-batch svg { width: 16px; height: 16px; }
+/* Button: outline-destructive (Cancel pending changes) */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-sync #discard-pending { color: var(--sc-destructive) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-sync #discard-pending:enabled:hover { background: color-mix(in srgb, var(--sc-destructive) 10%, var(--sc-bg)) !important; border-color: color-mix(in srgb, var(--sc-destructive) 35%, var(--sc-input)) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-sync button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Button: ghost (Team / Basket breadcrumb) ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label .sp-stage-trigger {
+  height: var(--sc-h) !important; min-height: 0 !important; padding: 0 8px 0 10px !important; gap: 6px; border: 1px solid transparent !important; border-radius: 6px !important;
+  background: transparent !important; box-shadow: none !important; color: var(--sc-fg) !important;
+  font-size: var(--sc-text) !important; font-weight: 600 !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label .sp-stage-trigger:is(:hover, [aria-expanded="true"]) { background: var(--sc-accent) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label .sp-stage-chevron { color: var(--sc-muted-fg); font-size: 0 !important; width: 14px; height: 14px; display: inline-block;
+  background: currentColor; -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>') center / contain no-repeat;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>') center / contain no-repeat; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label + label::before { content: "/"; margin-inline: 0 2px; color: var(--sc-muted-fg); opacity: .5; font-size: calc(15px * var(--site-font-scale, 1)); }
+
+/* ---------- Badge: outline (current sprint) ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip {
+  min-height: 0; height: 24px; padding: 0 4px 0 8px; gap: 6px; border: 1px solid var(--sc-border); border-radius: 999px;
+  background: var(--sc-bg); color: var(--sc-fg); box-shadow: none;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip[hidden] { display: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip .sprint-current-code { font-size: var(--sc-text-xs); font-weight: 500; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip .sprint-current-day { height: 16px; padding: 0 6px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--sc-muted); color: var(--sc-muted-fg); font-size: calc(11px * var(--site-font-scale, 1)); font-weight: 500; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip > :first-child:is(svg, .sp-icon) { color: #16a34a; }
+/* Counts inside buttons (Filters, Pending): small primary badge. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header :is(.tb-count, .pending-review-count) {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center; box-sizing: border-box;
+  background: var(--sc-muted); color: var(--sc-fg); border: 0; font-size: var(--sc-text-xs); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-filter-chip { color: var(--sc-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-filter-chip .tb-count { background: var(--sc-primary); color: var(--sc-primary-fg); }
+
+/* ---------- Sandbox: outline button with a status dot ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip { flex: 0 1 auto; min-width: 0; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary { max-width: 220px; overflow: hidden; text-overflow: ellipsis; justify-content: flex-start; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary::before { content: ""; display: inline-block; flex: none; width: 8px; height: 8px; margin: 0; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px color-mix(in srgb, #f59e0b 20%, transparent); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary::after { content: none; }
+/* Jira status dot sits on the same 8px grid. */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 0%, transparent); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-jira.is-synced .tb-dot { box-shadow: 0 0 0 3px color-mix(in srgb, #16a34a 20%, transparent); }
+
+/* ---------- Input (story search) ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .planning-search {
+  height: var(--sc-h) !important; padding: 0 10px !important; gap: 8px; border: 1px solid var(--sc-input) !important; border-radius: 6px !important;
+  background: transparent !important; box-shadow: var(--sc-shadow-xs) !important; outline: none !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .planning-search:focus-within { border-color: var(--sc-ring) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-ring) 50%, transparent) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .planning-search > input { font-size: var(--sc-text) !important; color: var(--sc-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .planning-search > input::placeholder { color: var(--sc-muted-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .planning-search .planning-search-icon { color: var(--sc-muted-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .tb-story-count { font-size: var(--sc-text-xs); color: var(--sc-muted-fg); }
+
+/* ---------- DropdownMenu (Group, Jira, Team, Basket) ---------- */
+@keyframes sc-menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-menu-glide { from { transform: translate3d(0, -8px, 0) scale(.95); } to { transform: translate3d(0, 0, 0) scale(1); } }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .tb-group-menu, .tb-filter-menu, .sandbox-menu, .sp-stage-menu.sp-team-menu) {
+  min-width: 8rem; padding: 4px !important; gap: 0 !important; border: 1px solid var(--sc-border) !important; border-radius: 6px !important;
+  background: var(--sc-popover) !important; color: var(--sc-popover-fg) !important; box-shadow: var(--sc-shadow-md) !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .tb-group-menu, .tb-filter-menu, .sandbox-menu) { transform-origin: top left; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .sandbox-menu) { transform-origin: top right; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu:not([hidden]), details[open] > .tb-group-menu, details[open] > .tb-filter-menu, details[open] > .sandbox-menu) {
+  animation: sc-menu-fade .12s ease-out backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu:not([hidden]), details[open] > .tb-group-menu, details[open] > .tb-filter-menu, details[open] > .sandbox-menu) {
+    animation: sc-menu-fade .16s ease-out backwards, sc-menu-glide .24s cubic-bezier(.16, 1, .3, 1) backwards;
+  }
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .tb-group-menu) { top: calc(100% + 4px) !important; min-width: 200px !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .tb-group-menu, .sp-stage-menu.sp-team-menu) > :is(button, .sp-stage-item) {
+  position: relative; box-sizing: border-box; width: 100%; height: auto !important; min-height: 32px; padding: 6px 8px !important;
+  display: flex !important; align-items: center; gap: 8px; justify-content: flex-start; text-align: start;
+  border: 0 !important; border-radius: 4px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--sc-popover-fg) !important; font-size: var(--sc-text) !important; font-weight: 400 !important; line-height: 1.3; cursor: default;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-menu, .tb-group-menu, .sp-stage-menu.sp-team-menu) > :is(button, .sp-stage-item):is(:hover, :focus-visible, .is-active, [data-active="true"]):not(:disabled) {
+  background: var(--sc-accent) !important; color: var(--sc-accent-fg) !important; outline: none;
+}
+/* Radio items (Group by): pl-8 with a check indicator at left-2, as DropdownMenuRadioItem. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-group-menu > button { padding-inline-start: 32px !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-group-menu > button.on { color: var(--sc-popover-fg) !important; font-weight: 500 !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-group-menu > button.on::before {
+  content: ""; position: absolute; inset-inline-start: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: currentColor;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
+}
+/* Label and separator. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-group-menu::before { content: "Group by"; display: block; padding: 6px 8px; font-size: var(--sc-text-xs); font-weight: 500; color: var(--sc-muted-fg); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-menu > #jira-refreshed { margin: 0 !important; padding: 6px 8px !important; border: 0 !important; font-size: var(--sc-text-xs); font-weight: 500; color: var(--sc-muted-fg); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-menu > #jira-refreshed:empty { display: none; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-menu > #jira-refresh { color: var(--sc-popover-fg) !important; font-weight: 400 !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-menu > .tb-sep { width: auto; height: 1px; margin: 4px -4px !important; border: 0 !important; background: var(--sc-border); }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-team-menu .sp-stage-menu-label { padding: 6px 8px !important; font-size: var(--sc-text-xs) !important; font-weight: 500 !important; color: var(--sc-muted-fg) !important; text-transform: none !important; letter-spacing: 0 !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-team-menu .sp-stage-check { margin-inline-start: auto; color: var(--sc-fg); }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-team-menu .sp-team-search {
+  box-sizing: border-box; width: 100%; height: 32px; margin: 0 0 4px; padding: 0 8px; border: 0 !important; border-bottom: 1px solid var(--sc-border) !important;
+  border-radius: 0 !important; background: transparent !important; box-shadow: none !important; font-size: var(--sc-text); color: var(--sc-fg); outline: none !important;
+}
+
+/* ---------- Popovers with forms (Filters, Sandbox) ---------- */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar :is(.tb-filter-menu, .sandbox-menu) { top: calc(100% + 4px) !important; padding: 16px !important; gap: 16px !important; width: min(288px, calc(100vw - 32px)) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu > * { gap: 8px !important; width: 100%; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu > * > span:first-child,
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu label { font-size: var(--sc-text) !important; font-weight: 500 !important; color: var(--sc-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu > .tb-side-tabs { border-top: 1px solid var(--sc-border); padding-top: 16px; gap: 16px; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu { gap: 12px !important; font-size: var(--sc-text); }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu p { font-size: var(--sc-text-xs); color: var(--sc-muted-fg); line-height: 1.5; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu select,
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .sp-status-trigger {
+  box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--sc-input) !important; border-radius: 6px !important;
+  background: transparent !important; color: var(--sc-fg) !important; box-shadow: var(--sc-shadow-xs) !important; font-size: var(--sc-text) !important; font-weight: 400 !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu-actions button {
+  height: 32px; padding: 0 12px; border: 1px solid var(--sc-input) !important; border-radius: 6px !important; background: var(--sc-bg) !important;
+  color: var(--sc-fg) !important; box-shadow: var(--sc-shadow-xs) !important; font-size: var(--sc-text); font-weight: 500;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu-actions button:hover { background: var(--sc-accent) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .sandbox-menu-actions a { color: var(--sc-primary); font-size: var(--sc-text); font-weight: 500; }
+
+/* ---------- Tabs (segmented controls in the Filters popover) ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented {
+  display: flex !important; width: 100%; box-sizing: border-box; height: 36px !important; padding: 3px !important; gap: 0 !important;
+  border: 0 !important; border-radius: 8px !important; background: var(--sc-muted) !important; box-shadow: none !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented > button {
+  flex: 1 1 0; min-width: 0; height: 100% !important; min-height: 0 !important; padding: 0 8px !important;
+  border: 1px solid transparent !important; border-radius: 6px !important; background: transparent !important; box-shadow: none !important;
+  color: color-mix(in srgb, var(--sc-fg) 60%, transparent) !important; font-size: var(--sc-text) !important; font-weight: 500 !important; transform: none !important;
+}
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented > button:hover { color: var(--sc-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented > button.on { color: var(--sc-fg) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented:not(.has-thumb) > button.on { background: var(--sc-bg) !important; box-shadow: var(--sc-shadow-sm) !important; }
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented > .seg-thumb {
+  top: 3px !important; bottom: 3px !important; border-radius: 6px !important; background: var(--sc-bg) !important; box-shadow: var(--sc-shadow-sm) !important;
+}
+html[data-theme="dark"]:not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu .segmented > .seg-thumb { background: var(--sc-input) !important; }
+
+/* ---------- Pending review panel: popover surface ---------- */
+html:not(#sc):not(#sc):not(#sc) body.rto-toolbar #pending-review > .pending-review-panel { border: 1px solid var(--sc-border) !important; border-radius: 8px !important; background: var(--sc-popover) !important; box-shadow: var(--sc-shadow-md) !important; }
+/* Popovers open from their trigger's start edge (toolbar.css right-aligned Filters when it sat at the bar's end). */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-view .tb-filters > .tb-filter-menu { inset-inline-start: 0 !important; inset-inline-end: auto !important; }
+/* Every Filters section (including Panel and Capacity view inside .tb-side-tabs): label above a full-width control. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu :is(.story-skill-filter, .sp-status-filter, .tb-side-tabs > *) {
+  display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; width: 100%; margin: 0 !important;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .tb-filter-menu :is(.story-skill-filter, .sp-status-filter, .tb-side-tabs > *) > span:first-child {
+  font-size: var(--sc-text) !important; font-weight: 500 !important; color: var(--sc-fg) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+/* The Sandbox menu opens above the sticky People & Capacity strip (z-index 81), like the other header menus. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .sandbox-menu { z-index: 95 !important; }
+/* Standard and Dark keep JQL inside the (collapsed) header search wrapper: place that wrapper where JQL sits in Modern. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .search.search-in-planning {
+  order: 12; flex: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important; box-shadow: none !important; gap: 0;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .search.search-in-planning:not(:has(> :is(#jql-search-open, #ai-open:not([hidden])))) { display: none !important; }
+/* Phone width: every group may take its own line; nothing scrolls sideways. */
+@container tb-header (max-width: 560px) {
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip { margin-inline-start: 0; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .sp-stage-trigger { max-width: 140px !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-view { flex: 1 1 100% !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync { margin-inline-start: 0; }
+}
+
+/* ---------- Team / Basket: one button, one menu with two lists (ui-enhancements.js pairHeader) ---------- */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label.sp-pair-hidden { display: none !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label.sp-pair-label .sp-stage-trigger { max-width: 340px !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .sp-stage-trigger > span:has(> .sp-pair-team) { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; }
+body.rto-toolbar .workspace > header .sp-pair-team { overflow: hidden; text-overflow: ellipsis; }
+body.rto-toolbar .workspace > header .sp-pair-sep { color: var(--sc-muted-fg); opacity: .6; font-weight: 400; }
+body.rto-toolbar .workspace > header .sp-pair-basket { flex: none; font-variant-numeric: tabular-nums; }
+/* Compact pair button: tighter padding and chevron gap. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > label.sp-pair-label .sp-stage-trigger { padding: 0 6px 0 8px !important; gap: 4px !important; }
+
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: stretch;
+  max-height: var(--sp-pair-room, 500px) !important; overflow: auto !important; padding: 0 !important;
+  overscroll-behavior: contain;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu.has-line-rail {
+  grid-template-columns: 164px 1px minmax(0, 1.35fr) 1px 168px;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu.sp-single-team-menu {
+  grid-template-columns: minmax(0, 1fr);
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu.sp-single-team-menu.has-line-rail {
+  grid-template-columns: 152px 1px minmax(0, 1fr);
+}
+body.rto-toolbar .sp-pair-menu > .sp-pair-divider { background: var(--sc-border); }
+body.rto-toolbar .sp-pair-menu > .sp-pair-column { display: flex; flex-direction: column; min-width: 0; padding: 6px; }
+body.rto-toolbar .sp-pair-menu > .sp-line-rail {
+  display: flex; flex-direction: column; min-width: 0; padding: 6px;
+  background: color-mix(in srgb, var(--sc-muted) 42%, var(--sc-popover));
+}
+body.rto-toolbar .sp-pair-menu .sp-line-rail.is-searching .sp-line-list { opacity: .72; }
+body.rto-toolbar .sp-pair-menu .sp-line-list {
+  display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
+  max-height: calc(var(--sp-pair-list-max, 300px) + 36px); overscroll-behavior: contain;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-item {
+  box-sizing: border-box; width: 100%; height: auto !important; min-height: 30px; flex: none;
+  padding: 5px 8px !important; display: flex !important; align-items: center; gap: 8px; justify-content: flex-start;
+  border: 0 !important; border-radius: 6px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--sc-popover-fg) !important; font-size: var(--sc-text) !important; font-weight: 400 !important;
+  line-height: 1.25; cursor: pointer; text-align: start;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-item:is(:hover, :focus-visible) {
+  background: var(--sc-accent) !important; color: var(--sc-accent-fg) !important; outline: none;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-item:focus-visible { outline: 2px solid var(--sc-ring); outline-offset: -2px; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-item[aria-selected="true"] {
+  background: var(--sc-popover) !important; color: var(--sc-fg) !important; font-weight: 600 !important;
+  box-shadow: 0 1px 2px #0000000d, inset 0 0 0 1px var(--sc-border) !important;
+}
+body.rto-toolbar .sp-pair-menu .sp-line-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.rto-toolbar .sp-pair-menu .sp-line-badge {
+  flex: none; margin-inline-start: auto; padding: 1px 6px; border-radius: 999px;
+  font-size: 11px; line-height: 1.4; font-variant-numeric: tabular-nums;
+  color: var(--sc-muted-fg); background: color-mix(in srgb, var(--sc-muted) 85%, transparent);
+}
+body.rto-toolbar .sp-pair-menu .sp-line-badge.has-selected {
+  background: color-mix(in srgb, var(--sc-primary) 15%, transparent); color: var(--sc-primary); font-weight: 600;
+}
+body.rto-toolbar .sp-pair-menu .sp-pair-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-pair-title {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 8px 6px; font-size: var(--sc-text-xs); font-weight: 600; color: var(--sc-muted-fg); letter-spacing: .02em; text-transform: uppercase;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-toggle-all {
+  flex: none; min-height: 0 !important; height: auto !important; padding: 3px 7px !important; margin-inline-end: 2px;
+  border: 0 !important; border-radius: 5px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--sc-primary) !important; font-size: 11px !important; font-weight: 500 !important; line-height: 1.2; cursor: pointer;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-toggle-all:hover {
+  background: color-mix(in srgb, var(--sc-primary) 11%, transparent) !important;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-team-search {
+  height: 32px; margin: 0 0 4px; padding: 0 8px; border: 1px solid var(--sc-input) !important; border-radius: 6px !important;
+  box-shadow: var(--sc-shadow-xs) !important; background: transparent !important; font-size: var(--sc-text); color: var(--sc-fg);
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-team-search:focus { border-color: var(--sc-ring) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-ring) 50%, transparent) !important; }
+body.rto-toolbar .sp-pair-menu .sp-pair-list { display: flex; flex-direction: column; overflow-y: auto; max-height: var(--sp-pair-list-max, 300px); overscroll-behavior: contain; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-pair-list > .sp-stage-item {
+  position: relative; box-sizing: border-box; width: 100%; height: auto !important; min-height: 32px; flex: none; padding: 6px 8px !important;
+  display: flex !important; align-items: center; gap: 8px; justify-content: flex-start; text-align: start;
+  border: 0 !important; border-radius: 4px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--sc-popover-fg) !important; font-size: var(--sc-text) !important; font-weight: 400 !important; line-height: 1.3; cursor: pointer;
+  overflow-wrap: anywhere;
+}
+body.rto-toolbar .sp-pair-menu .sp-team-item-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-pair-list > .sp-stage-item:is(:hover, :focus-visible) { background: var(--sc-accent) !important; color: var(--sc-accent-fg) !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-pair-list > .sp-stage-item:focus-visible { outline: 2px solid var(--sc-ring); outline-offset: -2px; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-pair-list > .sp-stage-item[aria-selected="true"] { font-weight: 500 !important; }
+/* Search hides rows and group headings with [hidden]. The row rules above force display:flex !important with four #sc,
+ * so the hidden rule needs five or every row stays on screen while the search runs (26 November 2026). */
+html:not(#sc):not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-team-menu :is(.sp-stage-item, .sp-stage-menu-label, .sp-team-no-results, .sp-line-toggle-all)[hidden] { display: none !important; }
+body.rto-toolbar .sp-pair-menu .sp-stage-check { margin-inline-start: auto; color: var(--sc-fg); }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu:not(.sp-single-team-menu) .sp-pair-team .sp-stage-check {
+  box-sizing: border-box; display: grid; place-items: center; flex: 0 0 16px; height: 16px;
+  margin: 0; border: 1px solid var(--sc-input); border-radius: 4px; color: var(--sc-primary-fg);
+  font-size: 11px; line-height: 1;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu:not(.sp-single-team-menu) .sp-pair-team [aria-selected="true"] .sp-stage-check { background: var(--sc-primary); border-color: var(--sc-primary); }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu.sp-single-team-menu .sp-pair-team .sp-stage-check {
+  flex: none; width: 14px; margin-inline-start: 2px; text-align: center; color: var(--sc-primary); font-weight: 600;
+}
+body.rto-toolbar .sp-pair-menu .sp-pair-footer {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px; border-top: 1px solid var(--sc-border); background: var(--sc-bg);
+}
+body.rto-toolbar .sp-pair-menu .sp-pair-count { margin-inline-end: auto; color: var(--sc-muted-fg); font-size: var(--sc-text-xs); }
+body.rto-toolbar .sp-pair-menu .sp-pair-actions { display: flex; gap: 6px; margin-inline-start: auto; }
+body.rto-toolbar .sp-pair-menu .sp-pair-actions button { min-height: 32px; padding: 4px 10px; font-size: var(--sc-text-xs); }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-stage-menu-label { padding: 6px 8px 4px !important; font-size: var(--sc-text-xs) !important; font-weight: 500 !important; color: var(--sc-muted-fg) !important; text-transform: none !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-stage-menu-label.is-line-heading {
+  display: flex !important; align-items: center; gap: 7px; padding: 8px 8px 4px !important; margin-top: 2px;
+}
+body.rto-toolbar .sp-pair-menu .sp-stage-menu-label.is-line-heading .sp-group-name { font-weight: 600; color: var(--sc-fg); }
+body.rto-toolbar .sp-pair-menu .sp-stage-menu-label.is-line-heading .sp-group-count { font-size: 11px; color: var(--sc-muted-fg); font-variant-numeric: tabular-nums; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-group-toggle {
+  margin-inline-start: auto; min-height: 0 !important; height: auto !important; padding: 1px 6px !important;
+  border: 0 !important; border-radius: 4px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--sc-muted-fg) !important; font-size: 11px !important; font-weight: 500 !important; line-height: 1.3; cursor: pointer;
+}
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-group-toggle:hover {
+  background: var(--sc-accent) !important; color: var(--sc-fg) !important;
+}
+body.rto-toolbar .sp-pair-menu .sp-team-no-results { padding: 12px 8px; font-size: var(--sc-text-xs); color: var(--sc-muted-fg); text-align: center; }
+@media (max-width: 640px) {
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu,
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu.has-line-rail,
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-stage-menu.sp-pair-menu.sp-single-team-menu.has-line-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.rto-toolbar .sp-pair-menu > .sp-pair-divider { height: 1px; }
+  body.rto-toolbar .sp-pair-menu > .sp-line-rail { padding: 6px 6px 4px; }
+  body.rto-toolbar .sp-pair-menu .sp-line-rail > .sp-pair-title { display: none; }
+  body.rto-toolbar .sp-pair-menu .sp-line-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; max-height: none; gap: 4px; padding-bottom: 2px; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .sp-pair-menu .sp-line-item { width: auto; min-height: 28px; padding: 4px 8px !important; white-space: nowrap; }
+  body.rto-toolbar .sp-pair-menu .sp-pair-list { max-height: calc(var(--sp-pair-list-max, 300px) / 2); }
+}
+
+/* ---------- Refresh (replaces the Jira menu; toolbar.js mirrors the hidden #jira-refresh) ---------- */
+body.rto-toolbar .workspace > header > .tb-jira-controls[hidden] { display: none !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-jira-refresh:disabled { opacity: .5; cursor: not-allowed; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-jira-refresh.is-busy { opacity: 1; cursor: progress; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+body.rto-toolbar .workspace > header > .tb-jira-refresh.is-busy > svg { animation: sc-spin .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { body.rto-toolbar .workspace > header > .tb-jira-refresh.is-busy > svg { animation: none; } }
+
+/* ---------- Density tiers: the bar stays one row (8 November 2026) ----------
+ * Pattern: labels give way to icons in fixed steps as the bar narrows, instead of wrapping. Every control keeps
+ * its accessible name and a tooltip. Widths are the header's content box (container tb-header, toolbar.css).
+ * Full density needs about 1400px; tier 3 fits about 1000px. Below that toolbar.js still wraps (.tb-wrap). */
+/* Tier 1 (1400px or less): Sandbox shows "Sandbox" (who is signed in is in its menu and tooltip); Pending shows icon and count. */
+@container tb-header (max-width: 1400px) {
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary { font-size: 0 !important; gap: 6px; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary::after { content: "Sandbox" !important; font-size: var(--sc-text); font-weight: 500; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .pending-review-trigger > span:not(.pending-review-count) { display: none; }
+}
+/* Tier 2 (1240px or less): Refresh is an icon button, search narrows, the sprint badge drops its calendar icon. */
+@container tb-header (max-width: 1240px) {
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-jira-refresh { width: var(--sc-h) !important; padding: 0 !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-jira-refresh > span { display: none; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .planning-search { flex: 0 1 160px !important; width: 160px !important; min-width: 140px !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #current-sprint-chip > :is(svg, .sp-icon) { display: none; }
+}
+/* Tier 3 (1060px or less): the logo goes (the sidebar shows the brand), search and long team names shorten. */
+@container tb-header (max-width: 1060px) {
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .rto-logo { display: none !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .planning-search { flex-basis: 120px !important; width: 120px !important; min-width: 110px !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .sp-pair-team { max-width: 96px; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header { column-gap: 6px !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-view, html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view > .group-toolbar { gap: 6px !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary { width: var(--sc-h) !important; padding: 0 !important; justify-content: center; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip > summary::after { content: none !important; }
+  html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header .tb-view .tb-group > .tb-chip > svg:last-child { display: none; }
+}
+/* Nothing in the bar squeezes below its content: when even tier 3 does not fit, toolbar.js wraps instead of overlapping. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > #sandbox-chip { flex: none !important; min-width: 0 !important; }
+/* Every theme shows the logo mark only (Standard and Dark also showed the "RTO" word), and the pending-change
+ * group never wraps inside itself: the whole bar either fits one row or toolbar.js wraps it as a unit. */
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .rto-logo .rto-word { display: none !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .rto-logo { gap: 0 !important; }
+html:not(#sc):not(#sc):not(#sc):not(#sc) body.rto-toolbar .workspace > header > .tb-sync > .jira-sync-control { flex-wrap: nowrap !important; }

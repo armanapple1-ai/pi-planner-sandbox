@@ -1,0 +1,136 @@
+/* Planning flow layer (planning-flow.js): Views menu, picked rows and the bulk bar, save and refresh highlights.
+   Colours follow the active theme through the ux-refresh tokens, with neutral fallbacks. Nothing here changes column
+   widths or row heights. Prefix :root:not(#flow):not(#flow) outranks the Modern layer's :not(#mui) rules. */
+:root {
+ --flow-surface: var(--ux-surface, var(--ui-popover, var(--theme-surface, #fff)));
+ --flow-ink: var(--ux-ink, var(--ui-popover-foreground, var(--theme-ink, #0a0a0a)));
+ --flow-muted: var(--ux-muted, var(--ui-muted-foreground, var(--theme-muted, #6b7280)));
+ --flow-soft: var(--ux-soft, var(--ui-muted, var(--theme-soft, #f5f5f5)));
+ --flow-line: var(--ux-line, var(--ui-border, var(--theme-line, #e5e5e5)));
+ --flow-primary: var(--ux-primary, var(--ui-primary, var(--theme-primary, #0a66e0)));
+ --flow-on-primary: var(--ux-on-primary, var(--ui-primary-foreground, #fff));
+ --flow-ok: var(--ux-ok, #16a34a);
+ --flow-change: #f59e0b;
+}
+
+/* ---------- Views button (beside Columns) and menu ---------- */
+:root:not(#flow):not(#flow) .flow-views-btn {
+ display: inline-flex; align-items: center; gap: 6px; height: 32px; min-height: 0; padding: 0 11px; margin: 0;
+ border: 1px solid var(--flow-line); border-radius: 8px; background: var(--flow-surface); color: var(--flow-ink);
+ font: inherit; font-size: calc(13px * var(--site-font-scale, 1)); font-weight: 500; cursor: pointer; box-shadow: none; white-space: nowrap;
+}
+:root:not(#flow):not(#flow) .flow-views-btn:hover { background: var(--flow-soft); }
+:root:not(#flow):not(#flow) .flow-views-btn[aria-expanded="true"] { border-color: var(--flow-primary); color: var(--flow-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--flow-primary) 14%, transparent); }
+:root:not(#flow):not(#flow) .flow-views-btn:focus-visible { outline: 2px solid var(--flow-primary); outline-offset: 2px; }
+
+:root:not(#flow):not(#flow) .flow-views-menu {
+ position: absolute; z-index: 1100; width: 300px; max-width: calc(100vw - 16px); padding: 6px;
+ border: 1px solid var(--flow-line); border-radius: 12px; background: var(--flow-surface); color: var(--flow-ink);
+ box-shadow: 0 18px 50px #10182829, 0 2px 6px #1018280f; font-size: calc(13px * var(--site-font-scale, 1)); line-height: 1.4;
+}
+:root:not(#flow):not(#flow) .flow-views-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 8px 8px; }
+:root:not(#flow):not(#flow) .flow-views-head span, :root:not(#flow):not(#flow) .flow-views-label { color: var(--flow-muted); font-size: calc(12px * var(--site-font-scale, 1)); }
+:root:not(#flow):not(#flow) .flow-views-label { padding: 2px 8px 4px; }
+:root:not(#flow):not(#flow) .flow-views-list { max-height: min(340px, 50vh); overflow: auto; }
+:root:not(#flow):not(#flow) .flow-view-row { display: flex; align-items: center; gap: 2px; border-radius: 8px; }
+:root:not(#flow):not(#flow) .flow-view-row:hover, :root:not(#flow):not(#flow) .flow-view-row:focus-within { background: var(--flow-soft); }
+:root:not(#flow):not(#flow) .flow-view-item {
+ flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; margin: 0; min-height: 0;
+ border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; box-shadow: none;
+}
+:root:not(#flow):not(#flow) .flow-view-item:focus-visible { outline: 2px solid var(--flow-primary); outline-offset: -2px; }
+:root:not(#flow):not(#flow) .flow-view-check { flex: none; width: 14px; height: 18px; display: grid; place-items: center; color: var(--flow-primary); }
+:root:not(#flow):not(#flow) .flow-view-text { min-width: 0; display: flex; flex-direction: column; }
+:root:not(#flow):not(#flow) .flow-view-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:not(#flow):not(#flow) .flow-view-row.is-on .flow-view-text span { font-weight: 600; }
+:root:not(#flow):not(#flow) .flow-view-text small { color: var(--flow-muted); font-size: calc(11.5px * var(--site-font-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:not(#flow):not(#flow) .flow-view-remove {
+ flex: none; display: grid; place-items: center; width: 26px; height: 26px; min-height: 0; padding: 0; margin-inline-end: 4px;
+ border: 0; border-radius: 6px; background: transparent; color: var(--flow-muted); cursor: pointer; box-shadow: none; opacity: 0;
+}
+:root:not(#flow):not(#flow) .flow-view-row:hover .flow-view-remove, :root:not(#flow):not(#flow) .flow-view-remove:focus-visible { opacity: 1; }
+:root:not(#flow):not(#flow) .flow-view-remove:hover { background: color-mix(in srgb, #dc2626 12%, transparent); color: #dc2626; }
+:root:not(#flow):not(#flow) .flow-views-sep { height: 1px; margin: 6px 4px; background: var(--flow-line); }
+:root:not(#flow):not(#flow) .flow-views-save { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 0; padding: 10px 8px 6px; border-top: 1px solid var(--flow-line); }
+:root:not(#flow):not(#flow) .flow-views-save label { font-weight: 600; font-size: calc(12px * var(--site-font-scale, 1)); }
+:root:not(#flow):not(#flow) .flow-views-save small { color: var(--flow-muted); font-size: calc(11.5px * var(--site-font-scale, 1)); overflow-wrap: anywhere; }
+:root:not(#flow):not(#flow) .flow-views-save-row { display: flex; gap: 6px; }
+:root:not(#flow):not(#flow) .flow-views-save input {
+ flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--flow-line); border-radius: 8px;
+ background: var(--flow-surface); color: var(--flow-ink); font: inherit;
+}
+:root:not(#flow):not(#flow) .flow-views-save input:focus { outline: 2px solid color-mix(in srgb, var(--flow-primary) 40%, transparent); border-color: var(--flow-primary); }
+:root:not(#flow):not(#flow) .flow-views-save button {
+ height: 32px; min-height: 0; padding: 0 14px; border: 1px solid var(--flow-primary); border-radius: 8px;
+ background: var(--flow-primary); color: var(--flow-on-primary); font: inherit; font-weight: 600; cursor: pointer; box-shadow: none;
+}
+:root:not(#flow):not(#flow) .flow-views-save :disabled { opacity: .55; cursor: not-allowed; }
+
+/* ---------- Picked rows ---------- */
+:root:not(#flow):not(#flow) tr[data-flow-picked] > td { background-color: color-mix(in srgb, var(--flow-primary) 9%, var(--flow-surface)) !important; }
+:root:not(#flow):not(#flow) tr[data-flow-picked] > td:first-child { box-shadow: inset 3px 0 0 var(--flow-primary); }
+html[data-theme="dark"]:not(#flow):not(#flow) tr[data-flow-picked] > td { background-color: color-mix(in srgb, var(--flow-primary) 26%, var(--flow-surface)) !important; }
+
+/* ---------- Bulk bar (bottom centre, above the floating table controls) ---------- */
+:root:not(#flow):not(#flow) .flow-bulk {
+ position: fixed; left: 50%; bottom: 20px; z-index: 10050; transform: translateX(-50%);
+ display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 24px); padding: 6px 6px 6px 14px;
+ border: 1px solid color-mix(in srgb, var(--flow-ink) 80%, transparent); border-radius: 12px;
+ background: var(--flow-ink); color: var(--flow-surface); box-shadow: 0 14px 34px -8px #0000005c;
+ font-size: calc(13px * var(--site-font-scale, 1)); animation: flow-bar-in .2s cubic-bezier(.2, 0, 0, 1);
+}
+:root:not(#flow):not(#flow) .flow-bulk[hidden] { display: none; }
+:root:not(#flow):not(#flow) .flow-bulk-count { margin-inline-end: 8px; white-space: nowrap; }
+:root:not(#flow):not(#flow) .flow-bulk button {
+ display: inline-flex; align-items: center; gap: 6px; height: 32px; min-height: 0; padding: 0 10px; margin: 0;
+ border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-weight: 500; cursor: pointer; box-shadow: none; white-space: nowrap;
+}
+:root:not(#flow):not(#flow) .flow-bulk button:hover:not(:disabled) { background: color-mix(in srgb, var(--flow-surface) 14%, transparent); }
+:root:not(#flow):not(#flow) .flow-bulk button:focus-visible { outline: 2px solid color-mix(in srgb, var(--flow-surface) 80%, transparent); outline-offset: -2px; }
+:root:not(#flow):not(#flow) .flow-bulk button:disabled { opacity: .6; cursor: progress; }
+:root:not(#flow):not(#flow) .flow-bulk .flow-bulk-clear { width: 32px; padding: 0; justify-content: center; margin-inline-start: 4px; border-inline-start: 1px solid color-mix(in srgb, var(--flow-surface) 20%, transparent); border-radius: 0 8px 8px 0; }
+@keyframes flow-bar-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+/* The dependency layer dock shares the bottom centre: it moves up while the bar is open (translate composes with its transform). */
+:root:not(#flow):not(#flow) .dependency-layer-dock { transition: translate .2s cubic-bezier(.2, 0, 0, 1); }
+:root:not(#flow):not(#flow) body.flow-has-bulk .dependency-layer-dock { translate: 0 -56px; }
+@media (max-width: 640px) { :root:not(#flow):not(#flow) .flow-bulk button span { display: none; } :root:not(#flow):not(#flow) .flow-bulk { bottom: 12px; } }
+
+:root:not(#flow):not(#flow) .flow-stage-menu {
+ position: fixed; z-index: 10051; min-width: 160px; max-height: min(360px, 60vh); overflow: auto; padding: 4px;
+ border: 1px solid var(--flow-line); border-radius: 10px; background: var(--flow-surface); color: var(--flow-ink); box-shadow: 0 18px 50px #10182833;
+ font-size: calc(13px * var(--site-font-scale, 1));
+}
+:root:not(#flow):not(#flow) .flow-stage-menu button {
+ display: block; width: 100%; min-height: 0; padding: 7px 10px; margin: 0; border: 0; border-radius: 6px; background: transparent;
+ color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: start; cursor: pointer; box-shadow: none;
+}
+:root:not(#flow):not(#flow) .flow-stage-menu button:is(:hover, :focus-visible) { background: var(--flow-soft); outline: none; }
+:root:not(#flow):not(#flow) .flow-stage-menu .is-clear { color: #dc2626; }
+
+/* ---------- Save feedback: shimmer while saving, a green pulse once the draft is stored ---------- */
+@keyframes flow-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+/* Tints are inset shadows: themes set cell backgrounds with !important, which an animation cannot override. */
+@keyframes flow-saved { 0%, 35% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--flow-ok) 75%, transparent), inset 0 0 0 100vmax color-mix(in srgb, var(--flow-ok) 12%, transparent); } }
+:root:not(#flow):not(#flow) td.flow-saving {
+ background-image: linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--flow-primary) 16%, transparent) 50%, transparent 100%) !important;
+ background-size: 200% 100% !important; background-repeat: no-repeat !important; animation: flow-shimmer 1.1s linear infinite; cursor: progress;
+}
+:root:not(#flow):not(#flow) td.flow-saved { animation: flow-saved 1.6s ease-out; }
+
+/* ---------- Rows that changed in the last Refresh Jira ---------- */
+@keyframes flow-changed { 0%, 30% { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--flow-change) 20%, transparent); } to { box-shadow: inset 0 0 0 100vmax transparent; } }
+@keyframes flow-changed-edge { 0%, 30% { box-shadow: inset 3px 0 0 var(--flow-change), inset 0 0 0 100vmax color-mix(in srgb, var(--flow-change) 20%, transparent); } to { box-shadow: inset 3px 0 0 var(--flow-change), inset 0 0 0 100vmax transparent; } }
+:root:not(#flow):not(#flow) tr[data-flow-changed] > td { animation: flow-changed 8s ease-out; }
+:root:not(#flow):not(#flow) tr[data-flow-changed] > td:first-child { animation-name: flow-changed-edge; box-shadow: inset 3px 0 0 var(--flow-change); }
+
+html[data-motion="light"] :is(.flow-bulk, td.flow-saving, td.flow-saved, tr[data-flow-changed] > td) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :is(.flow-bulk, td.flow-saving, td.flow-saved, tr[data-flow-changed] > td) { animation: none !important; } }
+@media print { .flow-bulk, .flow-views-menu, .flow-stage-menu, .flow-views-btn { display: none !important; } }
+
+/* ---------- A screen whose module is still being fetched (lazy-views.js) ---------- */
+@keyframes lazy-view-spin { to { transform: rotate(360deg); } }
+.lazy-view-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 160px; color: var(--flow-muted); font-size: calc(14px * var(--site-font-scale, 1)); }
+.lazy-view-spinner { width: 16px; height: 16px; border: 2px solid color-mix(in srgb, var(--flow-muted) 35%, transparent); border-top-color: var(--flow-primary); border-radius: 50%; animation: lazy-view-spin .8s linear infinite; }
+.lazy-view-error { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 160px; justify-content: center; text-align: center; color: var(--flow-ink); }
+.lazy-view-error p { margin: 0; color: var(--flow-muted); }
+html[data-motion="light"] .lazy-view-spinner { animation-duration: 2s; }

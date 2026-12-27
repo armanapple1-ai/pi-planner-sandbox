@@ -1,0 +1,66 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sp-page-out .18s ease both; }
+::view-transition-new(root) { animation: sp-page-in .24s ease both; }
+html { animation: sp-page-in .24s ease both; }
+html.sp-page-leaving { opacity: 0; transition: opacity .16s ease; animation: none; pointer-events: none; }
+@keyframes sp-page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-page-out { from { opacity: 1; } to { opacity: 0; } }
+@media(prefers-reduced-motion:reduce) {
+  html, html.sp-page-leaving { animation: none; transition: none; opacity: 1; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---- "Next station" departure / arrival (see page-transitions.js) ---- */
+html.sp-arriving { animation:none; background:#142437; }
+html.sp-no-fade { animation:none; }
+html.sp-arriving body { background:#142437 !important; }
+html.sp-arriving body > :not(.sp-depart) { visibility:hidden; }
+.sp-depart {
+  --ink:#eaf2fc; --muted:#8fa3ba; --accent:#3d8bff;
+  position:fixed; inset:0; z-index:2147483000; overflow:hidden; pointer-events:all;
+  background:radial-gradient(120% 90% at 50% 40%, #213a52 0%, #142437 60%, #0e1a29 100%);
+  color:var(--ink); font-family:Inter, 'Segoe UI', system-ui, sans-serif;
+}
+.sp-depart-copy {
+  position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); text-align:center;
+  display:flex; flex-direction:column; gap:10px;
+}
+.sp-depart-copy small { font-size:calc(12px * var(--site-font-scale, 1)); font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.sp-depart-copy strong { font-size:clamp(calc(28px * var(--site-font-scale, 1)),4vw,calc(44px * var(--site-font-scale, 1))); font-weight:800; letter-spacing:-.5px; }
+.sp-depart-rail {
+  position:absolute; left:0; right:0; top:calc(58% + 34px); height:6px;
+  border-top:2px solid #56708c;
+  background:repeating-linear-gradient(90deg, #3a526b 0 4px, transparent 4px 22px) 0 3px / 100% 3px no-repeat;
+}
+.sp-depart-line { position:absolute; left:0; right:0; top:58%; height:64px; }
+.sp-depart-train { position:absolute; left:0; top:0; width:240px; height:64px; overflow:visible; }
+.sp-depart-body { fill:#1c3042; stroke:var(--ink); stroke-width:2; stroke-linejoin:round; }
+.sp-depart-stripe { stroke:var(--accent); stroke-width:3; }
+.sp-depart-windows rect, .sp-depart-windows path { fill:#9cc6ff; opacity:.85; }
+.sp-depart-lamp { fill:#fff5c2; filter:drop-shadow(0 0 6px #ffe27a); }
+.sp-depart-wheels circle { fill:#0e1a29; stroke:var(--ink); stroke-width:1.6; }
+.sp-depart-speed {
+  position:absolute; top:12px; height:40px; width:40vw; right:100%;
+  background:repeating-linear-gradient(180deg, transparent 0 7px, #9cc6ff33 7px 8px);
+  mask-image:linear-gradient(90deg, transparent, #000);
+}
+/* Departing: panel sweeps in from the left, train glides to centre, label rises in. */
+.sp-depart.is-departing { animation:sp-wipe-in .5s cubic-bezier(.7,0,.2,1) both; }
+.sp-depart.is-departing .sp-depart-line { animation:sp-train-in .82s cubic-bezier(.2,.8,.2,1) both; }
+.sp-depart.is-departing .sp-depart-copy { animation:sp-copy-in .45s .28s ease-out both; }
+.sp-depart.is-departing .sp-depart-rail { animation:sp-rail-run .82s linear both; }
+/* Arriving: starts where departure ended, train leaves to the right, panel slides off the same way. */
+.sp-depart.is-arriving .sp-depart-line { transform:translateX(calc(50vw - 120px)); }
+.sp-depart.is-leaving .sp-depart-line { animation:sp-train-out .7s cubic-bezier(.5,0,.8,.4) both; }
+.sp-depart.is-leaving .sp-depart-copy { animation:sp-copy-out .3s ease-in both; }
+.sp-depart.is-leaving { animation:sp-wipe-out .6s .22s cubic-bezier(.7,0,.2,1) both; }
+@keyframes sp-wipe-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes sp-wipe-out { from { clip-path:inset(0 0 0 0); } to { clip-path:inset(0 0 0 100%); } }
+@keyframes sp-train-in { from { transform:translateX(-260px); } to { transform:translateX(calc(50vw - 120px)); } }
+@keyframes sp-train-out { from { transform:translateX(calc(50vw - 120px)); } to { transform:translateX(calc(100vw + 60vw)); } }
+@keyframes sp-copy-in { from { opacity:0; transform:translate(-50%,-30%); } to { opacity:1; transform:translate(-50%,-50%); } }
+@keyframes sp-copy-out { to { opacity:0; transform:translate(-50%,-70%); } }
+@keyframes sp-rail-run { from { background-position:0 3px; } to { background-position:-220px 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sp-depart, .sp-depart * { animation:none !important; }
+}

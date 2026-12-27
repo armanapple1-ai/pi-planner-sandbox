@@ -1,0 +1,199 @@
+/* Navigation sidebar, modelled on the Claude desktop app's sidebar.
+   Desktop: open (240px, pushes the workspace) or fully hidden; the toggle stays fixed at the top-left either way.
+   body.sb-peek: while hidden, a hover preview floats the sidebar over the page without moving the workspace.
+   Narrow screens (< 768px): an off-canvas drawer with a backdrop.
+   Layout only. Colours come from the active theme. */
+body.sb-on {
+ --sb-w: 240px;
+ --sb-tools-top: 12px;
+ --sb-tools-left: 8px;
+ --sb-tools-w: 72px;
+ --sb-ease: cubic-bezier(.2, 0, 0, 1);
+ --sb-dur: 200ms;
+ --sb-line: var(--ui-sidebar-border, var(--theme-line, #ffffff1f));
+ --sb-ring: var(--ui-ring, #3b82f6);
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-expanded { --sp-rail-width: var(--sb-w); }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-collapsed { --sp-rail-width: 0px; }
+/* The sliding workspace may stick out on the right for a moment: no scrollbar for that. */
+html:has(body.sb-sliding), body.sb-sliding { overflow-x: clip; }
+body.sb-sliding .workspace { will-change: transform; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile { --sp-rail-width: 0px; }
+
+/* Shell */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail {
+ position: fixed; inset: 0 auto 0 0; z-index: 90;
+ width: var(--sb-w); height: 100dvh;
+ display: flex; flex-direction: column; gap: 0;
+ padding: 8px; box-sizing: border-box;
+ overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+ border-right: 1px solid var(--sb-line); box-shadow: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-animate .rail { transition: left var(--sb-dur) var(--sb-ease), box-shadow var(--sb-dur); }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail > * { flex: none; min-width: 0; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail > [hidden] { display: none !important; }
+/* The old hover strip is gone. */
+.rail-edge-reveal { display: none !important; }
+
+/* Header: brand */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .brand {
+ display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+ width: 100%; height: 48px; min-height: 48px; margin: 0; padding: 0 0 0 0; border: 0; border-radius: 8px;
+ overflow: hidden; white-space: nowrap; text-decoration: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .brand .logo { width: 32px; height: 32px; flex: 0 0 32px; margin: 0; display: grid; place-items: center; border-radius: 8px; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .brand-label { display: block; overflow: hidden; text-overflow: ellipsis; font-size: calc(14px * var(--site-font-scale, 1)); font-weight: 600; }
+
+/* Header: toggle + fullscreen. A row inside the narrow-screen drawer; fixed at the top-left on desktop (below). */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .rail-tools {
+ position: static; inset: auto; z-index: auto;
+ display: flex; flex-wrap: wrap; gap: 2px; width: 100%;
+ margin: 0 0 6px; padding: 2px 0 6px; border: 0; border-bottom: 1px solid var(--sb-line); border-radius: 0;
+ background: transparent; box-shadow: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .rail-tools button {
+ width: 32px; height: 32px; min-height: 32px; padding: 0; margin: 0;
+ display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; box-shadow: none; cursor: pointer;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .rail-tools button:hover { background: var(--ui-sidebar-accent, #ffffff14); }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .rail-tool-icon { display: grid; place-items: center; width: 16px; height: 16px; flex: none; font-size: 0; line-height: 0; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .rail-tool-icon svg { width: 16px; height: 16px; }
+
+/* Search trigger: icon + label + kbd. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail > .mui-cmdk-trigger {
+ display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+ width: 100%; max-width: none; height: 32px; min-height: 32px; margin: 2px 0 8px; padding: 0 7px;
+ overflow: hidden; white-space: nowrap;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail > .mui-cmdk-trigger > svg { flex: 0 0 16px; width: 16px; height: 16px; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail > .mui-cmdk-trigger > :not(svg) { transition: opacity 150ms; }
+
+/* Menu */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav { display: flex; flex-direction: column; gap: 1px; padding: 0; margin: 0; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav > :is(a, button) {
+ display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+ width: 100%; height: 32px; min-height: 32px; margin: 0; padding: 0 8px;
+ border: 0; border-radius: 6px; overflow: hidden; white-space: nowrap; text-align: left; text-decoration: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav > :is(a, button) > .mui-icon { flex: 0 0 16px; width: 16px; height: 16px; display: block; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav > :is(a, button):has(> .mui-icon) > span:not(.rail-label):not(.tools-nav-dot) { display: none; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav > :is(a, button):not(:has(> .mui-icon)) > span:first-child:not(.rail-label) { flex: 0 0 16px; width: 16px; text-align: center; font-size: calc(15px * var(--site-font-scale, 1)); line-height: 1; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail nav .rail-label {
+ display: block; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+ font-size: calc(13.5px * var(--site-font-scale, 1)); transition: opacity 150ms;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .mui-nav-label {
+ display: flex; align-items: center; height: 32px; margin: 8px 0 0; padding: 0 8px; border: 0;
+ font-size: calc(12px * var(--site-font-scale, 1)); white-space: nowrap; overflow: hidden;
+ transition: height var(--sb-dur) var(--sb-ease), margin var(--sb-dur) var(--sb-ease), opacity 150ms;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail .mui-nav-label[style*="order: 0;"] { margin-top: 0; }
+
+/* Keyboard focus stays visible inside the clipped sidebar. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on .rail :is(a, button):focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--sb-ring); }
+
+/* Hidden (desktop): the sidebar sits just off the left edge; only the fixed toggle stays. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-collapsed:not(.sb-peek):not(.sb-closing) .rail { left: calc(-1 * var(--sb-w) - 2px); }
+/* Opening: it stays off screen while the workspace takes its new width (layout-controls.js), then slides in. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-opening .rail { left: calc(-1 * var(--sb-w) - 2px); }
+body.sb-opening .sb-rail { left: -6px; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-collapsed:not(.stories-focus) .workspace > header { padding-left: calc(var(--sb-tools-left) + var(--sb-tools-w) + 8px); }
+/* Hover preview: the same sidebar floats over the page; the workspace does not move. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-collapsed.sb-peek .rail { left: 0; z-index: 1050; box-shadow: 0 10px 38px #0f172a38, 0 2px 8px #0f172a1f; }
+
+/* Toggle + fullscreen stay at one fixed spot in every desktop state, like Claude's top-bar button. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on:not(.sb-mobile) .rail .rail-tools {
+ position: fixed; top: var(--sb-tools-top); left: var(--sb-tools-left); z-index: 95;
+ width: auto; flex-wrap: nowrap; margin: 0; padding: 2px;
+ border: 1px solid transparent; border-radius: 8px; background: transparent; box-shadow: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-animate:not(.sb-mobile) .rail .rail-tools { transition: background-color 60ms, border-color 60ms, box-shadow 60ms; }
+/* Over the page header the buttons keep the sidebar's own colours, so their icons read in every theme.
+   The backing fades in once the sliding sidebar has mostly left, and goes at once when it comes back. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-collapsed:not(.sb-peek):not(.sb-closing):not(.stories-focus) .rail .rail-tools { background: inherit; border-color: var(--sb-line); box-shadow: 0 4px 14px #10203a26; transition-duration: 150ms; transition-delay: 120ms; }
+/* The brand shares the top row with the fixed buttons. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on:not(.sb-mobile) .rail .brand { width: calc(100% - var(--sb-tools-w) - 4px); margin-left: calc(var(--sb-tools-w) + 4px); }
+
+/* SidebarRail: a thin edge handle. Click to toggle, drag to resize; while hidden it is the left-edge hover zone. */
+.sb-rail {
+ position: fixed; top: 0; bottom: 0; left: calc(var(--sp-rail-width, 0px) - 6px); z-index: 91;
+ width: 12px; padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; cursor: w-resize;
+}
+body.sb-collapsed .sb-rail { cursor: e-resize; left: 0; width: 6px; }
+body.sb-expanded .sb-rail { cursor: col-resize; }
+.sb-rail { touch-action: none; }
+/* While dragging the edge: no text selection, the resize cursor everywhere, and the edge line stays visible. */
+body.sb-resizing, body.sb-resizing * { cursor: col-resize !important; user-select: none !important; }
+body.sb-resizing .sb-rail::after { background: var(--sb-ring); }
+body.sb-mobile .sb-rail, html.planner-starting .sb-rail, body.stories-focus .sb-rail { display: none; }
+body.sb-animate .sb-rail { transition: left var(--sb-dur) var(--sb-ease); }
+.sb-rail::after { content: ""; position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: transparent; transition: background-color 150ms; }
+.sb-rail:hover::after { background: var(--sb-line); }
+html:not(#sb) .sb-rail:hover, html:not(#sb) .sb-rail:focus { background: transparent; box-shadow: none; }
+
+/* Tooltip for the toggle and fullscreen buttons: below the button, with the shortcut as a key chip. */
+.sb-tip {
+ position: fixed; z-index: 2000; left: 0; top: 0; pointer-events: none;
+ max-width: 260px; padding: 5px 10px; border-radius: 6px;
+ background: var(--ui-foreground, #0f172a); color: var(--ui-background, #fff);
+ font-size: calc(12px * var(--site-font-scale, 1)); font-weight: 500; line-height: 1.35; white-space: nowrap;
+ box-shadow: 0 4px 12px #0f172a33;
+ opacity: 0; transform: translateY(-2px); transition: opacity 120ms, transform 120ms var(--sb-ease, ease);
+}
+.sb-tip.is-on { opacity: 1; transform: none; }
+.sb-tip { padding: 6px 10px; border-radius: 8px; }
+.sb-tip kbd {
+ display: inline-block; margin-left: 10px; padding: 1px 6px; border-radius: 4px;
+ background: color-mix(in srgb, currentColor 16%, transparent); font: inherit; font-size: .92em; opacity: .85;
+}
+
+/* Narrow screens: off-canvas drawer.
+   The toggle and fullscreen buttons sit at one fixed spot at the top-left whether the drawer is open or closed,
+   so the button that opened it (an X while open) closes it from the same place; the brand shares their row.
+   --sb-m-btn is the buttons' size: 32px, 40px on touch screens. */
+body.sb-on.sb-mobile { --sb-m-btn: 32px; }
+@media (pointer: coarse) { body.sb-on.sb-mobile { --sb-m-btn: 40px; } }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail { left: calc(-1 * min(280px, 85vw) - 2px); width: min(280px, 85vw); z-index: 1100; overflow-x: hidden; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile.sb-mobile-open .rail { left: 0; box-shadow: 8px 0 28px #10203a33; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail .rail-tools {
+ position: fixed; top: 12px; left: 10px; z-index: 95; width: auto; flex-wrap: nowrap; margin: 0; padding: 2px;
+ border: 1px solid transparent; border-radius: 8px; background: transparent; box-shadow: none;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail .rail-tools button { width: var(--sb-m-btn); height: var(--sb-m-btn); min-height: var(--sb-m-btn); }
+/* While the drawer is closed its buttons float over the page header. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile:not(.sb-mobile-open) .rail .rail-tools {
+ border-color: var(--sb-line); background: var(--ui-popover, var(--theme-rail, #1b2b3d)); box-shadow: 0 4px 14px #10203a26;
+}
+/* The brand row stays put while the list scrolls, so the fixed buttons above it never cover a menu item. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail { scroll-padding-top: 64px; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail .brand {
+ position: sticky; top: -8px; z-index: 2; height: calc(48px + 8px); min-height: calc(48px + 8px);
+ width: 100%; margin: -8px 0 0; padding: 8px 0 0 calc(2 * var(--sb-m-btn) + 16px); box-sizing: border-box; border-radius: 0; background: inherit;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .workspace > header { padding-left: calc(2 * var(--sb-m-btn) + 24px); }
+/* The closed drawer's contents are hidden (after the slide), so Tab never lands on something off screen. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile:not(.sb-mobile-open) .rail > :not(.rail-tools) { visibility: hidden; transition: visibility 0s linear var(--sb-dur); }
+/* Keyboard shortcut hints mean nothing on a phone. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail > .mui-cmdk-trigger kbd { display: none; }
+/* Touch screens: 40px rows. */
+@media (pointer: coarse) {
+ html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail nav > :is(a, button), html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.sb-mobile .rail > .mui-cmdk-trigger { height: 40px; min-height: 40px; }
+}
+/* The page behind the open drawer does not scroll. */
+html:has(> body.sb-on.sb-mobile.sb-mobile-open), body.sb-on.sb-mobile.sb-mobile-open { overflow: hidden; }
+.sb-backdrop { position: fixed; inset: 0; z-index: 1099; background: #0f172a66; opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 0s 200ms; touch-action: none; overscroll-behavior: contain; pointer-events: none; }
+body.sb-mobile.sb-mobile-open .sb-backdrop { opacity: 1; visibility: visible; transition: opacity 200ms; pointer-events: auto; }
+
+/* Stories fullscreen hides navigation entirely. */
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.stories-focus { --sp-rail-width: 0px; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.stories-focus .rail > :not(.rail-tools) { display: none !important; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.stories-focus .rail { left: 0; width: 0; overflow: visible; border: 0; padding: 0; box-shadow: none; }
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.stories-focus .rail .rail-tools {
+ position: fixed; top: var(--sb-tools-top, 12px); left: var(--sb-tools-left, 8px); z-index: 95; width: auto; flex-wrap: nowrap; margin: 0; padding: 2px;
+ border: 1px solid var(--sb-line); border-radius: 8px; background: var(--ui-popover, var(--theme-rail, #1b2b3d)); box-shadow: 0 4px 14px #10203a26;
+}
+html:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.sb-on.stories-focus .rail .rail-tools #rail-toggle { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+ body.sb-on .rail, body.sb-on .workspace, .sb-rail, .sb-tip, .sb-backdrop, body.sb-on .rail * { transition: none !important; }
+}

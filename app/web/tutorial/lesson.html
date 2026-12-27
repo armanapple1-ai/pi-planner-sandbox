@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درس · آموزش PI Planner</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="tutorial.css">
+<link rel="stylesheet" href="/themes.css"><script src="/org-config.js"></script><script src="/themes.js"></script></head>
+<body>
+<div class="lesson">
+  <header class="topbar">
+    <a class="back" href="./">فهرست درس‌ها</a>
+    <div class="lesson-name"><span class="station-no" id="station-no"></span><b id="lesson-name"></b></div>
+    <nav class="mini-route" aria-label="درس‌ها"></nav>
+    <a class="btn quiet exit" href="./">خروج از درس</a>
+  </header>
+  <div class="lesson-body">
+    <aside class="guide" id="guide" aria-live="polite" aria-label="راهنمای درس"></aside>
+    <section class="practice" aria-label="صفحه‌ی تمرین">
+      <div class="practice-head"><span class="live" aria-hidden="true"></span>صفحه‌ی واقعی PI Planner با داده‌ی آزمایشی. چیزی به Jira فرستاده نمی‌شود.<button class="btn quiet reset" type="button" data-reset>شروع دوباره</button></div>
+      <iframe id="practice" title="صفحه‌ی تمرین PI Planner"></iframe>
+    </section>
+  </div>
+</div>
+<script src="lessons.js"></script>
+<script src="tour.js"></script>
+<script>
+  const { lessons } = window.TUTORIAL;
+  const lesson = lessons.find(l => l.id === new URLSearchParams(location.search).get('lesson'));
+  if (!lesson) location.replace('./');
+  else {
+    document.title = `${lesson.name} · آموزش PI Planner`;
+    document.getElementById('station-no').textContent = Tutorial.fa(lesson.station);
+    document.getElementById('lesson-name').textContent = lesson.name;
+    Tutorial.renderRoute(document.querySelector('.mini-route'), lessons, lesson.id);
+    document.querySelector('[data-reset]').addEventListener('click', () => location.reload());
+    Tutorial.run({ lesson, lessons, iframe: document.getElementById('practice'), guide: document.getElementById('guide') });
+  }
+</script>
+</body>
+</html>

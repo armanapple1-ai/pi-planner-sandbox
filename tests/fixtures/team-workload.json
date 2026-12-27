@@ -1,0 +1,8 @@
+[
+ {"Issue Key":"WORK-1","Dev Time":100,"Test Time":12,"Analysis Time":3,"Dev Stage":"2603-01","Test Stage":"2603-02","Analysis Stage":"2603-03","Assignee ID":"p1","Assignee":"Alex","Test Subtasks":[{"assigneeId":"p1","assignee":"Alex"},{"assigneeId":"p1","assignee":"Alex"},{"assigneeId":"p2","assignee":"Sam"}]},
+ {"Issue Key":"WORK-2","Dev Time":40,"Test Time":5,"Analysis Time":7,"Dev Stage":"2603-02","Test Stage":"2603-01","Analysis Stage":"2603-03","Assignee ID":"p2","Assignee":"Sam","Test Subtasks":[{"assigneeId":"p1","assignee":"Alex"}]},
+ {"Issue Key":"WORK-3","Dev Time":10,"Test Time":"","Analysis Time":0,"Dev Stage":"2603-01","Test Stage":"2603-02","Analysis Stage":"","Assignee ID":"p1","Assignee":"Alex","Test Subtasks":[{"assigneeId":"p1","assignee":"Alex"}]},
+ {"Issue Key":"WORK-4","Dev Time":0,"Test Time":0,"Analysis Time":"","Dev Stage":"2603-01","Test Stage":"2603-01","Analysis Stage":"2603-03","Assignee ID":"p2","Assignee":"Sam","Test Subtasks":[{"assigneeId":"p2","assignee":"Sam"}]},
+ {"Issue Key":"WORK-5","Dev Time":4,"Test Time":2,"Analysis Time":11,"Dev Stage":"","Test Stage":"","Analysis Stage":"","Assignee ID":"p1","Assignee":"Alex","Test Subtasks":[{"assigneeId":"p1","assignee":"Alex"}]},
+ {"Issue Key":"WORK-6","Dev Time":999,"Test Time":999,"Analysis Time":999,"Dev Stage":"2603-01","Test Stage":"2603-01","Analysis Stage":"2603-01","Status":"Cancelled","Assignee ID":"p1","Assignee":"Alex","Test Subtasks":[{"assigneeId":"p1","assignee":"Alex"}]}
+]

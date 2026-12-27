@@ -1,0 +1,361 @@
+/* People & Capacity as a horizontal strip above the Stories and Bugs tables (2026-11-04).
+   Layout only: the markup from planningSidebar() (people.js) is unchanged. The header row holds the title,
+   Working days & resources, People/Capacity, Basket/Sprint and the collapse button; capacity cards
+   stay in one horizontally scrollable row below it. Collapsing keeps only the header row. The doubled :not(#ps) outranks the theme rules
+   (modern-ui.css uses :not(#mui)) without !important. */
+
+:root:not(#ps):not(#ps) .planning-layout { display:flex; flex-direction:column; gap:14px; }
+:root:not(#ps):not(#ps) .planning-side-stack { position:static; width:auto; min-width:0; align-items:stretch; }
+:root:not(#ps):not(#ps) .planning-top > .group-toolbar,
+:root:not(#ps):not(#ps) .planning-top > .bug-toolbar { padding-left:0; }
+
+/* The panel: one flex row of controls, then the cards on a full-width second line. */
+:root:not(#ps):not(#ps) .planning-side {
+  position:static; max-height:none; overflow:visible; margin:0; width:100%; min-width:0;
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:10px 14px;
+}
+:root:not(#ps):not(#ps) .planning-side-tools,
+:root:not(#ps):not(#ps) .planning-side-view,
+:root:not(#ps):not(#ps) body:not(.planning-side-collapsed) #planning-side-content { display:contents; }
+:root:not(#ps):not(#ps) .planning-side-tools > span { order:0; margin:0 4px 0 0; white-space:nowrap; }
+:root:not(#ps):not(#ps) .planning-side .resource-side-settings { order:1; width:auto; margin:0; white-space:nowrap; }
+:root:not(#ps):not(#ps) .planning-side .side-tabs { order:2; width:auto; margin:0; flex:none; }
+:root:not(#ps):not(#ps) .planning-side .side-tabs[aria-label="Capacity view"] { order:3; }
+:root:not(#ps):not(#ps) .planning-side .side-tabs > button { flex:none; padding:5px 14px; min-width:76px; }
+:root:not(#ps):not(#ps) #planning-side-toggle {
+  order:4; margin-inline-start:auto; width:28px; height:28px; min-height:28px;
+  display:inline-grid; place-items:center; padding:0;
+}
+:root:not(#ps):not(#ps) .planning-side::after { content:""; order:5; flex-basis:100%; height:0; }
+:root:not(#ps):not(#ps) .planning-side :is(.capacity-sidebar,.people-sidebar) { order:6; }
+
+/* Capacity: caption above a grid of sprint and total cards. */
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar { flex:1 1 0; min-width:0; position:static; max-height:none; overflow:visible; padding:0; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar > h2 { display:inline-block; margin:0 10px 6px 0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar > :is(.capacity-scope,.capacity-caption) { display:inline-block; margin:0 10px 6px 0; }
+:root:not(#ps):not(#ps) .planning-side .technology-controls { margin:0 0 8px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars {
+  display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(110px,1fr); grid-auto-rows:1fr;
+  overflow-x:auto; overscroll-behavior-x:contain;
+  gap:10px; overflow-wrap:anywhere;
+}
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > * { min-width:0; }
+/* Align Java and .NET across cards even when an estimate note wraps. */
+:root:not(#ps):not(#ps) .planning-side .framework-sprint {
+  display:grid; grid-template-rows:auto 1fr 1fr;
+}
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > .capacity-mini-row {
+  padding:8px; border:1px solid var(--ui-border,#e2eaf4); border-radius:10px;
+}
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-note { margin:6px 0 0; padding-top:6px; }
+
+/* Basket total takes the same grid cell as any sprint card. */
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > .basket-total { margin:0; padding:8px 10px; }
+:root:not(#ps):not(#ps) .planning-side .basket-total > h3 { margin-bottom:4px; }
+:root:not(#ps):not(#ps) .planning-side .basket-total :is(h3,.basket-total-label,.basket-total-hours) { line-height:1.2; }
+:root:not(#ps):not(#ps) .planning-side .basket-total-row + .basket-total-row { margin-top:3px; }
+:root:not(#ps):not(#ps) .planning-side .basket-total-row.is-total { padding-top:3px; }
+:root:not(#ps):not(#ps) .planning-side .basket-total-row.is-total:only-child { margin:0; padding:0; border:0; }
+:root:not(#ps):not(#ps) .planning-side .basket-total-row.is-total:only-child .basket-total-label { line-height:1.25; }
+:root:not(#ps):not(#ps) .planning-side .basket-total-track { height:5px; margin:2px 0; }
+
+/* People: the person cards side by side; a tall card scrolls inside itself. */
+:root:not(#ps):not(#ps) .planning-side .people-sidebar {
+  flex:1 1 100%; min-width:0; display:flex; gap:10px; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity; padding-bottom:6px; scrollbar-width:thin; align-items:flex-start;
+}
+:root:not(#ps):not(#ps) .planning-side .people-sidebar > :is(h2,p) { flex:0 0 auto; align-self:center; writing-mode:horizontal-tb; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .person-card {
+  flex:0 0 230px; min-width:0; max-height:200px; overflow:auto; scroll-snap-align:start;
+  border:1px solid var(--ui-border,#e2eaf4); border-radius:10px; padding:8px 10px;
+}
+
+/* Collapsed: keep the title and Expand button. */
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-layout { display:flex; }
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side-stack { position:static; width:auto; }
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side { width:100%; }
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side { padding:6px 14px; overflow:visible; }
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side-tools > span { display:inline; }
+:root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side::after { display:none; }
+
+/* Pin capacity on desktop-sized windows, including short laptop viewports.
+   Wrapped cards scroll within a bounded strip so the table remains usable. */
+@media (min-width:700px) {
+  :root:not(#ps):not(#ps) body:not(.stories-focus) .planning-side-stack:has(.capacity-sidebar) {
+    position:sticky; top:0; z-index:81;
+  }
+  :root:not(#ps):not(#ps) body:not(.stories-focus) .planning-side:has(.capacity-sidebar) { background:var(--theme-surface,#fff); max-height:min(45dvh,320px); overflow:auto; overscroll-behavior:contain; }
+}
+
+/* Fullscreen stories: the strip stays on top and the table takes the rest of the height. */
+:root:not(#ps):not(#ps) body.stories-focus .planning-layout { display:flex; gap:10px; }
+:root:not(#ps):not(#ps) body.stories-focus .planning-side { height:auto; max-height:40dvh; overflow:auto; }
+:root:not(#ps):not(#ps) body.stories-focus .planning-main { flex:1 1 0; }
+
+/* Phones and narrow windows: the controls wrap. */
+@media (max-width:850px) {
+  :root:not(#ps):not(#ps) .planning-side { padding:8px 10px; gap:8px; margin-bottom:0; }
+  :root:not(#ps):not(#ps) body.planning-side-collapsed .planning-side { width:auto; margin-bottom:0; }
+  :root:not(#ps):not(#ps) .planning-side .person-card { flex-basis:200px; }
+}
+@media (max-width:480px) {
+  :root:not(#ps):not(#ps) .planning-side-tools > span { flex:1 1 0; min-width:0; }
+  :root:not(#ps):not(#ps) #planning-side-toggle { order:0; }
+  :root:not(#ps):not(#ps) .planning-side .resource-side-settings { flex:1 1 100%; white-space:normal; }
+  :root:not(#ps):not(#ps) .planning-side .side-tabs { flex:1 1 100%; min-width:0; }
+  :root:not(#ps):not(#ps) .planning-side .side-tabs > button { flex:1 1 0; min-width:0; padding:5px 4px; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* Keep the space below the capacity cards and above the table compact. */
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-layout:has(> .planning-side-stack .capacity-sidebar) { gap:4px; }
+:root:not(#ps):not(#ps) .planning-side:has(.capacity-sidebar) { padding-block:4px; row-gap:4px; }
+:root:not(#ps):not(#ps) .planning-side:has(.capacity-sidebar)::after { display:none; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar { flex-basis:100%; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar > :is(h2,.capacity-scope,.capacity-caption) { margin-block-end:4px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > :is(.framework-sprint,.capacity-mini-row,.basket-total) { padding-block:5px; }
+:root:not(#ps):not(#ps) .planning-side .framework-sprint > strong { margin-block-end:2px; }
+:root:not(#ps):not(#ps) .planning-side .framework-sprint .capacity-mini-row { margin-block-start:2px; padding-block:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.capacity-mini-label,.capacity-mini-hours) { line-height:1.25; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars .capacity-mini-label { margin-block-end:2px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars .capacity-mini-track { height:5px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars .capacity-mini-hours { margin-block-start:2px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars { padding-bottom:0; }
+
+/* Keep single-team bars inline. Framework and basket totals use a full-width second row. */
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.capacity-mini-row,.basket-total-row) {
+  display:grid; grid-template-columns:minmax(0,auto) minmax(12px,1fr) auto;
+  align-items:center; column-gap:4px; row-gap:2px;
+}
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.capacity-mini-label,.basket-total-label) { display:contents; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.capacity-mini-label,.basket-total-label) > :first-child { grid-area:1 / 1; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.capacity-mini-label,.basket-total-label) > :last-child { grid-area:1 / 3; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > .capacity-mini-row .capacity-mini-track { grid-area:1 / 2; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > .capacity-mini-row .capacity-mini-hours { grid-area:2 / 1 / 3 / -1; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.framework-sprint .capacity-mini-track,.basket-total-track) { grid-area:2 / 1 / 3 / -1; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars :is(.framework-sprint .capacity-mini-hours,.basket-total-hours) { grid-area:3 / 1 / 4 / -1; margin:0; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars .capacity-mini-row { align-content:start; }
+
+/* Technology badges identify the rows independently of the bars' capacity status. */
+:root:not(#ps):not(#ps) .planning-side [data-capacity-tech] {
+  justify-self:start; white-space:nowrap; padding:1px 5px; border-radius:4px; font-weight:700;
+}
+:root:not(#ps):not(#ps) .planning-side [data-capacity-tech="java"] { background:#ffedd5; color:#9a3412; }
+:root:not(#ps):not(#ps) .planning-side [data-capacity-tech="dotnet"] { background:#ede9fe; color:#5b21b6; }
+
+/* Keep the story title and table tools on one row and trim the space above them. */
+:root:not(#ps):not(#ps) .planning-top > .group-toolbar { padding-block:5px; }
+:root:not(#ps):not(#ps) .planning-top > .batch-panel { margin-block:6px; }
+:root:not(#ps):not(#ps) .planning-top > .batch-panel .jira-sync-control { margin-bottom:4px !important; }
+:root:not(#ps):not(#ps) .planning-top > .batch-panel #pending-review:not([open]) { margin-top:4px; padding-block:4px; }
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-main > .story-panel:has(> .hierarchy-table) {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+}
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-main > .story-panel > .hierarchy-table { display:contents; }
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-main > .story-panel:has(> .hierarchy-table) > .panel-heading {
+  grid-area:1 / 1; min-width:0; padding-block:4px;
+}
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-main > .story-panel > .hierarchy-table > .hierarchy-table-tools {
+  grid-area:1 / 2; gap:6px; padding:4px 12px; border-bottom:0;
+}
+:root:not(#ps):not(#ps) body:not(.stories-focus) .planning-main > .story-panel > .hierarchy-table > :not(.hierarchy-table-tools) {
+  grid-column:1 / -1; min-width:0;
+}
+
+/* The Stories / Bugs toolbar is a compact box that ends after its last control instead of stretching across the
+   table (2026-11-04). The story count and sort button sit right after the filters. Below 700px the toolbar keeps
+   its full-width layout, since the controls already wrap there. */
+@media (min-width: 700px) {
+  :root:not(#ps):not(#ps) .planning-top > :is(.group-toolbar, .bug-toolbar) {
+    width:fit-content; max-width:calc(100% - 20px); margin:10px 10px 4px; padding:4px 10px;
+    border:1px solid var(--tb-line, #e2e8f0); border-radius:10px;
+  }
+  :root:not(#ps):not(#ps) .planning-top > .group-toolbar > :is(.muted, .story-floating-actions) { margin-inline-start:0; }
+}
+
+/* Pending changes and the Stories / Bugs toolbar sit above People & Capacity, so the strip is right on top of the
+   table (2026-11-04). Like the rest of planning-main's extras, they are hidden in fullscreen stories. */
+:root:not(#ps):not(#ps) .planning-top { min-width:0; }
+:root:not(#ps):not(#ps) .planning-top > :is(.group-toolbar, .bug-toolbar):last-child { margin-bottom:0; }
+:root:not(#ps):not(#ps) body.stories-focus .planning-top { display:none; }
+@media (max-width:699px) { :root:not(#ps):not(#ps) .planning-top > .batch-panel { margin-inline:0; } }
+
+/* People & Capacity strip: no outer frame (all themes); the cards inside keep their own borders. */
+:root:not(#ps):not(#ps) .planning-side.panel { border:0 !important; box-shadow:none !important; }
+
+/* Highlight each complete capacity card without moving it or changing its size. */
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > :is(.framework-sprint,.capacity-mini-row,.basket-total) {
+  transition:background-color .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > :is(.framework-sprint,.capacity-mini-row,.basket-total):is(:hover,:focus-within) {
+  background:color-mix(in srgb,var(--theme-primary,#0a66e0) 8%,var(--theme-surface,#fff));
+  border-color:var(--theme-primary,#0a66e0);
+  box-shadow:inset 0 0 0 1px var(--theme-primary,#0a66e0),0 2px 8px #10203a12;
+}
+@media(prefers-reduced-motion:reduce) {
+  :root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > :is(.framework-sprint,.capacity-mini-row,.basket-total) { transition:none; }
+}
+
+/* Both toolbars move into the header; keep an empty shell out of the flex gaps. */
+:root:not(#ps):not(#ps) .planning-top > .batch-panel:empty,
+:root:not(#ps):not(#ps) .planning-top:not(:has(> :not(.batch-panel), > .batch-panel > *)) { display:none; }
+
+/* Optional classic sidebar: the same cards and state, arranged beside the story table. */
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-layout {
+ display:grid; grid-template-columns:clamp(210px,18vw,280px) minmax(0,1fr); gap:12px; align-items:start;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-top { grid-column:1 / -1; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side-stack {
+ position:sticky; top:12px; z-index:5; width:auto; align-self:start;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side {
+ display:block; width:100%; height:auto; max-height:calc(100dvh - 24px); padding:10px;
+ overflow:auto; overscroll-behavior:contain; background:var(--theme-surface,#fff);
+ border:1px solid var(--theme-line,#e2e8f0)!important; border-radius:10px;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side::after { display:none; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side-tools {
+ display:flex; justify-content:flex-end; margin:0 0 8px;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout:not(.planning-side-collapsed) #planning-side-content,
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side-view { display:block; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout #planning-side-toggle {
+ width:28px; height:28px; min-height:28px; padding:0; font-size:20px;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side :is(.capacity-sidebar,.people-sidebar) {
+ display:block; position:static; width:100%; max-height:none; overflow:visible; margin:0; padding:0;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars {
+ grid-template-columns:minmax(0,1fr); grid-auto-flow:row; grid-auto-columns:auto; gap:8px;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .person-card {
+ width:auto; max-height:none; overflow:visible; margin:0 0 8px;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout #tb-side-tabs {
+ display:grid; gap:8px; margin:0 0 12px; min-width:0;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout #tb-side-tabs .story-skill-filter {
+ display:grid; gap:4px; min-width:0; padding:0; margin:0; border:0;
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout #tb-side-tabs .segmented { display:flex; width:100%; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout #tb-side-tabs button { flex:1; min-width:0; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.planning-side-collapsed .planning-layout {
+ grid-template-columns:44px minmax(0,1fr);
+}
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.planning-side-collapsed .planning-side { padding:6px; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.planning-side-collapsed .planning-side-tools { margin:0; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.stories-focus .planning-side-stack { position:static; height:100%; min-height:0; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.stories-focus .planning-side { height:100%; max-height:100%; }
+:root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.stories-focus .planning-main { min-height:0; }
+@media(max-width:850px) {
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-layout { grid-template-columns:minmax(0,1fr); }
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side-stack { position:static; }
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side { max-height:40dvh; }
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(110px,1fr); }
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.planning-side-collapsed .planning-layout { grid-template-columns:minmax(0,1fr); }
+ :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout.planning-side-collapsed .planning-side { width:44px; }
+}
+
+#planning-side-toggle[aria-expanded="false"] svg { transform:rotate(180deg); }
+body.planning-sidebar-layout #planning-side-toggle svg { transform:rotate(-90deg); }
+body.planning-sidebar-layout #planning-side-toggle[aria-expanded="false"] svg { transform:rotate(90deg); }
+
+/* Keep the disclosure beside the cards without a separate heading row. */
+:root:not(#ps):not(#ps) body:not(.planning-sidebar-layout,.planning-side-collapsed) .planning-side:has(.capacity-sidebar) {
+  flex-wrap:nowrap; align-items:flex-start; column-gap:4px;
+}
+:root:not(#ps):not(#ps) body:not(.planning-sidebar-layout,.planning-side-collapsed) .planning-side:has(.capacity-sidebar) #planning-side-toggle {
+  order:8; flex:none; width:24px; min-height:24px; height:24px;
+}
+.planning-team-result { order: 6; flex: 0 0 100%; min-width: 0; margin-block-end: 8px; }
+.planning-team-result > h2 { font-size: .85rem; margin: 0 0 4px; }
+
+/* Compact unified segmented pagination control sharing the table toolbar row. */
+:root:not(#ps):not(#ps) .planning-main .planning-pager {
+  --pager-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2364748b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+  display:inline-flex; align-items:stretch; flex:none; block-size:28px; margin-inline-end:auto;
+  border:1px solid var(--ux-line, var(--theme-line, #dce2eb)); border-radius:7px;
+  background:var(--ux-surface, var(--theme-surface, #fff)); color:var(--ux-ink, var(--theme-ink, #172b4d));
+  box-shadow:var(--ui-shadow-xs, 0 1px 2px rgb(15 23 42 / 0.04));
+  font-size:calc(11.5px * var(--site-font-scale, 1)); font-variant-numeric:tabular-nums;
+  white-space:nowrap; overflow:clip;
+}
+html[data-theme="dark"]:not(#ps):not(#ps) .planning-main .planning-pager {
+  --pager-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2394a3b8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager .pager-range {
+  display:inline-flex; align-items:center; gap:2px; padding:0 8px; line-height:1;
+  color:var(--ux-muted, var(--theme-muted, #64748b)); cursor:default;
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager .pager-range b {
+  font-weight:650; color:var(--ux-ink, var(--theme-ink, #172b4d));
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager .pager-range small {
+  font-size:0.94em; font-weight:500; color:inherit;
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size {
+  appearance:none; -webkit-appearance:none;
+  display:inline-flex; align-items:center; flex:none;
+  width:auto; min-inline-size:42px; min-height:0; height:100%; margin:0;
+  padding:0 18px 0 7px;
+  border:0; border-inline-start:1px solid var(--ux-line, var(--theme-line, #dce2eb)); border-radius:0;
+  background:transparent var(--pager-chevron) right 5px center / 10px 10px no-repeat;
+  box-shadow:none; color:inherit; font-size:inherit; font-weight:600; line-height:1;
+  font-variant-numeric:tabular-nums; cursor:pointer;
+  transition:background-color 140ms ease;
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size:hover {
+  background-color:var(--ux-soft, var(--theme-soft, #f1f5f9));
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size:focus-visible {
+  outline:none; box-shadow:inset 0 0 0 2px var(--ux-primary, var(--theme-primary, #0a66e0));
+}
+@supports (appearance: base-select) {
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size,
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size::picker(select) {
+    appearance:base-select;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size {
+    gap:3px; padding:0 6px 0 7px; background-image:none;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size::picker-icon {
+    content:""; display:inline-block; inline-size:10px; block-size:10px; flex:none;
+    background:var(--pager-chevron) center / contain no-repeat;
+    transition:rotate 150ms ease;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size:open::picker-icon {
+    rotate:180deg;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size::picker(select) {
+    min-inline-size:64px; margin-top:4px; padding:4px;
+    border:1px solid var(--ux-line, var(--theme-line, #dce2eb)); border-radius:8px;
+    background:var(--ux-surface, var(--theme-surface, #fff)); color:var(--ux-ink, var(--theme-ink, #172b4d));
+    box-shadow:var(--ux-shadow-md, 0 4px 12px rgb(15 23 42 / 0.12));
+    font-size:calc(12px * var(--site-font-scale, 1)); font-variant-numeric:tabular-nums;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size option {
+    padding:5px 8px; border-radius:5px; color:inherit; cursor:pointer;
+  }
+  :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size option:hover {
+    background:var(--ux-soft, var(--theme-soft, #f1f5f9));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not(#ps):not(#ps) .planning-main .planning-pager select.pager-size::picker-icon { transition:none; }
+  }
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager button.pager-nav {
+  display:inline-grid; place-items:center; flex:none;
+  inline-size:26px; min-height:0; height:100%; margin:0; padding:0;
+  border:0; border-inline-start:1px solid var(--ux-line, var(--theme-line, #dce2eb)); border-radius:0;
+  background:transparent; box-shadow:none; color:inherit; cursor:pointer;
+  transition:background-color 140ms ease, color 140ms ease;
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager button.pager-nav:enabled:hover {
+  background:var(--ux-soft, var(--theme-soft, #f1f5f9));
+  color:var(--ux-primary, var(--theme-primary, #0a66e0));
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager button.pager-nav:focus-visible {
+  outline:none; box-shadow:inset 0 0 0 2px var(--ux-primary, var(--theme-primary, #0a66e0));
+}
+:root:not(#ps):not(#ps) .planning-main .planning-pager button.pager-nav:disabled {
+  opacity:.32; cursor:default;
+}

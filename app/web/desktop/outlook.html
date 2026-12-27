@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlook · PI Planner</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css?v=20261129-visual-cleanup">
+<link rel="stylesheet" href="/persian-font.css?v=20261205-persian">
+<link rel="stylesheet" href="/story-view.css?v=20261022-uniform-hierarchy">
+<link rel="stylesheet" href="/themes.css">
+<link rel="stylesheet" href="/desktop/outlook.css?v=20261130-outlook-popup">
+<script src="/org-config.js"></script><script src="/themes.js"></script>
+</head>
+<body class="story-cockpit ol-popup">
+<header class="ol-popup-head">
+  <div class="ol-popup-title">
+    <span class="ol-popup-icon" aria-hidden="true">✉</span>
+    <div>
+      <h1 id="ol-popup-key">Outlook</h1>
+      <p id="ol-popup-summary" dir="auto"></p>
+    </div>
+  </div>
+  <a class="ol-popup-link" id="ol-popup-story" href="#" hidden>Open story page</a>
+</header>
+<main>
+  <section id="ol-popup-panel" class="sv-card sv-outlook" aria-label="Search Outlook emails" hidden></section>
+  <p id="ol-popup-message" class="ol-popup-message" role="status" hidden></p>
+</main>
+<div class="ol-popup-toast" id="ol-popup-toast" role="status" aria-live="polite"></div>
+<script src="/access-client.js"></script>
+<script src="/planner-core.js?v=20261105-whole-capacity-hours"></script>
+<script src="/outlook-reader.js"></script>
+<script src="/outlook-panel.js"></script>
+<script src="/desktop/outlook.js?v=20261130-no-story-link"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Bugs in active sprint, under the Sprint capacity chart (sprint-bugs.js). */
+.sprint-bugs {
+  --sb-ink: var(--ui-foreground, var(--theme-ink, #0b0b0b));
+  --sb-muted: var(--ui-muted-foreground, var(--theme-muted, #737373));
+  --sb-border: var(--ui-border, var(--theme-line, #e5e5e5));
+  --sb-soft: var(--ui-muted, var(--theme-soft, #f5f5f5));
+  --sb-accent: #2a78d6;
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--sb-border);
+}
+html[data-theme="dark"] .sprint-bugs { --sb-accent: #3987e5; }
+.sprint-bugs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sprint-bugs-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: calc(15px * var(--site-font-scale, 1)); color: var(--sb-ink); }
+.sprint-bugs-head p { margin: 2px 0 0; font-size: calc(12.5px * var(--site-font-scale, 1)); color: var(--sb-muted); }
+.sprint-bugs-head button { flex: none; }
+.sprint-bugs-count { min-width: 22px; padding: 1px 8px; border-radius: 999px; background: var(--sb-soft); color: var(--sb-ink);
+  font-size: calc(12.5px * var(--site-font-scale, 1)); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.sprint-bugs-scroll { max-height: 440px; overflow: auto; }
+.sprint-bugs-table { width: 100%; border-collapse: collapse; }
+.sprint-bugs-table th, .sprint-bugs-table td { padding: 8px 12px; border-bottom: 1px solid var(--sb-border); text-align: start; vertical-align: top; color: var(--sb-ink); }
+.sprint-bugs-table thead th { position: sticky; top: 0; z-index: 1; font-size: calc(12px * var(--site-font-scale, 1)); color: var(--sb-muted); font-weight: 600; }
+html:not(#sb):not(#sb) .sprint-bugs-table thead th { background: var(--ui-card, var(--theme-surface, #fff)); }
+.sprint-bugs-key, .sprint-bugs-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sprint-bugs-key a { font-weight: 600; }
+.sprint-bugs-table tr.is-done td { color: var(--sb-muted); }
+.sprint-bugs-status { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--sb-soft); font-size: calc(12px * var(--site-font-scale, 1)); white-space: nowrap; }
+.sprint-bugs-status.sb-indeterminate { background: color-mix(in srgb, var(--sb-accent) 14%, transparent); }
+.sprint-bugs-status.sb-done { background: color-mix(in srgb, #2f9e5b 16%, transparent); }
+.sprint-bugs-note { margin: 4px 0 8px; font-size: calc(13px * var(--site-font-scale, 1)); color: var(--sb-muted); }
+.sprint-bugs-error { color: #c3374a; }
+html[data-theme="dark"] .sprint-bugs-error { color: #ef7b8a; }
+.sprint-bugs-head > div:first-child { min-width: 160px; }
+.sprint-bugs-tools { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
+.sprint-bugs-tools select { min-width: 0; max-width: min(380px, 48vw); text-overflow: ellipsis; }
+@media (max-width: 720px) { .sprint-bugs-head { flex-direction: column; } .sprint-bugs-tools { justify-content: flex-start; } }
+
+/* Compact all-issue row below the existing capacity cards; details are opt-in. */
+:root:not(#ps):not(#ps) .planning-side .sprint-allocation { order:7; flex:1 1 100%; width:100%; min-width:0; margin:2px 0 0; padding:0; border:0; border-radius:0; background:transparent; box-sizing:border-box; color:var(--ui-foreground,var(--theme-text,#24364b)); font-size:11px; }
+.sprint-allocation-summary { padding-block:3px 0; }
+.sprint-allocation-sprint { color:var(--ui-muted-foreground,var(--theme-muted,#65758b)); overflow-wrap:anywhere; }
+.sprint-allocation-track { display:flex; flex:1 1 100px; height:5px; max-width:240px; min-width:60px; overflow:hidden; border-radius:4px; background:#e4e9f0; }
+.sprint-allocation-track > span { flex-shrink:0; }
+.sprint-allocation-value { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.planning-side .sprint-allocation-summary > .sprint-allocation-toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  box-sizing:border-box; width:100%; min-width:0; min-height:26px; padding:3px 5px;
+  border:0; border-radius:4px; box-shadow:none; background:transparent; color:inherit;
+  font-size:calc(12px * var(--site-font-scale, 1)); font-weight:500; line-height:1.25; text-align:start;
+  cursor:pointer;
+}
+.sprint-allocation-toggle > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.planning-side .sprint-allocation-summary > .sprint-allocation-toggle:is(:hover,[aria-expanded="true"]) {
+  background:var(--theme-soft,var(--ui-accent,#eaf2ff));
+}
+.sprint-allocation-toggle:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.sprint-allocation-chevron { flex:none; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+.sprint-allocation-toggle[aria-expanded="true"] .sprint-allocation-chevron { transform:translateY(2px) rotate(225deg); }
+.sprint-allocation-details { padding:6px 0; }
+.sprint-allocation-details[hidden] { display:none!important; }
+.sprint-allocation-picker select { width:auto; max-width:100%; min-height:25px; padding:2px 5px; font-size:inherit; }
+.sprint-allocation-legend { display:flex; flex-wrap:wrap; gap:3px 13px; margin:5px 0; }
+.sprint-allocation-legend i { display:inline-block; width:7px; height:7px; border-radius:2px; margin-inline-end:4px; }
+.sprint-allocation-details > small { display:block; margin-top:3px; color:var(--ui-muted-foreground,var(--theme-muted,#65758b)); }
+.sprint-allocation .sprint-allocation-warning { color:#a4550b; }
+.allocation-story { background:#0969da; }
+.allocation-bug { background:#dc5261; }
+.allocation-buffer { background:#d99a10; }
+.allocation-other { background:#9363ca; }
+
+/* Each sprint owns its disclosure; no separate allocation panel. */
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars .sprint-allocation { grid-column:1 / -1; grid-row:4; width:100%; margin-top:4px; border-top:1px solid var(--ui-border,#dce3ec); align-self:start; }
+:root:not(#ps):not(#ps) .planning-side .framework-sprint { grid-template-rows:auto auto auto auto; align-content:start; }
+:root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > .capacity-mini-row > .sprint-allocation { grid-area:3 / 1 / 4 / -1; }
+
+/* Share row heights across cards so wrapped text cannot shift a single disclosure. */
+@supports (grid-template-rows:subgrid) {
+  :root:not(#ps):not(#ps) .planning-side .capacity-mini-bars { grid-template-rows:repeat(3,auto); row-gap:0; }
+  :root:not(#ps):not(#ps) .planning-side .capacity-mini-bars.framework-bars { grid-template-rows:repeat(4,auto); }
+  :root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > * { grid-row:1 / -1; }
+  :root:not(#ps):not(#ps) .planning-side .capacity-mini-bars > :is(.framework-sprint,.capacity-mini-row) { grid-template-rows:subgrid; }
+  :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars { row-gap:0; }
+
+  /* The desktop sidebar stacks the cards, each with its own rows. */
+  @media (width > 850px) {
+    :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars { grid-template-rows:none; row-gap:8px; }
+    :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars > * { grid-row:auto; }
+    :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars > .framework-sprint { grid-template-rows:repeat(4,auto); }
+    :root:not(#ps):not(#ps):not(#classic-layout) body.planning-sidebar-layout .planning-side .capacity-mini-bars > .capacity-mini-row { grid-template-rows:none; }
+  }
+}
+.sprint-allocation-value:empty { display:none; }
+.sprint-allocation-details > button { padding:2px 6px; font-size:10px; min-height:24px; }
+.sprint-allocation-legend { display:grid; grid-template-columns:1fr; gap:3px; }
+
+
+.sprint-allocation-figures .sprint-allocation-track { width:100%; max-width:none; margin:2px 0 4px; }
+.sprint-allocation-figures .sprint-allocation-value { display:block; font-size:10px; }
+
+/* One allocation control above the sprint cards (sprint-bugs.js allocationAllHtml) replaces each card's own toggle. */
+.sprint-allocation-all { display:flex; justify-content:flex-end; margin:0 0 6px; }
+.sprint-allocation-all > button { display:inline-flex; align-items:center; gap:8px; min-height:26px; padding:3px 10px; border:1px solid var(--ui-border,#d9e1ec); border-radius:6px; background:transparent; color:inherit; font-size:calc(11.5px * var(--site-font-scale, 1)); cursor:pointer; }
+.sprint-allocation-all > button:is(:hover,[aria-pressed="true"]) { background:var(--ui-accent,#eef3fb); }
+.sprint-allocation-all > button[aria-pressed="true"] .sprint-allocation-chevron { transform:translateY(2px) rotate(225deg); }
+.sprint-allocation-all > button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar:has(> .sprint-allocation-all) .sprint-allocation-summary { display:none; }
+:root:not(#ps):not(#ps) .planning-side .capacity-sidebar:has(> .sprint-allocation-all) .sprint-allocation:not(.is-expanded) { display:none; }

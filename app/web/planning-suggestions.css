@@ -1,0 +1,202 @@
+/* Planning › Suggestion mode (planning-suggestions.js): the Priorities sidebar on the right. Slider looks come from
+ * settings.css (.stage-plan-weight-control and .slider-impact). */
+.suggestion-mode-actions { display:inline-flex; align-items:center; }
+#suggestion-mode-toggle {
+  display:inline-flex; align-items:center; gap:8px; min-height:32px; width:auto; padding:0 8px;
+  border:0; border-radius:6px; background:transparent; box-shadow:none; color:var(--sc-fg,inherit);
+  font:inherit; font-weight:500; white-space:nowrap; cursor:pointer;
+}
+#suggestion-mode-toggle:hover { background:var(--sc-accent,var(--theme-soft,#eef2f6)); }
+#suggestion-mode-toggle:focus-visible { outline:2px solid var(--sc-ring,#0c66e4); outline-offset:2px; }
+.suggestion-switch-track {
+  box-sizing:border-box; display:flex; align-items:center; flex:none; width:26px; height:16px;
+  padding:2px; border-radius:999px; background:var(--theme-muted,#687586);
+}
+.suggestion-switch-track::before { content:""; width:12px; height:12px; border-radius:50%; background:white; }
+#suggestion-mode-toggle[aria-checked="true"] .suggestion-switch-track { justify-content:flex-end; background:var(--sc-primary,#0c66e4); }
+.suggestion-sidebar { --stage-plan-border:var(--theme-line,#e2e8f0); --stage-plan-muted:var(--theme-muted,#536581); box-sizing:border-box; margin:16px 0 0; padding:14px; border:1px solid var(--stage-plan-border); border-radius:12px; background:var(--ui-card,var(--theme-surface,#fff)); color:inherit; }
+.suggestion-sidebar-head h2 { margin:0 0 8px; font-size:calc(15px * var(--site-font-scale,1)); }
+.suggestion-priority { padding:5px 0; border-bottom:1px solid var(--stage-plan-border); }
+.suggestion-priority-head { display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.suggestion-priority label { display:block; font-weight:600; min-width:0; }
+.suggestion-attainment { flex:none; padding:1px 6px; border-radius:999px; font-size:calc(11px * var(--site-font-scale,1)); font-weight:600; font-variant-numeric:tabular-nums; line-height:1.45; white-space:nowrap; }
+.suggestion-attainment.is-good { color:#1f845a; background:#1f845a1a; }
+.suggestion-attainment.is-warn { color:#a75d08; background:#d977061f; }
+.suggestion-attainment.is-low { color:#c9372c; background:#c9372c1a; }
+.suggestion-attainment.is-empty { color:var(--stage-plan-muted); background:transparent; padding:1px 2px; font-weight:500; }
+.suggestion-sidebar .stage-plan-weight-control { min-width:0; gap:8px; }
+.suggestion-sidebar { --fit-up:#14664a; --fit-down:#ad302a; }
+html[data-theme="dark"] .suggestion-sidebar { --fit-up:#83d9a8; --fit-down:#ff9b8f; }
+.suggestion-fit-benchmark { margin:0 0 4px; padding:6px 8px; border-radius:6px; background:var(--theme-soft,#eef2f6); font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-fit-legend { display:flex; flex-wrap:wrap; gap:2px 9px; }
+#suggestion-fit-recommendation:not(:empty) { margin-top:3px; color:var(--stage-plan-muted); }
+.suggestion-sidebar .fit-above { color:var(--fit-up); }
+.suggestion-sidebar .fit-same { color:var(--stage-plan-muted); }
+.suggestion-sidebar .fit-below { color:var(--fit-down); }
+[data-suggestion-fit] { color:var(--stage-plan-muted); font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-fit-line,[data-suggestion-fit] summary { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 5px; font-variant-numeric:tabular-nums; }
+[data-suggestion-fit] summary { cursor:pointer; }
+[data-suggestion-fit] summary::before { content:"›"; }
+[data-suggestion-fit] details[open] summary::before { transform:rotate(90deg); }
+:is(.suggestion-fit-line,[data-suggestion-fit] summary) strong { margin-inline-start:auto; }
+.suggestion-fit-detail { padding:2px 0 3px 11px; }
+.suggestion-fit-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.suggestion-sidebar .stage-plan-caption { margin:7px 0 0; color:var(--stage-plan-muted); font-size:calc(12px * var(--site-font-scale,1)); line-height:1.5; }
+.suggestion-scenario { display:flex; flex-direction:column; gap:10px; padding:10px 0 8px; border-bottom:1px solid var(--stage-plan-border); }
+.suggestion-check { display:flex; align-items:flex-start; gap:8px; font-weight:600; cursor:pointer; }
+.suggestion-check input { flex:none; width:16px; height:16px; min-height:0; margin:2px 0 0; accent-color:var(--sc-primary,#0c66e4); }
+.suggestion-check small { display:block; margin-top:2px; color:var(--stage-plan-muted); font-weight:400; font-size:calc(12px * var(--site-font-scale,1)); }.suggestion-sidebar-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+/* Outcomes pie (planning-suggestions.js outcomesHtml): the share of stories with a suggestion and of each message shown instead. */
+.suggestion-outcomes { margin-top:14px; padding:12px; border:1px solid var(--stage-plan-border); border-radius:10px; }
+.suggestion-outcomes h3 { margin:0 0 10px; font-size:calc(14px * var(--site-font-scale,1)); }
+.suggestion-outcomes-chart { display:flex; justify-content:center; }
+.suggestion-pie { position:relative; width:132px; height:132px; border-radius:50%; }
+.suggestion-pie span { position:absolute; inset:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; background:var(--ui-card,var(--theme-surface,#fff)); font-size:calc(18px * var(--site-font-scale,1)); font-weight:700; font-variant-numeric:tabular-nums; }
+.suggestion-pie small { color:var(--stage-plan-muted); font-size:calc(11px * var(--site-font-scale,1)); font-weight:400; }
+.suggestion-outcomes-note { margin:8px 0 0; color:var(--stage-plan-muted); font-size:calc(12px * var(--site-font-scale,1)); line-height:1.5; }
+.suggestion-outcomes-summary { text-align:center; }
+.suggestion-outcomes-legend { margin:10px 0 0; padding:0; list-style:none; font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-outcomes-legend li { display:grid; grid-template-columns:10px 1fr auto 2.5em; align-items:center; gap:6px; padding:3px 0; }
+.suggestion-outcomes-legend i { width:10px; height:10px; border-radius:2px; }
+.suggestion-outcomes-legend b { font-variant-numeric:tabular-nums; }
+.suggestion-outcomes-legend small { color:var(--stage-plan-muted); text-align:right; font-variant-numeric:tabular-nums; }
+.suggestion-missing-footnote { margin-top:6px; font-size:calc(11px * var(--site-font-scale,1)); }
+body.suggestion-mode { --suggestion-width:clamp(216px, 28vw, 248px); }
+body.suggestion-mode #content { margin-right:calc(var(--suggestion-width) + 16px); }
+body.suggestion-mode .suggestion-sidebar { position:fixed; z-index:20; right:16px; top:calc(var(--suggestion-top,76px)); bottom:16px; width:var(--suggestion-width); margin:0; overflow-y:auto; overscroll-behavior:contain; box-shadow:0 8px 24px #1424470f; }
+/* Preference explainers (stage-plan-explainers.js): hover a name in the sidebar for its meaning and a looping animation. */
+.suggestion-priority label[data-stage-plan-explain] { display:inline-block; cursor:help; text-decoration:underline dotted var(--stage-plan-muted); text-underline-offset:3px; }
+.stage-plan-explainer { --ex-line:var(--theme-line,#e2e8f0); --ex-muted:var(--theme-muted,#536581); --ex-accent:var(--theme-accent,#0c66e4); position:fixed; z-index:1000; box-sizing:border-box; width:264px; padding:12px; border:1px solid var(--ex-line); border-radius:10px; background:var(--ui-card,var(--theme-surface,#fff)); color:var(--theme-text,#172b4d); box-shadow:0 12px 32px #14244729; font-size:calc(12px * var(--site-font-scale,1)); line-height:1.45; pointer-events:auto; }
+.stage-plan-explainer[hidden] { display:none; }
+.stage-plan-explainer > strong { display:block; font-size:calc(13px * var(--site-font-scale,1)); }
+.stage-plan-explainer > p { margin:4px 0 10px; }
+.explainer-scene { padding:8px; border-radius:8px; background:color-mix(in srgb, var(--ex-accent) 6%, transparent); }
+.explainer-stages, .explainer-capacity { display:grid; grid-template-columns:repeat(5,1fr); gap:0; text-align:center; color:var(--ex-muted); font-size:10px; font-variant-numeric:tabular-nums; }
+.explainer-capacity { height:22px; align-items:end; margin-top:3px; }
+.explainer-capacity i { display:block; height:var(--fill); margin:0 5px; border-radius:3px 3px 0 0; background:#4c9aff; opacity:.75; }
+.explainer-capacity i.full { background:#e2483d; opacity:1; }
+.explainer-lanes { position:relative; height:50px; margin-top:4px; background:repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), color-mix(in srgb, var(--ex-line) 45%, transparent) calc(20% - 1px) 20%); }
+.explainer-chip { position:absolute; top:calc(var(--row) * 25px + 2px); left:calc(var(--from) * 20% + 2px); box-sizing:border-box; width:calc(20% - 4px); height:20px; padding:0 4px; overflow:hidden; border-radius:5px; color:#fff; font-size:10px; font-weight:600; line-height:20px; text-align:center; white-space:nowrap; text-overflow:ellipsis; animation:explainer-move 3.6s ease-in-out infinite; }
+.explainer-chip.wide { width:calc(40% - 4px); }
+.explainer-chip.good { background:var(--ex-accent); }
+.explainer-chip.other { background:#8590a2; }
+.explainer-chip.pred { background:#1f845a; }
+.explainer-chip.still { animation:none; }
+.explainer-caption { margin:6px 0 0; opacity:.85; }
+@keyframes explainer-move {
+  0%, 18% { left:calc(var(--from) * 20% + 2px); opacity:1; }
+  55%, 86% { left:calc(var(--to) * 20% + 2px); opacity:1; }
+  94% { left:calc(var(--to) * 20% + 2px); opacity:0; }
+  95% { left:calc(var(--from) * 20% + 2px); opacity:0; }
+  100% { left:calc(var(--from) * 20% + 2px); opacity:1; }
+}
+@media (prefers-reduced-motion: reduce) { .explainer-chip { animation:none; left:calc(var(--to) * 20% + 2px); } }
+
+/* Suggestion mode: while a priority slider moves, capacity bars are animated frame by frame with the numbers (planning-suggestions.js flowBars); only their colour eases here. */
+.capacity-mini-track>span.capacity-flow,.basket-total-track>span.capacity-flow{transition:background-color .4s ease}
+@media (prefers-reduced-motion:reduce){.capacity-mini-track>span.capacity-flow,.basket-total-track>span.capacity-flow{transition:none}}
+/* Suggestion mode's related-team grid (suggestion-team-grid.js): one row per team sharing a story, stages 01–08 and
+ * Total. It replaces the sprint boxes, so the strip styles for .capacity-mini-bars (planning-strip.css) never apply. */
+.capacity-sidebar.suggestion-team-grid { --sg-line:var(--theme-line,#e2e8f0); --sg-muted:var(--theme-muted,#536581); display:block; min-width:0; max-width:100%; padding:12px 14px; }
+.suggestion-team-grid .sg-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-bottom:8px; }
+.suggestion-team-grid .sg-head h2 { margin:0; font-size:calc(14px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-fetch { display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--sg-muted); font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-fetch button { min-height:28px; padding:0 10px; font-size:calc(12px * var(--site-font-scale,1)); white-space:nowrap; }
+.suggestion-team-grid .sg-scroll { container:team-grid / inline-size; }
+.suggestion-team-grid-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-team-grid-table th, .suggestion-team-grid-table td { padding:5px clamp(4px,.6cqi,8px); border-bottom:1px solid var(--sg-line); text-align:left; vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+.suggestion-team-grid-table thead th { color:var(--sg-muted); font-weight:600; }
+.suggestion-team-grid-table thead th:first-child { width:19%; }
+.suggestion-team-grid-table thead th:last-child { width:11%; }
+.suggestion-team-grid-table th[scope="row"] .sg-team { display:block; font-weight:600; }
+.suggestion-team-grid-table th[scope="row"] small { display:block; color:var(--sg-muted); font-weight:400; }
+.suggestion-team-grid-table td.sg-total, .suggestion-team-grid-table thead th:last-child { border-left:1px solid var(--sg-line); background:var(--ui-card,var(--theme-surface,#fff)); }
+.suggestion-team-grid-table td.sg-total { font-weight:600; }
+.suggestion-team-grid .sg-cell .capacity-mini-track { margin-bottom:4px; }
+.suggestion-team-grid .sg-line { display:flex; flex-wrap:wrap; align-items:baseline; }
+.suggestion-team-grid .sg-pct { font-weight:600; }
+.suggestion-team-grid .sg-hours { color:var(--sg-muted); }
+.suggestion-team-grid .is-over .sg-pct, .suggestion-team-grid .is-over .sg-hours { color:var(--capacity-over-text,#be2438); }
+.suggestion-team-grid .suggestion-delta { margin-left:4px; font-weight:600; }
+.suggestion-team-grid .suggestion-delta.is-up { color:var(--capacity-over-text,#a75d08); }
+.suggestion-team-grid .suggestion-delta.is-down { color:#1f845a; }
+.suggestion-team-grid .capacity-mini-note { margin:8px 0 0; }
+/* The bar is one colour (6 December 2026): blue within capacity, orange up to 110 %, red above. No hatch and no second
+ * colour beside the blue (suggestion-team-grid.js cell). */
+:root:not(#sg) .suggestion-team-grid { --sg-blue:var(--ui-primary,#076bff); --sg-warn:#d97706; --sg-crit:#d92d20; --sg-left:#1f845a; --sg-arrived:#a75d08; }
+:root:not(#sg) .suggestion-team-grid .sg-cell .capacity-mini-track > span { background:var(--sg-blue); border-radius:999px; }
+:root:not(#sg) .suggestion-team-grid .sg-cell.is-over .capacity-mini-track > span { background:var(--sg-crit); }
+:root:not(#sg) .suggestion-team-grid .sg-cell.is-over.over-warning .capacity-mini-track > span { background:var(--sg-warn); }
+/* The change arrow under a bar: from where the saved plan ended to where the plan ends now. */
+.suggestion-team-grid .sg-cell.is-moved .capacity-mini-track { margin-bottom:0; }
+.suggestion-team-grid .sg-move { --mc:var(--sg-arrived); position:relative; height:9px; margin:1px 0 3px; }
+.suggestion-team-grid .sg-move.is-down { --mc:var(--sg-left); }
+.suggestion-team-grid .sg-move > i { position:absolute; }
+.suggestion-team-grid .sg-move-shaft { top:4px; height:2px; border-radius:1px; background:var(--mc); }
+.suggestion-team-grid .sg-move-start { top:2px; width:2px; height:6px; margin-left:-1px; border-radius:1px; background:var(--mc); }
+.suggestion-team-grid .sg-move-head { top:1px; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+.suggestion-team-grid .is-down .sg-move-head { margin-left:-1px; border-right:6px solid var(--mc); }
+.suggestion-team-grid .is-up .sg-move-head { margin-left:-5px; border-left:6px solid var(--mc); }
+.suggestion-team-grid .sg-was { color:var(--sg-muted); }
+.suggestion-team-grid .sg-to { margin:0 2px; color:var(--sg-muted); }
+.suggestion-team-grid td.is-from-hl { box-shadow:inset 0 0 0 2px var(--sg-left); }
+.suggestion-team-grid td.is-to-hl { box-shadow:inset 0 0 0 2px var(--sg-arrived); }
+/* Legend, shown only while the priorities differ from the saved ones. */
+.suggestion-team-grid .sg-legend { display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; padding:0; list-style:none; color:var(--sg-muted); font-size:calc(11px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-legend li { display:flex; align-items:center; gap:5px; }
+.suggestion-team-grid .sg-legend i { display:inline-block; position:relative; }
+.suggestion-team-grid .sg-key-left, .suggestion-team-grid .sg-key-arrived { width:18px; height:2px; background:var(--sg-left); }
+.suggestion-team-grid .sg-key-arrived { background:var(--sg-arrived); }
+.suggestion-team-grid .sg-key-left::before { content:""; position:absolute; left:-1px; top:-3px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:6px solid var(--sg-left); }
+.suggestion-team-grid .sg-key-arrived::after { content:""; position:absolute; right:-1px; top:-3px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:6px solid var(--sg-arrived); }
+.suggestion-team-grid .sg-key-bar { width:18px; height:6px; border-radius:999px; background:var(--sg-blue); }
+.suggestion-team-grid .sg-key-bar.is-warn { background:var(--sg-warn); }
+.suggestion-team-grid .sg-key-bar.is-crit { background:var(--sg-crit); }
+/* What moved: one line, collapsed by default; the whole line is the button. */
+.suggestion-team-grid .sg-moved { margin-top:8px; padding-top:8px; border-top:1px solid var(--sg-line); }
+.suggestion-team-grid .sg-moved-line { display:flex; align-items:center; gap:8px; width:100%; min-height:32px; padding:0 6px 0 2px; border:0; border-radius:8px; background:transparent; box-shadow:none; color:inherit; font:inherit; font-size:calc(12px * var(--site-font-scale,1)); text-align:left; white-space:nowrap; overflow:hidden; cursor:pointer; }
+.suggestion-team-grid .sg-moved-line:hover { background:var(--theme-soft,#f7f8f9); }
+.suggestion-team-grid .sg-moved-line:focus-visible { outline:2px solid var(--sc-ring,#0c66e4); outline-offset:1px; }
+.suggestion-team-grid .sg-moved-line strong { flex:none; font-size:calc(13px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-chevron { flex:none; width:16px; height:16px; color:var(--sg-muted); transition:transform .2s; }
+.suggestion-team-grid .sg-moved-line[aria-expanded="true"] .sg-chevron { transform:rotate(180deg); }
+.suggestion-team-grid .sg-sep { flex:none; width:1px; height:16px; background:var(--sg-line); }
+.suggestion-team-grid .sg-pill { flex:none; display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border:1px solid var(--sg-line); border-radius:999px; background:var(--theme-soft,#f7f8f9); font-variant-numeric:tabular-nums; }
+.suggestion-team-grid .sg-pill.is-prio { border-color:#cce0ff; background:#e9f2ff; color:#0055cc; font-weight:600; }
+.suggestion-team-grid .sg-pill.is-good { border-color:#baf3db; background:#dcfff1; color:var(--sg-left); font-weight:700; }
+.suggestion-team-grid .sg-pill.is-bad { border-color:#ffd5d2; background:#ffeceb; color:#ae2e24; font-weight:700; }
+.suggestion-team-grid .sg-muted { flex:none; color:var(--sg-muted); }
+.suggestion-team-grid .sg-grow { flex:1; }
+.suggestion-team-grid .sg-moves { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; margin:8px 0 0; padding:0; list-style:none; font-size:calc(12px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-moves[hidden] { display:none; }
+.suggestion-team-grid .sg-moves li { display:grid; grid-template-columns:1fr auto; gap:2px 8px; padding:8px 10px; border:1px solid var(--sg-line); border-radius:8px; outline:none; }
+.suggestion-team-grid .sg-moves li:hover, .suggestion-team-grid .sg-moves li:focus-visible { border-color:#0c66e4; background:color-mix(in srgb,#0c66e4 5%,transparent); }
+.suggestion-team-grid .sg-moves li.is-empty { grid-column:1/-1; border-style:dashed; color:var(--sg-muted); }
+.suggestion-team-grid .sg-move-key { font-weight:700; }
+.suggestion-team-grid .sg-move-hours { color:var(--sg-muted); font-variant-numeric:tabular-nums; }
+.suggestion-team-grid .sg-move-path { grid-column:1/-1; font-size:calc(13px * var(--site-font-scale,1)); }
+.suggestion-team-grid .sg-move-path .is-from { color:var(--sg-left); font-weight:700; }
+.suggestion-team-grid .sg-move-path .is-to { color:var(--sg-arrived); font-weight:700; }
+.suggestion-team-grid .sg-move-why { grid-column:1/-1; color:var(--sg-muted); overflow-wrap:anywhere; }
+html[data-theme="dark"] .suggestion-team-grid .sg-pill.is-prio { border-color:#09326c; background:#1c2b41; color:#85b8ff; }
+html[data-theme="dark"] .suggestion-team-grid .sg-pill.is-good { border-color:#164b35; background:#1c3329; color:#7ee2b8; }
+html[data-theme="dark"] .suggestion-team-grid .sg-pill.is-bad { border-color:#5d1f1a; background:#3a1d1a; color:#fd9891; }
+/* The strip above the table scrolls inside (planning-strip.css); give the grid a little more room. */
+@media (min-width:700px) {
+  :root:not(#ps):not(#ps):not(#sg) body.suggestion-mode:not(.stories-focus) .planning-side:has(.suggestion-team-grid) { max-height:min(55dvh, 420px); }
+}
+/* In a narrow panel, repeat the stage labels alongside each team's values. */
+@container team-grid (max-width: 590px) {
+  .suggestion-team-grid-table, .suggestion-team-grid-table tbody { display:block; }
+  .suggestion-team-grid-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .suggestion-team-grid-table tbody tr { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 90px),1fr)); }
+  .suggestion-team-grid-table th[scope="row"], .suggestion-team-grid-table tr.sg-waiting td { grid-column:1/-1; }
+  .suggestion-team-grid-table th[scope="row"] { display:flex; flex-wrap:wrap; gap:0 6px; }
+  .suggestion-team-grid-table td.sg-cell::before { content:attr(data-stage); display:block; font-weight:600; margin-bottom:4px; }
+}
+body.planning-sidebar-layout .suggestion-team-grid .sg-head { flex-direction:column; align-items:flex-start; }
+/* The plan is calculating in the worker (stage-plan-hints.js stagePlanBusy). */
+.suggestion-sidebar .suggestion-calculating { margin:7px 0 0; color:var(--stage-plan-muted); font-size:calc(12px * var(--site-font-scale,1)); line-height:1.5; }
+.suggestion-sidebar .suggestion-calculating[hidden] { display:none; }
+/* Until the whole basket is read from Jira and its plan calculated, one row says so instead of the team rows. */
+.suggestion-team-grid-table tr.sg-waiting td { padding:14px 8px; color:var(--sg-muted); white-space:normal; }

@@ -1,0 +1,54 @@
+/* Capacity vs planned line chart (capacity-line.js). Series hues are validated categorical slots 1-2
+ * (blue, orange; CVD ΔE 24.7 light / passes dark); over-capacity uses the reserved critical status red
+ * and is also labelled in the legend and tooltip, never color alone. */
+.cap-line {
+  --cl-s1: #2a78d6; --cl-s2: #eb6834; --cl-over: #d03b3b;
+  --cl-grid: #e1e0d9; --cl-base: #c3c2b7;
+  --cl-ink: var(--ui-foreground, var(--theme-ink, #0b0b0b));
+  --cl-muted: var(--ui-muted-foreground, var(--theme-muted, #737373));
+  --cl-surface: var(--ui-card, var(--theme-surface, #fff));
+  --cl-border: var(--ui-border, var(--theme-line, #e5e5e5));
+  --cl-muted-bg: var(--ui-muted, var(--theme-soft, #f5f5f5));
+  margin: 4px 0 16px;
+}
+html[data-theme="dark"] .cap-line { --cl-s1: #3987e5; --cl-s2: #d95926; --cl-over: #e66767; --cl-grid: #2c2c2a; --cl-base: #383835; }
+.cap-line-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
+.cap-line-tabs { display: inline-flex; height: 32px; padding: 3px; gap: 0; border-radius: 8px; background: var(--cl-muted-bg); box-sizing: border-box; }
+html:not(#cl):not(#cl) .cap-line-tabs > button {
+  height: 100%; min-height: 0; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; box-shadow: none;
+  color: color-mix(in srgb, var(--cl-ink) 60%, transparent); font-size: calc(12.5px * var(--site-font-scale, 1)); font-weight: 500; cursor: pointer;
+}
+html:not(#cl):not(#cl) .cap-line-tabs > button:hover { color: var(--cl-ink); background: transparent; }
+html:not(#cl):not(#cl) .cap-line-tabs > button[aria-pressed="true"] { background: var(--cl-surface); color: var(--cl-ink); box-shadow: 0 1px 3px #0000001a, 0 1px 2px -1px #0000001a; }
+.cap-line-tabs > button:focus-visible { outline: 2px solid var(--cl-s1); outline-offset: 1px; }
+.cap-line-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-inline-start: auto; font-size: calc(12px * var(--site-font-scale, 1)); color: var(--cl-muted); }
+.cap-line-legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cap-line-key-solid { width: 16px; height: 2px; border-radius: 1px; }
+.cap-line-key-dash { width: 16px; height: 0; border-top: 2px dashed; }
+.cap-line-key-over { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--cl-over); box-sizing: border-box; }
+.cap-line-plot { position: relative; width: 100%; min-height: 260px; overflow-x:auto; overscroll-behavior-x:contain; }
+.cap-line-svg { display: block; overflow: visible; }
+.cap-line-grid { stroke: var(--cl-grid); stroke-width: 1; }
+.cap-line-base { stroke: var(--cl-base); stroke-width: 1; }
+.cap-line-tick, .cap-line-xsub { fill: var(--cl-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.cap-line-xlabel { fill: var(--cl-ink); font-size: 12px; font-weight: 500; }
+.cap-line-planned { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cap-line-capacity { fill: none; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; opacity: .75; }
+.cap-line-dot { stroke: var(--cl-surface); stroke-width: 2; }
+.cap-line-over { fill: none; stroke: var(--cl-over); stroke-width: 2; }
+.cap-line-cross { stroke: var(--cl-base); stroke-width: 1; }
+.cap-line-hit { fill: transparent; cursor: crosshair; }
+.cap-line-tip {
+  position: absolute; z-index: 5; min-width: min(220px,calc(100% - 16px)); max-width:calc(100% - 16px); box-sizing:border-box; padding: 8px 10px; border: 1px solid var(--cl-border); border-radius: 8px;
+  background: var(--cl-surface); color: var(--cl-ink); box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+  font-size: calc(12px * var(--site-font-scale, 1)); pointer-events: none;
+}
+.cap-line-tip[hidden] { display: none; }
+.cap-line-tip-head { margin-bottom: 6px; font-weight: 600; }
+.cap-line-tip-row { display: grid; grid-template-columns: 10px auto 1fr; align-items: center; gap: 2px 8px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.cap-line-tip-row > i { width: 10px; height: 10px; border-radius: 2px; }
+.cap-line-tip-row > span:first-of-type { text-align: end; color: var(--cl-ink); }
+.cap-line-tip-row > :is(.cap-line-tip-over, .cap-line-tip-spare) { grid-column: 2 / -1; font-size: calc(11px * var(--site-font-scale, 1)); }
+.cap-line-tip-over { color: var(--cl-over); font-weight: 600; }
+.cap-line-tip-over::before { content: "▲ "; }
+.cap-line-tip-spare { color: var(--cl-muted); }

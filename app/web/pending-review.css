@@ -1,0 +1,127 @@
+/* Pending changes use the existing private projection and shared story table. */
+#pending-review .pending-review-table { width:100%; }
+#pending-review .pending-review-table td { vertical-align:middle; }
+#pending-review .pending-change-row { cursor:pointer; }
+#pending-review .pending-change-row:hover > td { background:color-mix(in srgb,var(--theme-primary,#286ce5) 5%,transparent); }
+#pending-review .pending-review-table .pending-jump { display:inline-flex;align-items:center;gap:10px;min-height:34px;height:auto;white-space:normal;margin:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:inherit;box-shadow:none;font:inherit;line-height:1.5;text-align:left;cursor:pointer;text-decoration:none; }
+#pending-review .pending-review-table .pending-jump:hover { background:color-mix(in srgb,var(--theme-primary,#286ce5) 7%,transparent); }
+#pending-review .pending-review-table .pending-jump:focus-visible { outline:2px solid var(--theme-primary,#286ce5);outline-offset:2px; }
+#pending-review .pending-review-table .pending-story-link { color:var(--theme-primary,#286ce5);font-weight:600;white-space:nowrap; }
+#pending-review .pending-review-table .pending-change-values { display:flex;flex-wrap:wrap;width:100%;gap:4px 12px; }
+/* Stages: up to four changes share one row, so each is two short lines (From over To) instead of a wrapped strip. */
+#pending-review .pending-stage-table .pending-change-values { flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:1px; }
+#pending-review .pending-stage-table .pending-change-values :is(.pending-before,.pending-after) { flex-direction:row;align-items:baseline;gap:6px;white-space:nowrap; }
+#pending-review .pending-stage-table .pending-change-values small { min-width:2.7em; }
+#pending-review .pending-stage-table .pending-change-arrow { display:none; }
+/* Four unwrapped stage columns can be wider than the panel on a tablet or a phone. The Cancel column then stays at
+   the panel's right edge instead of scrolling out of reach. */
+#pending-review .pending-stage-table thead th:last-child,
+#pending-review .pending-stage-table .pending-change-row > td:last-child { position:sticky; right:0; z-index:1; }
+#pending-review .pending-stage-table .pending-change-row > td:last-child { background:var(--theme-surface,#fff); }
+#pending-review .pending-stage-table .pending-change-row:hover > td:last-child { background:color-mix(in srgb,var(--theme-primary,#286ce5) 5%,var(--theme-surface,#fff)); }
+.pending-change-values :is(.pending-before,.pending-after) { display:flex;flex-direction:column;gap:2px;min-width:64px;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap; }
+/* On a phone the narrower blocks keep the Cancel button of a field edit inside the panel. */
+@media (max-width:600px) { .pending-change-values :is(.pending-before,.pending-after) { min-width:45px; } }
+.pending-change-values small { color:var(--theme-muted,#6b7c96);font-size:.76em;font-weight:500; }
+.pending-change-values .pending-before > span { color:var(--theme-muted,#697586); }
+.pending-change-values .pending-after > strong { color:var(--theme-ink,#16263e);font-weight:650; }
+.pending-change-arrow { align-self:center;color:var(--theme-primary,#286ce5);font-size:18px; }
+html[data-theme="dark"] .pending-change-values .pending-after > strong { color:#e8f2ff; }
+html:not(#pending-theme) table.stories tr.pending-jump-row > td { background-color:#fff5ce!important;box-shadow:inset 0 1px #e4b75d,inset 0 -1px #e4b75d; }
+html:not(#pending-theme) table.stories tr.pending-jump-row > td.pending-jump-field { outline:2px solid #4386e9;outline-offset:-3px;box-shadow:inset 0 0 0 3px #4386e91a; }
+html[data-theme="dark"]:not(#pending-theme) table.stories tr.pending-jump-row > td { background-color:#3a3420!important;box-shadow:inset 0 1px #8e7536,inset 0 -1px #8e7536; }
+
+/* Compact pending-review disclosure; native details keeps keyboard/expanded behavior. */
+html:not(#pending-compact):not(#pending-compact) #pending-review > summary {
+ display:inline-flex; width:fit-content; max-width:100%; align-items:center; gap:6px;
+ min-height:28px; margin:0; padding:3px 8px; list-style:none;
+ border:1px solid var(--tb-line,#e2e8f0); border-radius:7px;
+ background:var(--tb-surface,var(--theme-surface,#fff)); color:var(--tb-ink,var(--theme-ink,#23334c));
+ font-size:calc(12px * var(--site-font-scale,1)); font-weight:600; line-height:1.25; cursor:pointer;
+}
+html:not(#pending-compact):not(#pending-compact) #pending-review > summary::before,
+html:not(#pending-compact):not(#pending-compact) #pending-review > summary::after { content:none; display:none; }
+#pending-review > summary::marker { content:""; }
+#pending-review > summary::-webkit-details-marker { display:none; }
+html:not(#pending-compact):not(#pending-compact) #pending-review > summary:hover { border-color:var(--tb-primary,#2563eb); background:var(--tb-soft,#f1f5f9); }
+html:not(#pending-compact):not(#pending-compact) #pending-review > summary:focus-visible { outline:2px solid var(--tb-primary,#2563eb); outline-offset:2px; }
+.pending-review-count { display:inline-grid; place-items:center; min-width:18px; min-height:18px; padding:0 4px; border-radius:5px; background:var(--tb-soft,#edf3ff); color:var(--tb-primary,#2563eb); }
+#pending-review > summary .pending-review-chevron { transition:transform .22s cubic-bezier(.16,1,.3,1); }
+#pending-review[open] > summary .pending-review-chevron { transform:rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { #pending-review > summary .pending-review-chevron { transition:none; } }
+
+/* Header review overlays the page instead of reserving a row above capacity. */
+html:not(#pending-compact):not(#pending-compact) .tb-sync #pending-review {
+ position:static; flex:none; margin:0; padding:0; border:0; background:transparent;
+}
+html:not(#pending-compact):not(#pending-compact) .tb-sync #pending-review > summary {
+ box-sizing:border-box; height:28px; min-height:28px; padding:3px 7px; white-space:nowrap;
+}
+html:not(#pending-compact):not(#pending-compact) .tb-sync .pending-review-panel {
+ position:fixed; left:var(--pending-review-left,16px); top:var(--pending-review-top,60px); z-index:200;
+ width:min(900px,calc(100vw - 32px)); box-sizing:border-box;
+ max-height:calc(100dvh - var(--pending-review-top,60px) - 16px); overflow:auto; overscroll-behavior:contain;
+ padding:12px; border:1px solid var(--tb-line,#e2e8f0); border-radius:10px;
+ background:var(--tb-surface,#fff); color:var(--tb-ink,#23334c); box-shadow:0 12px 32px #10203a26;
+ white-space:normal; font-size:calc(13px * var(--site-font-scale,1));
+ transform-origin:top right;
+}
+html:not(#pending-compact):not(#pending-compact) .tb-sync #pending-review[open] > .pending-review-panel {
+ animation:pi-menu-fade .12s ease-out backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+ html:not(#pending-compact):not(#pending-compact) .tb-sync #pending-review[open] > .pending-review-panel {
+  animation:pi-menu-fade .16s ease-out backwards, pi-menu-glide .24s cubic-bezier(.16,1,.3,1) backwards;
+ }
+}
+.tb-sync .pending-review-panel .pending-heading { margin:4px 0 8px; }
+.tb-sync .pending-review-panel .table-scroll + .pending-heading { margin-top:16px; }
+
+body.rto-toolbar .tb-sync { min-width:0; max-width:100%; }
+body.rto-toolbar .tb-sync > .jira-sync-control { max-width:100%; flex-wrap:wrap; }
+
+/* A draft the server will not apply as it stands (private_drafts.py): the reason is written beside the change. */
+#pending-review .pending-conflict { display:block; min-width:22ch; margin-top:4px; color:var(--sp-tone-danger-fg,#c8231f); font-size:.92em; font-weight:500; line-height:1.45; white-space:normal; }
+#pending-review .pending-conflict strong { font-weight:700; }
+/* A conflicting stage draft: the reason is a line of its own under the row, so the row's Cancel button stays in view.
+   The line stays put when the stages table scrolls sideways on a narrow screen. */
+#pending-review .pending-change-row:has(+ .pending-conflict-row) td { border-bottom:0; padding-bottom:2px; }
+#pending-review .pending-conflict-row td { padding-top:0; }
+#pending-review .pending-conflict-row .pending-conflict { display:inline-block; position:sticky; left:12px; min-width:0; max-width:min(78ch,calc(100vw - 84px)); margin-top:0; }
+html[data-theme="dark"] #pending-review .pending-conflict { color:#ffb4ae; }
+
+/* Review Jira updates (applyReviewHtml in stage-sync.js): the changes first, Jira's request estimate last. */
+dialog#modal:has(.apply-review) { width:720px; }
+.apply-review { display:grid; gap:12px; min-width:0; }
+.apply-review p { margin:0; line-height:1.5; }
+.apply-review-lead strong { font-weight:650; }
+.apply-review :is(.apply-review-more,.apply-review-load) { color:var(--theme-muted,#5d6f8a); }
+.apply-review-load { font-size:.92em; }
+.apply-review-scroll { max-height:min(46vh,420px); overflow:auto; border:1px solid var(--theme-line,#dce5f2); border-radius:8px; }
+.apply-review-scroll:focus-visible { outline:2px solid var(--theme-primary,#286ce5); outline-offset:2px; }
+.apply-review .apply-review-table { margin:0; }
+.apply-review .apply-review-table :is(th,td) { padding:7px 10px; border-top:1px solid var(--theme-line,#e5ecf5); text-align:left; vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+.apply-review .apply-review-table thead th { position:sticky; top:0; z-index:1; border-top:0; font-size:.92em; }
+/* Each story heads its own changes: key, then title. */
+.apply-review .apply-review-table .apply-review-story th { font-weight:600; }
+.apply-review-key { margin-inline-end:8px; white-space:nowrap; }
+.apply-review-summary { color:var(--theme-muted,#5d6f8a); font-weight:400; }
+.apply-review .apply-review-table td:first-child { width:34%; padding-inline-start:22px; }
+.apply-review .apply-review-table td:not(:first-child) { min-width:8ch; }
+.apply-review .apply-review-table tbody tr + tr + tr > td { border-top-style:dashed; }
+.apply-review .apply-review-table .apply-review-from { color:var(--theme-muted,#5d6f8a); }
+.apply-review .apply-review-table .apply-review-to strong { font-weight:650; }
+
+/* Last apply results (applyResultsPanel): each issue's outcome is a word in a tag; the tone only repeats it. */
+.apply-results .batch-results { margin:8px 0 0; padding-left:0; list-style:none; }
+.apply-result { padding:1px 0; overflow-wrap:anywhere; }
+.apply-result .apply-status {
+ display:inline-block; margin-inline:4px 2px; padding:0 7px; border:1px solid var(--tone-border); border-radius:6px;
+ background:var(--tone-bg); color:var(--tone-fg); font-weight:650; line-height:1.55; white-space:nowrap;
+ --tone-fg:var(--sp-tone-neutral-fg,#4b5a70); --tone-bg:var(--sp-tone-neutral-bg,#eef2f7); --tone-border:var(--sp-tone-neutral-border,#d6dde8);
+}
+.apply-result.is-applied .apply-status { --tone-fg:var(--sp-tone-success-fg,#137a45); --tone-bg:var(--sp-tone-success-bg,#e2f6ea); --tone-border:var(--sp-tone-success-border,#9ed8b5); }
+.apply-result:is(.is-conflict,.is-not-sent) .apply-status { --tone-fg:var(--sp-tone-danger-fg,#c8231f); --tone-bg:var(--sp-tone-danger-bg,#ffe7e5); --tone-border:var(--sp-tone-danger-border,#f5aaa5); }
+.apply-result.is-unconfirmed .apply-status { --tone-fg:var(--sp-tone-waiting-fg,#a14a00); --tone-bg:var(--sp-tone-waiting-bg,#fff1dc); --tone-border:var(--sp-tone-waiting-border,#f5c78a); }
+.apply-result.is-checked .apply-status { --tone-fg:var(--sp-tone-info-fg,#0b5fd9); --tone-bg:var(--sp-tone-info-bg,#e7f0ff); --tone-border:var(--sp-tone-info-border,#b9d3fb); }
+.apply-result .apply-check { min-height:24px; margin-inline-start:6px; padding:1px 9px; font-size:inherit; font-weight:600; line-height:1.5; }

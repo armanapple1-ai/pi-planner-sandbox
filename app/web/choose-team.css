@@ -1,0 +1,52 @@
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top right,#173f67,transparent 65%),#0b1220;color:#eef5ff;font:calc(16px * var(--site-font-scale, 1))/1.6 system-ui,sans-serif;padding:28px}main{width:min(100%,650px);padding:clamp(24px,5vw,56px);border:1px solid #ffffff22;border-radius:28px;background:#101e30dd;box-shadow:0 24px 90px #0004}a{color:#8bbcff}h1{font-size:clamp(calc(28px * var(--site-font-scale, 1)),4vw,calc(40px * var(--site-font-scale, 1)));line-height:1.2;margin:32px 0 28px}p{color:#b6c5d9}.eyebrow{font-size:calc(12px * var(--site-font-scale, 1));letter-spacing:.18em;margin-top:36px}label{display:block;margin-bottom:8px}select,button{width:100%;font:inherit;border-radius:12px;padding:14px;margin-bottom:16px}select{background:#152a42;color:white;border:1px solid #547496}button{background:#0874ff;color:white;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:wait}ol{padding-left:24px;color:#aabbd0}li{padding:5px}li[data-state=done]{color:#90dfad}li[data-state=loading]{color:white;font-weight:600}#team-status{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #acd2ff;outline-offset:3px}
+li[data-state=skipped]{color:#f5c78a}li[data-state=skipped]::after{content:" — skipped";font-weight:400}
+/* Blocking error banner: what stopped loading, which stories, and how to fix them in Jira. */
+.team-alert{margin:8px 0 16px;padding:16px 18px;border:1px solid #f0717a66;border-left:4px solid #f0717a;border-radius:14px;background:#3a141c;color:#ffe4e6;animation:team-alert-in .25s ease-out}
+.team-alert[hidden]{display:none}
+.team-alert-head{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.team-alert-head strong{font-size:calc(16px * var(--site-font-scale, 1));color:#fff}
+.team-alert-head strong::before{content:"⚠";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#f0717a;color:#3a141c;font-size:calc(13px * var(--site-font-scale, 1));vertical-align:1px}
+.team-alert-head span,.team-alert p{color:#fecdd3;font-size:calc(14px * var(--site-font-scale, 1));margin:0}
+.team-alert section{margin-top:14px;padding-top:12px;border-top:1px solid #f0717a33}
+.team-alert h3{margin:0 0 4px;font-size:calc(14px * var(--site-font-scale, 1));color:#fff}
+.team-alert h3 small{display:inline-block;min-width:22px;padding:0 7px;margin-left:6px;border-radius:999px;background:#f0717a33;color:#ffe4e6;font-size:calc(12px * var(--site-font-scale, 1));text-align:center}
+.team-alert ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.team-alert li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 10px;border-radius:8px;background:#ffffff0d;font-size:calc(13px * var(--site-font-scale, 1))}
+.team-alert li a{color:#fff;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.team-alert li span{color:#fecdd3}
+.team-alert .more{color:#fda4af;font-size:calc(12.5px * var(--site-font-scale, 1))}
+.team-alert-actions{margin-top:14px}
+.team-alert-actions button{width:auto;margin:0;padding:9px 16px;background:#f0717a;color:#2a0d13;font-weight:700}
+@keyframes team-alert-in{from{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.team-alert{animation:none}}
+/* Team field: pick and search in one box, styled like the Basket select. */
+.team-combo{position:relative;margin-bottom:6px}
+#team-combo{width:100%;font:inherit;border-radius:12px;padding:14px 42px 14px 14px;background:#152a42;color:#fff;border:1px solid #547496;cursor:pointer}
+#team-combo:focus{cursor:text;border-color:#8bbcff;outline:none;box-shadow:0 0 0 3px #8bbcff33}
+#team-combo::placeholder{color:#9fb3cc}
+#team-combo:disabled{opacity:.6;cursor:wait}
+.team-combo-chevron{position:absolute;right:16px;top:50%;transform:translateY(-62%);color:#9fb3cc;pointer-events:none;font-size:calc(18px * var(--site-font-scale, 1))}
+#team-options{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:280px;overflow:auto;margin:0;padding:6px;list-style:none;background:#13263d;border:1px solid #547496;border-radius:12px;box-shadow:0 18px 48px #0007}
+#team-options[hidden]{display:none}
+#team-options li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;cursor:pointer;color:#dbe8f7}
+#team-options li .team-combo-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#team-options li.is-active,#team-options li:hover{background:#21406a;color:#fff}
+#team-options li[aria-selected=true]{font-weight:700}
+#team-options li[aria-selected=true]::after{content:"✓";margin-inline-start:2px;color:#8bbcff}
+#team-options .team-combo-empty{cursor:default;color:#9fb3cc}
+#team-options .team-combo-empty:hover{background:none}
+.team-search-status{min-height:1.2em;margin:0 0 8px;font-size:calc(13px * var(--site-font-scale, 1));color:#8bbcff}
+
+/* Sandbox mode (choose-team.html?sandbox=1). */
+.sv-sandbox-chip { margin-inline-start:10px; font-size:calc(12px * var(--site-font-scale, 1)); font-weight:600; color:#1c3042; background:#ffd479; padding:3px 9px; border-radius:999px; }
+#team-options:not([hidden]){transform-origin:top;animation:ct-menu-fade .12s ease-out backwards}
+@keyframes ct-menu-fade{from{opacity:0}to{opacity:1}}
+@keyframes ct-menu-glide{from{transform:translate3d(0,-8px,0) scale(.95)}to{transform:translate3d(0,0,0) scale(1)}}
+@media (prefers-reduced-motion: no-preference){#team-options:not([hidden]){animation:ct-menu-fade .16s ease-out backwards,ct-menu-glide .24s cubic-bezier(.16,1,.3,1) backwards}}
+#team-options li.team-combo-group{pointer-events:none;cursor:default;background:none;color:inherit;opacity:.75;font-size:calc(11px * var(--site-font-scale, 1));font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px 4px}
+#team-options li.team-combo-group.is-line-heading{opacity:1;text-transform:none;letter-spacing:0;font-size:calc(12px * var(--site-font-scale, 1));padding:10px 12px 4px}
+#team-options li.team-combo-group .team-combo-count{margin-inline-start:auto;font-size:calc(11px * var(--site-font-scale, 1));font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+/* Simple layout: no intro text; loading steps appear only after Start planning. */
+#load-steps[hidden]{display:none}#team-status:empty{display:none}
+
+#load-steps li[data-state=error]{color:#dc3545;font-weight:600}

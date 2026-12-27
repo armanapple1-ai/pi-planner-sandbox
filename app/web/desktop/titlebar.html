@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PI Planner title bar</title>
+<link rel="stylesheet" href="/desktop/titlebar.css?v=20261226-jarvis">
+<script src="/org-config.js"></script></head>
+<body>
+<header class="tb" id="tb">
+  <div class="tb-app" id="tb-app">
+    <span class="tb-logo" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M12 3 21 12 12 21 3 12Z"/></svg></span>
+    <div class="tb-switcher" id="tb-switcher" role="tablist" aria-label="Workspace" hidden>
+      <button type="button" class="tb-switch-pill" id="tb-switch-planner" role="tab" aria-selected="true">PI Planner</button>
+      <button type="button" class="tb-switch-pill" id="tb-switch-jarvis" role="tab" aria-selected="false">Jarvis<span class="tb-pill-badge" id="tb-jarvis-badge" hidden></span></button>
+    </div>
+    <span class="tb-name" id="tb-name">PI Planner</span>
+    <span class="tb-sep" id="tb-sep" aria-hidden="true">/</span>
+    <span class="tb-screen" id="tb-screen"></span>
+    <span class="tb-badge" id="tb-presenter-badge" hidden>Presenter</span>
+  </div>
+  <div class="tb-drag"></div>
+  <form class="tb-find" id="tb-find" role="search" hidden>
+    <input id="tb-find-text" type="search" placeholder="Find on page" aria-label="Find on page" autocomplete="off" spellcheck="false">
+    <span class="tb-find-count" id="tb-find-count" aria-live="polite"></span>
+    <button type="button" class="tb-icon" id="tb-find-prev" aria-label="Previous match"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" class="tb-icon" id="tb-find-next" aria-label="Next match"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" class="tb-icon" id="tb-find-close" aria-label="Close find"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </form>
+  <div class="tb-jarvis-status" id="tb-jarvis-status" hidden>
+    <span class="tb-dot" id="tb-jarvis-dot" aria-hidden="true"></span>
+    <span id="tb-jarvis-summary"></span>
+  </div>
+  <div class="tb-jira" id="tb-jira" hidden>
+    <span class="tb-dot" aria-hidden="true"></span>
+    <span id="tb-account"></span>
+    <span class="tb-sep" aria-hidden="true">·</span>
+    <span id="tb-refreshed"></span>
+  </div>
+  <button type="button" class="tb-edits" id="tb-edits" hidden title="Open your unapplied edits on Planning">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span id="tb-edits-text"></span>
+  </button>
+  <button type="button" class="tb-button" id="tb-signin" hidden>Sign in</button>
+  <button type="button" class="tb-follow" id="tb-follow" hidden title="Reload this window when a change is saved in any PI Planner window">
+    <span class="tb-dot" aria-hidden="true"></span><span id="tb-follow-text"></span>
+  </button>
+  <button type="button" class="tb-button" id="tb-display" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg>
+    <span id="tb-display-text">Show on…</span>
+  </button>
+  <span class="tb-zoom" id="tb-zoom" hidden>
+    <button type="button" class="tb-icon" id="tb-zoom-out" aria-label="Zoom out">−</button>
+    <span id="tb-zoom-value">150%</span>
+    <button type="button" class="tb-icon" id="tb-zoom-in" aria-label="Zoom in">+</button>
+  </span>
+  <button type="button" class="tb-button tb-quick" id="tb-quick" title="Find a story from any app">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    Quick find<kbd id="tb-quick-key" hidden></kbd>
+  </button>
+  <button type="button" class="tb-square" id="tb-popout" aria-label="Pop out this screen" title="Pop out this screen">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+  </button>
+  <button type="button" class="tb-button" id="tb-pin" aria-pressed="false" title="Keep this window above other apps" hidden>Always on top</button>
+  <button type="button" class="tb-square" id="tb-presenter" aria-label="Presenter mode" title="Presenter mode: large text, follows live edits">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg>
+  </button>
+  <div class="tb-controls" aria-hidden="true"></div>
+</header>
+<script src="/desktop/titlebar-model.js?v=20261226-jarvis"></script>
+<script src="/desktop/titlebar.js?v=20261226-jarvis"></script>
+</body>
+</html>

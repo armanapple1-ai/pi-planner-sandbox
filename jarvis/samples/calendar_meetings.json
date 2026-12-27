@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mtg_daily_standup",
+    "subject": "Daily Standup",
+    "start_utc": "2026-12-23T05:30:00+00:00",
+    "end_utc": "2026-12-23T05:45:00+00:00",
+    "timezone": "Asia/Tehran",
+    "location": "Teams / Room 2",
+    "organizer": "scrum.lead@example.invalid",
+    "attendees": ["ali.rezaei@example.invalid", "mina.rahimi@example.invalid", "sara.ahmadi@example.invalid"],
+    "cancelled": false,
+    "related_jira_keys": ["DEV-1004", "FWK-1024"]
+  },
+  {
+    "id": "mtg_framework_planning",
+    "subject": "Framework Planning Meeting",
+    "start_utc": "2026-12-23T06:30:00+00:00",
+    "end_utc": "2026-12-23T08:00:00+00:00",
+    "timezone": "Asia/Tehran",
+    "location": "Conference Room A",
+    "organizer": "mina.rahimi@example.invalid",
+    "attendees": ["scrum.lead@example.invalid", "ali.rezaei@example.invalid", "omid.farhadi@example.invalid"],
+    "cancelled": false,
+    "related_jira_keys": ["FWK-1024", "FWK-1025", "DEV-1004"]
+  },
+  {
+    "id": "mtg_architecture_sync",
+    "subject": "همگام‌سازی معماری و کشینگ (DEV-1004)",
+    "start_utc": "2026-12-27T07:30:00+00:00",
+    "end_utc": "2026-12-27T08:30:00+00:00",
+    "timezone": "Asia/Tehran",
+    "location": "Conference Room B",
+    "organizer": "omid.farhadi@example.invalid",
+    "attendees": ["scrum.lead@example.invalid", "sara.ahmadi@example.invalid", "neda.nouri@example.invalid"],
+    "cancelled": false,
+    "related_jira_keys": ["DEV-1004", "DEV-1005"]
+  },
+  {
+    "id": "mtg_sprint_review",
+    "subject": "Sprint Review 2026-S14",
+    "start_utc": "2027-01-03T10:30:00+00:00",
+    "end_utc": "2027-01-03T12:00:00+00:00",
+    "timezone": "Asia/Tehran",
+    "location": "Main Auditorium",
+    "organizer": "scrum.lead@example.invalid",
+    "attendees": ["ali.rezaei@example.invalid", "mina.rahimi@example.invalid", "sara.ahmadi@example.invalid", "neda.nouri@example.invalid"],
+    "cancelled": false,
+    "related_jira_keys": ["DEV-1004", "DEV-1006", "FWK-1024"]
+  }
+]

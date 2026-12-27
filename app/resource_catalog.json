@@ -1,0 +1,86 @@
+[
+  {
+    "PUT Key": "DEV-1001",
+    "Related Teams": "team-Framework",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Platform"
+  },
+  {
+    "PUT Key": "DEV-1002",
+    "Related Teams": "team-A-Platform",
+    "Basket": 2603,
+    "Type": "Analysis",
+    "Line": "Platform"
+  },
+  {
+    "PUT Key": "DEV-1003",
+    "Related Teams": "team-PlatformTest",
+    "Basket": 2603,
+    "Type": "Functional Test",
+    "Line": "Platform"
+  },
+  {
+    "PUT Key": "DEV-1004",
+    "Related Teams": "team-Payments",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Payments"
+  },
+  {
+    "PUT Key": "DEV-1005",
+    "Related Teams": "team-A-Payments",
+    "Basket": 2603,
+    "Type": "Analysis",
+    "Line": "Payments"
+  },
+  {
+    "PUT Key": "DEV-1006",
+    "Related Teams": "team-PaymentsTest",
+    "Basket": 2603,
+    "Type": "Functional Test",
+    "Line": "Payments"
+  },
+  {
+    "PUT Key": "DEV-1007",
+    "Related Teams": "team-WebPortal",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Channels"
+  },
+  {
+    "PUT Key": "DEV-1008",
+    "Related Teams": "team-MobileApp",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Channels"
+  },
+  {
+    "PUT Key": "DEV-1009",
+    "Related Teams": "team-ApiGateway",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Channels"
+  },
+  {
+    "PUT Key": "DEV-1010",
+    "Related Teams": "team-BackOffice",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Channels"
+  },
+  {
+    "PUT Key": "DEV-1011",
+    "Related Teams": "team-Analytics",
+    "Basket": 2603,
+    "Type": "Dev",
+    "Line": "Data"
+  },
+  {
+    "PUT Key": "DEV-1012",
+    "Related Teams": "team-DataTest",
+    "Basket": 2603,
+    "Type": "Functional Test",
+    "Line": "Data"
+  }
+]

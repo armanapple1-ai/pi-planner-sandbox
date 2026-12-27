@@ -1,0 +1,32 @@
+/* PI Planner Desktop settings window (Modern colours, as in the mockup). */
+* { box-sizing: border-box; }
+body { margin: 0; background: #FAFAFA; color: #0A0A0A; font: 13px/1.45 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.ds { max-width: 880px; margin: 0 auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 16px; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; }
+h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.ds-lead { margin: 4px 0 0; color: #737373; }
+.ds-card { background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 10px; padding: 14px 18px 4px; }
+.ds-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ds-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #F0F0F0; }
+.ds-card > h2 + .ds-row, .ds-card-head + .ds-row { margin-top: 8px; }
+.ds-label { font-weight: 500; }
+.ds-help { color: #737373; font-size: 12px; }
+.ds-inline { display: flex; align-items: center; gap: 8px; }
+.ds-segment { display: flex; border: 1px solid #E5E5E5; border-radius: 8px; padding: 2px; gap: 2px; }
+.ds-segment input { position: absolute; opacity: 0; pointer-events: none; }
+.ds-segment span { display: block; padding: 5px 12px; border-radius: 6px; font-weight: 500; font-size: 12px; cursor: pointer; color: #404040; }
+.ds-segment input:checked + span { background: #0A0A0A; color: #FFFFFF; }
+.ds-segment input:focus-visible + span { outline: 2px solid #0A66E0; outline-offset: 1px; }
+.ds-switch { appearance: none; flex: none; width: 36px; height: 20px; border-radius: 999px; background: #D4D4D4; position: relative; cursor: pointer; margin: 0; transition: background 120ms; }
+.ds-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; transition: left 120ms; }
+.ds-switch:checked { background: #0A66E0; }
+.ds-switch:checked::after { left: 18px; }
+.ds-switch:focus-visible { outline: 2px solid #0A66E0; outline-offset: 2px; }
+kbd { font: 500 12px/1 inherit; font-family: inherit; border: 1px solid #D4D4D4; border-radius: 5px; padding: 5px 8px; background: #FAFAFA; white-space: nowrap; }
+kbd.ds-recording { border-color: #0A66E0; color: #0A66E0; }
+.ds-button, .ds-select { height: 30px; padding: 0 12px; border: 1px solid #E5E5E5; border-radius: 8px; background: #FFFFFF; color: #0A0A0A; font: 500 12px/1 inherit; font-family: inherit; cursor: pointer; }
+.ds-button:hover, .ds-select:hover { border-color: #A3A3A3; }
+.ds-button:focus-visible, .ds-select:focus-visible { outline: 2px solid #0A66E0; outline-offset: 1px; }
+.ds-status { margin: 0; min-height: 18px; color: #737373; font-size: 12px; }
+.ds-status.ds-error { color: #B91C1C; }
+@media (prefers-reduced-motion: reduce) { .ds-switch, .ds-switch::after { transition: none; } }

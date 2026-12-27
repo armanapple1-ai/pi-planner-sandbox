@@ -1,0 +1,18 @@
+/* Combiner screen: explorer column beside the framed page. */
+.planner-split{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}
+.planner-explorer{height:calc(100vh - 150px);min-height:560px;display:flex;flex-direction:column;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:12px;padding:12px 8px;font-size:13px;overflow:hidden}
+.pe-head{display:grid;gap:8px;padding:0 6px 8px}
+.pe-head strong{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+.pe-filter{width:100%;box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:7px;padding:5px 8px;background:transparent;color:inherit;font:inherit;font-size:12px}
+.pe-list{overflow:auto;display:flex;flex-direction:column;gap:1px}
+.planner-explorer a.pe-item{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;color:inherit;text-decoration:none}
+.planner-explorer a.pe-item:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.planner-explorer a.pe-item.active{background:color-mix(in srgb,currentColor 10%,transparent);font-weight:600}
+.pe-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pe-item small{flex-shrink:0;font-size:11px;opacity:.6;font-weight:400}
+.pe-top .pe-name::before{content:"▸ ";opacity:.45}
+.pe-archived{opacity:.55}
+.pe-sep{height:1px;margin:6px 6px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.pe-empty{margin:6px 8px;font-size:12px;opacity:.6}
+@media(max-width:900px){.planner-split{grid-template-columns:1fr}.planner-explorer{height:auto;min-height:0;max-height:240px}}
+.planner-explorer a.pe-item,.planner-explorer a.pe-item:visited{color:inherit!important}

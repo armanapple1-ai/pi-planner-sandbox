@@ -1,0 +1,42 @@
+# PI Planner as a systemd service on a Linux server, behind nginx (deploy/nginx/pi-planner.conf).
+# Not yet tried on a real server: test it on a test machine first.
+#
+# Install:
+#   1. Python 3.11 or newer (python3 --version; Ubuntu 22.04 has 3.10: install python3.11 and change ExecStart).
+#   2. Copy the repository to /opt/pi-planner and create the account: useradd --system --home /var/lib/pi-planner piplanner
+#   3. Put the owner file in place: install -o piplanner -m 640 /opt/pi-planner/app/access-policy.json /var/lib/pi-planner/
+#      (systemd creates /var/lib/pi-planner on the first start; create it by hand first for this step).
+#   4. Migrate a verified desktop database/attachments into the data folder, OR for an intentional EMPTY first installation:
+#        sudo -u piplanner env PI_PLANNER_DB=/var/lib/pi-planner/planner.sqlite3 PI_PLANNER_ACCESS_POLICY=/var/lib/pi-planner/access-policy.json \
+#          /usr/bin/python3 /opt/pi-planner/app/server.py --upgrade-only --allow-new-database --public-url https://planner.example.local
+#      Never use that flag to bypass a missing live database. Read docs/database-upgrades.md.
+#   5. Copy this file to /etc/systemd/system/, change the address below, then check locally before starting:
+#        sudo -u piplanner env PI_PLANNER_DB=/var/lib/pi-planner/planner.sqlite3 PI_PLANNER_ACCESS_POLICY=/var/lib/pi-planner/access-policy.json \
+#          /usr/bin/python3 /opt/pi-planner/app/server.py --check-offline --public-url https://planner.example.local --host 127.0.0.1 --port 8030 \
+#          --backup-dir /var/lib/pi-planner/backups --log-dir /var/log/pi-planner
+#   6. systemctl daemon-reload && systemctl enable --now pi-planner; run the full --check after starting to verify Jira/public HTTPS.
+# What it prints (readiness, backups, protection events): journalctl -u pi-planner. Request log: /var/log/pi-planner.
+[Unit]
+Description=PI Planner shared server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=piplanner
+WorkingDirectory=/opt/pi-planner/app
+Environment=PI_PLANNER_DB=/var/lib/pi-planner/planner.sqlite3
+Environment=PI_PLANNER_ACCESS_POLICY=/var/lib/pi-planner/access-policy.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 server.py --public-url https://planner.example.local --host 127.0.0.1 --port 8030 --backup-dir /var/lib/pi-planner/backups --log-dir /var/log/pi-planner
+Restart=always
+RestartPreventExitStatus=78
+RestartSec=10
+StateDirectory=pi-planner
+LogsDirectory=pi-planner
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

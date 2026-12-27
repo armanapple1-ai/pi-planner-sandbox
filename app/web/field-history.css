@@ -1,0 +1,20 @@
+.field-history-dialog { width:min(780px,calc(100vw - 32px)); max-height:85dvh; padding:0; border:1px solid #dce5f2; border-radius:16px; background:#f7f9fd; color:#142447; box-shadow:0 24px 90px #10213740; }
+.field-history-dialog::backdrop { background:#10213766; }
+.field-history-head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; border-bottom:1px solid #e1e7f1; background:white; }
+.field-history-head h2 { margin:0; font-size:calc(19px * var(--site-font-scale, 1)); }
+.field-history-head p { margin:5px 0 0; color:#63758e; font-size:calc(13px * var(--site-font-scale, 1)); }
+.field-history-close { font-size:calc(25px * var(--site-font-scale, 1)); padding:4px 12px; }
+.field-history-note { margin:0; padding:14px 24px; font-size:calc(12px * var(--site-font-scale, 1)); color:#63758e; line-height:1.6; }
+.field-history-list { padding:0 24px; }
+.field-history-entry { margin-bottom:14px; padding:18px; border:1px solid #e1e7f1; background:white; border-radius:12px; }
+.field-history-meta { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:calc(13px * var(--site-font-scale, 1)); }
+.field-history-meta time { color:#63758e; font-size:calc(12px * var(--site-font-scale, 1)); }
+.field-history-source { color:#63758e; font-size:calc(12px * var(--site-font-scale, 1)); margin:7px 0 14px; }
+.field-history-diff { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field-history-diff section { min-width:0; padding:12px; background:#f4f6fa; border-radius:8px; }
+.field-history-diff section:last-child { background:#eef7f1; }
+.field-history-diff small { display:block; font-weight:600; color:#63758e; margin-bottom:8px; }
+.field-history-value { white-space:pre-wrap; overflow-wrap:anywhere; max-height:240px; overflow:auto; font-size:calc(13px * var(--site-font-scale, 1)); line-height:1.7; }
+.field-history-footer { padding:12px 24px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.field-history-status { margin:0; font-size:calc(12px * var(--site-font-scale, 1)); color:#63758e; }
+@media(max-width:560px) { .field-history-diff { grid-template-columns:1fr; } .field-history-head,.field-history-list,.field-history-note,.field-history-footer { padding-left:16px; padding-right:16px; } }

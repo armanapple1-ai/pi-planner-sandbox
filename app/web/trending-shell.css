@@ -1,0 +1,30 @@
+/* Daily focus uses its own Jira search and submission controls. */
+body.trending-view .page-heading :is(#jira-refresh,#jira-refreshed,#excel-export,#add){display:none!important}
+@media(max-width:700px){
+  /* The old icon-only rail; the planner's sidebar (body.sb-on) has its own narrow-screen drawer. */
+  html body.trending-view:not(.sb-on){--sp-rail-width:56px}
+  html body.trending-view:not(.sb-on) .rail{width:56px}
+  html body.trending-view:not(.sb-on) .rail :is(.brand-label,.rail-label,.mui-nav-label){display:none!important}
+  html body.trending-view:not(.sb-on) .brand{padding:12px 9px;height:64px}
+  html body.trending-view:not(.sb-on) .rail .logo{font-size:26px;width:34px;height:34px;line-height:34px}
+  html body.trending-view:not(.sb-on) .rail nav{padding:8px 4px;overflow-y:auto}
+  html body.trending-view:not(.sb-on) .rail nav :is(a,button){padding:10px;justify-content:center;gap:0;margin:2px 0;min-height:36px}
+  html body.trending-view:not(.sb-on) .rail-tools{padding:4px;justify-content:center}
+  html body.trending-view:not(.sb-on) #stories-fullscreen{display:none}
+  html body.trending-view:not(.sb-on) .workspace{margin-left:56px;min-width:0}
+  html body.trending-view .workspace>header{height:auto;min-height:68px;padding:10px 12px;gap:10px;flex-wrap:wrap;width:auto;max-width:100%}
+  html body.trending-view .workspace>header label{gap:7px;font-size:11px}
+  html body.trending-view .workspace>header :is(label:has(#basket),.rto-logo,#current-sprint-chip,#jql-search-open,.search){display:none}
+  html body.trending-view .workspace>header #team{max-width:140px}
+  html body.trending-view .workspace>header #ai-open{margin-left:auto}
+  html body.trending-view .workspace main{padding:18px 12px;min-width:0}
+  html body.trending-view .page-heading{gap:10px;align-items:flex-start;margin-bottom:18px}
+  html body.trending-view .page-heading h1{font-size:25px}
+  html body.trending-view .page-heading p{font-size:11px}
+  html body.trending-view .page-heading .actions{flex:none}
+  html body.trending-view #jira-open{font-size:10px;padding:7px}
+  html body.trending-view.rail-collapsed{--sp-rail-width:0px}
+  html body.trending-view.rail-collapsed .rail{width:0}
+  html body.trending-view.rail-collapsed .workspace{margin-left:0}
+  html body.trending-view.rail-collapsed .workspace>header{padding-left:62px}
+}
